@@ -1,3 +1,7 @@
 __pycache__/
 INTENT_MODEL_2/
 ledger.db
+app/intent_model/
+backup/
+*.db
+*.safetensors
