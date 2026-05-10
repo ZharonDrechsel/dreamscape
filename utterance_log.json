@@ -1,0 +1,5211 @@
+[
+  {
+    "id": 1,
+    "text": "Im' not sure where to start",
+    "social": {
+      "intent": "guidance",
+      "topic": "orientation",
+      "suggestion": "intro",
+      "objective": "StatementObjective.STATEMENT",
+      "social_act": "invite"
+    },
+    "reference": {
+      "department": null,
+      "target": null
+    }
+  },
+  {
+    "id": 2,
+    "text": "I'm kinda lost and need some guidance",
+    "social": {
+      "intent": "guidance",
+      "topic": "orientation",
+      "suggestion": "intro",
+      "objective": "StatementObjective.STATEMENT",
+      "social_act": "inform"
+    },
+    "reference": {
+      "department": null,
+      "target": null
+    }
+  },
+  [
+    {
+      "id": 3,
+      "text": "I'm not sure where to get started",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "navigation",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 3,
+      "text": "I'm not sure where to get started",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "navigation",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 5,
+      "text": "I'm not really sure where to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 5,
+      "text": "I'm not really sure where to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 7,
+      "text": "I'm not really srue where to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 7,
+      "text": "I'm not really srue where to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 9,
+      "text": "I\"m ont really sure where to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 10,
+      "text": "edit my cash account balance 0",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts"
+      }
+    }
+  ],
+  [
+    {
+      "id": 11,
+      "text": "edit my cash account to 0",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts"
+      }
+    }
+  ],
+  [
+    {
+      "id": 12,
+      "text": "edit my cash account balance to 0",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts"
+      }
+    }
+  ],
+  [
+    {
+      "id": 13,
+      "text": "edit my cash account to 0",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts"
+      }
+    }
+  ],
+  [
+    {
+      "id": 14,
+      "text": "edit my cash account to 0",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts"
+      }
+    }
+  ],
+  [
+    {
+      "id": 15,
+      "text": "edit my cash account to 0",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts"
+      }
+    }
+  ],
+  [
+    {
+      "id": 16,
+      "text": "edit my cash account to 0",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts"
+      }
+    }
+  ],
+  [
+    {
+      "id": 17,
+      "text": "edit my cash account to 0",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts"
+      }
+    }
+  ],
+  [
+    {
+      "id": 18,
+      "text": "edit my cash account to 10",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise"
+      }
+    }
+  ],
+  [
+    {
+      "id": 19,
+      "text": "revise my cash account to 10.00",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise"
+      }
+    }
+  ],
+  [
+    {
+      "id": 20,
+      "text": "revise my cash account balance to 0",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise"
+      }
+    }
+  ],
+  [
+    {
+      "id": 21,
+      "text": "how can I upate my balances",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.REQUEST",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 22,
+      "text": "II don't know what to do first",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 23,
+      "text": "I don't know how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 24,
+      "text": "how do I enter my account balances?",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.REQUEST",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "create"
+      }
+    }
+  ],
+  [
+    {
+      "id": 25,
+      "text": "How do I enter transactons?",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.REQUEST",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "create"
+      }
+    }
+  ],
+  [
+    {
+      "id": 26,
+      "text": "How do i enter new transactions?///",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.REQUEST",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "create"
+      }
+    }
+  ],
+  [
+    {
+      "id": 27,
+      "text": "how do I do transaction entry?",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.REQUEST",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 28,
+      "text": "not sure what to do first",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "confirm"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 29,
+      "text": "I just don't know what to do first",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 30,
+      "text": "HOw do I enter my transactions?",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.REQUEST",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "create"
+      }
+    }
+  ],
+  [
+    {
+      "id": 31,
+      "text": "How do I add new transactions?",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.REQUEST",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "create"
+      }
+    }
+  ],
+  [
+    {
+      "id": 32,
+      "text": "edit my cash acccount to 10",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise"
+      }
+    }
+  ],
+  [
+    {
+      "id": 33,
+      "text": "How do I enter transactions?",
+      "social": {
+        "intent": null,
+        "topic": "question",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "create"
+      }
+    }
+  ],
+  [
+    {
+      "id": 34,
+      "text": "how do I add transactions?",
+      "social": {
+        "intent": "information",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 35,
+      "text": "how do I enter transactions?",
+      "social": {
+        "intent": "information",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 36,
+      "text": "how do I enter transactions?",
+      "social": {
+        "intent": "information",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 37,
+      "text": "how do I add transactons?",
+      "social": {
+        "intent": "information",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 38,
+      "text": "how do I add transations?",
+      "social": {
+        "intent": "information",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 39,
+      "text": "how do I enter transactions?",
+      "social": {
+        "intent": "information",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 40,
+      "text": "how do I enter transactions?",
+      "social": {
+        "intent": "information",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 41,
+      "text": "how do I enter trnasactions",
+      "social": {
+        "intent": "information",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.REQUEST",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 42,
+      "text": "how do I add new transactions?",
+      "social": {
+        "intent": "information",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 43,
+      "text": "how do I add transactions?",
+      "social": {
+        "intent": "information",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 44,
+      "text": "how do I enter transactions?",
+      "social": {
+        "intent": "information",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 45,
+      "text": "how do I add transactions?",
+      "social": {
+        "intent": "information",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 46,
+      "text": "how do I add transactions?",
+      "social": {
+        "intent": "information",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 47,
+      "text": "how do I enter transactions?",
+      "social": {
+        "intent": "information",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 48,
+      "text": "how do I add new transactions?",
+      "social": {
+        "intent": "information",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 49,
+      "text": "how do i add transactions?",
+      "social": {
+        "intent": "information",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 50,
+      "text": "how do I enter transactions?",
+      "social": {
+        "intent": "information",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 51,
+      "text": "i'm not sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "confirm"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 52,
+      "text": "i'm confused how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 53,
+      "text": "i'm not sure what to do first",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 54,
+      "text": "how do I enter transactions?",
+      "social": {
+        "intent": "information",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 55,
+      "text": "how do I enter transactions?",
+      "social": {
+        "intent": "information",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 56,
+      "text": "how do I enter transactions?",
+      "social": {
+        "intent": "information",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 57,
+      "text": "how do I enter transactios",
+      "social": {
+        "intent": "information",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.REQUEST",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 58,
+      "text": "how do I enter treansactions?",
+      "social": {
+        "intent": "information",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 59,
+      "text": "how do I enter transactions?",
+      "social": {
+        "intent": "information",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 60,
+      "text": "how do I edit my account balances?",
+      "social": {
+        "intent": "information",
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 61,
+      "text": "I didn't think it would add up to so much, honestly",
+      "social": {
+        "intent": "statement",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "confirm"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 62,
+      "text": "want to come to the party tomorrow?",
+      "social": {
+        "intent": null,
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": null,
+        "mode": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 63,
+      "text": "how do I add account balancs?",
+      "social": {
+        "intent": "information",
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 64,
+      "text": "how do I update my account balances?",
+      "social": {
+        "intent": "information",
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": null,
+        "mode": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 65,
+      "text": "how do i edit balances?",
+      "social": {
+        "intent": "information",
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 66,
+      "text": "edit cash account 10",
+      "social": {
+        "intent": null,
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 67,
+      "text": "edit my cash account to 10",
+      "social": {
+        "intent": null,
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 68,
+      "text": "how do I enter transactions?",
+      "social": {
+        "intent": "information",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 69,
+      "text": "edit my cash account to 0",
+      "social": {
+        "intent": null,
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 70,
+      "text": "edit cash account to 0",
+      "social": {
+        "intent": null,
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 71,
+      "text": "edit my cash account to0",
+      "social": {
+        "intent": null,
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 72,
+      "text": "edit cash account to 0",
+      "social": {
+        "intent": null,
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 73,
+      "text": "edit my cash account to 10",
+      "social": {
+        "intent": null,
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 74,
+      "text": "Sorry I lost track of the information. Try again, please.",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": "system",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 75,
+      "text": "edit my cash account to 0",
+      "social": {
+        "intent": null,
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 76,
+      "text": "Sorry I lost track of the information. Try again, please.",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": "system",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 77,
+      "text": "edit my cash account to 0",
+      "social": {
+        "intent": null,
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 78,
+      "text": "Sorry I lost track of the information. Try again, please.",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": "system",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 79,
+      "text": "I dont really know how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 80,
+      "text": "I don't know what to do to begin",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 81,
+      "text": "how do I enter transactions?",
+      "social": {
+        "intent": "information",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 82,
+      "text": "edit my cash account to 0.",
+      "social": {
+        "intent": null,
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 83,
+      "text": "Sorry I lost track of the information. Try again, please.",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": "system",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 84,
+      "text": "edit cash account to 0.00",
+      "social": {
+        "intent": null,
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 85,
+      "text": "Sorry I lost track of the information. Try again, please.",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": "system",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 86,
+      "text": "edit my cash accuont to 0.00",
+      "social": {
+        "intent": null,
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 87,
+      "text": "Sorry I lost track of the information. Try again, please.",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": "system",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 88,
+      "text": "edit cash accuunt to 0.00",
+      "social": {
+        "intent": null,
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 89,
+      "text": "edit my cash account to 10.00",
+      "social": {
+        "intent": null,
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 90,
+      "text": "Sorry I lost track of the information. Try again, please.",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": "system",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 91,
+      "text": "edit my cash account to 0.00",
+      "social": {
+        "intent": null,
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 92,
+      "text": "Sorry I lost track of the information. Try again, please.",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": "system",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 93,
+      "text": "edit my cash account to 0.0",
+      "social": {
+        "intent": null,
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 94,
+      "text": "Sorry I lost track of the information. Try again, please.",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": "system",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 95,
+      "text": "edit cash account to 0.0",
+      "social": {
+        "intent": null,
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 96,
+      "text": "Sorry I lost track of the information. Try again, please.",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": "system",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 97,
+      "text": "edit cash account to 0",
+      "social": {
+        "intent": null,
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 98,
+      "text": "DataStream -- Sorry I lost track of the information. Try again, please.",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": "system",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 99,
+      "text": "edit my cash account to 0",
+      "social": {
+        "intent": null,
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 100,
+      "text": "DataStream -- Sorry I lost track of the information. Try again, please.",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": "system",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 101,
+      "text": "edit my cash account to 0",
+      "social": {
+        "intent": null,
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 102,
+      "text": "DataStream -- Sorry I lost track of the information. Try again, please.",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": "system",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 103,
+      "text": "edit my cash account to 0",
+      "social": {
+        "intent": null,
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 104,
+      "text": "edit my cash account to 0",
+      "social": {
+        "intent": null,
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 105,
+      "text": "edit my cash account to 0",
+      "social": {
+        "intent": null,
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 106,
+      "text": "how do I add new transactions?",
+      "social": {
+        "intent": "information",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 107,
+      "text": "how do I add new transactions?",
+      "social": {
+        "intent": "information",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 108,
+      "text": "how do I add new transactions?",
+      "social": {
+        "intent": "information",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 109,
+      "text": "I'm honestly not sure where to get started",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "navigation",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "retrieve",
+        "mode": "retrieval"
+      }
+    }
+  ],
+  [
+    {
+      "id": 110,
+      "text": "I\"m honestly not sure how to get started",
+      "social": {
+        "intent": "statement",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "confirm"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "retrieve",
+        "mode": "retrieval"
+      }
+    }
+  ],
+  [
+    {
+      "id": 111,
+      "text": "I really just don't know how to get started",
+      "social": {
+        "intent": "statement",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "retrieve",
+        "mode": "retrieval"
+      }
+    }
+  ],
+  [
+    {
+      "id": 112,
+      "text": "I don't know how to get started",
+      "social": {
+        "intent": "statement",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "retrieve",
+        "mode": "retrieval"
+      }
+    }
+  ],
+  [
+    {
+      "id": 113,
+      "text": "Honestly, i'm not sure how to get started",
+      "social": {
+        "intent": "statement",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "confirm"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "retrieve",
+        "mode": "retrieval"
+      }
+    }
+  ],
+  [
+    {
+      "id": 114,
+      "text": "i\"m just don't know how to get started",
+      "social": {
+        "intent": "statement",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "retrieve",
+        "mode": "retrieval"
+      }
+    }
+  ],
+  [
+    {
+      "id": 115,
+      "text": "I'm not really sure how to get started",
+      "social": {
+        "intent": "statement",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "retrieve",
+        "mode": "retrieval"
+      }
+    }
+  ],
+  [
+    {
+      "id": 116,
+      "text": "i\"m not really sure how to get startedd",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "confirm"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "retrieve",
+        "mode": "retrieval"
+      }
+    }
+  ],
+  [
+    {
+      "id": 117,
+      "text": "I dont' know how to get started",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "retrieve",
+        "mode": "retrieval"
+      }
+    }
+  ],
+  [
+    {
+      "id": 118,
+      "text": "I don't know how to get started",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "confirm"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "retrieve",
+        "mode": "retrieval"
+      }
+    }
+  ],
+  [
+    {
+      "id": 119,
+      "text": "Im really don't know what to do first",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 120,
+      "text": "I'm not really sure how to get started",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "greet"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "retrieve",
+        "mode": "retrieval"
+      }
+    }
+  ],
+  [
+    {
+      "id": 121,
+      "text": "I really don't know what to do first",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 122,
+      "text": "I'm a little lost on how to get started",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": "system",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "greet"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 123,
+      "text": "I don't know where to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 124,
+      "text": "I don't know what this is",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "greet"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": null,
+        "mode": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 125,
+      "text": "Hey how's it going",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": null,
+        "objective": null,
+        "social_act": "confirm"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": null,
+        "mode": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 126,
+      "text": "yep that's the one I saw",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": null,
+        "mode": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 127,
+      "text": "I don't know how to get started",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "confirm"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "retrieve",
+        "mode": "retrieval"
+      }
+    }
+  ],
+  [
+    {
+      "id": 128,
+      "text": "Hey how's it going",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": null,
+        "objective": null,
+        "social_act": "confirm"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": null,
+        "mode": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 129,
+      "text": "I'm not sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 130,
+      "text": "Hey how's it going",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": null,
+        "objective": null,
+        "social_act": "confirm"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": null,
+        "mode": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 131,
+      "text": "Hello how are you",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "confirm"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": null,
+        "mode": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 132,
+      "text": "Im not sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 133,
+      "text": "hey how's it going",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": null,
+        "objective": null,
+        "social_act": "confirm"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": null,
+        "mode": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 134,
+      "text": "hey how's it going\\",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "greet"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": null,
+        "mode": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 135,
+      "text": "I\"m not sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 136,
+      "text": "I'm don't know how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 137,
+      "text": "how do I enter transactions?",
+      "social": {
+        "intent": "guidance",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 138,
+      "text": "how do I add a transaction",
+      "social": {
+        "intent": "guidance",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.REQUEST",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 139,
+      "text": "how do I add transactions",
+      "social": {
+        "intent": "guidance",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.REQUEST",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 140,
+      "text": "how do I add my transactions",
+      "social": {
+        "intent": "guidance",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.REQUEST",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 141,
+      "text": "how do I edit my acount balanes",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.REQUEST",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 142,
+      "text": "NOt sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 143,
+      "text": "how do I add new transactions?",
+      "social": {
+        "intent": "guidance",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 144,
+      "text": "I\"m not sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 145,
+      "text": "I don't kno what to do first",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 146,
+      "text": "I don't know how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 147,
+      "text": "I don't know what to do first",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 148,
+      "text": "I'm not sure what to do first",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 149,
+      "text": "I'm not sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 150,
+      "text": "I don't know how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 151,
+      "text": "I don't know what to do first",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 152,
+      "text": "I\"m not sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 153,
+      "text": "I don't know what to do first",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 154,
+      "text": "I\"m confused about how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 155,
+      "text": "I'm not sure what to do first",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 156,
+      "text": "I don't know how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 157,
+      "text": "I\" m not sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 158,
+      "text": "i\"m not sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 159,
+      "text": "I'm not sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 160,
+      "text": "I don't know how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 161,
+      "text": "I am confused about how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "inform"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 162,
+      "text": "I really don't konw how to get started",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "retrieve",
+        "mode": "retrieval"
+      }
+    }
+  ],
+  [
+    {
+      "id": 163,
+      "text": "I don't know how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 164,
+      "text": "I\"m not sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 165,
+      "text": "I\"m not sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 166,
+      "text": "im not sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 167,
+      "text": "I''m not sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 168,
+      "text": "I\"m not sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 169,
+      "text": "I dont' know how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 170,
+      "text": "I'm not sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 171,
+      "text": "I\"m not sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 172,
+      "text": "I'm not sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 173,
+      "text": "I don't know how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 174,
+      "text": "I\"m not sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 175,
+      "text": "I don't know how to get started",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "greet"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "retrieve",
+        "mode": "retrieval"
+      }
+    }
+  ],
+  [
+    {
+      "id": 176,
+      "text": "I'm not sure what to do first",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 177,
+      "text": "Im not sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 178,
+      "text": "Im not sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 179,
+      "text": "Im' not sure how to get started",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "retrieve",
+        "mode": "retrieval"
+      }
+    }
+  ],
+  [
+    {
+      "id": 180,
+      "text": "I dn't know how to get started",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "retrieve",
+        "mode": "retrieval"
+      }
+    }
+  ],
+  [
+    {
+      "id": 181,
+      "text": "I don't know how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 182,
+      "text": "how do I add transactions?",
+      "social": {
+        "intent": "guidance",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 183,
+      "text": "I don't know what to do first",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 184,
+      "text": "I'm not sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 185,
+      "text": "I don't know how to get started",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "greet"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "retrieve",
+        "mode": "retrieval"
+      }
+    }
+  ],
+  [
+    {
+      "id": 186,
+      "text": "I don't know what to do first",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 187,
+      "text": "I still dont' know what to do first",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 188,
+      "text": "I don't know how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 189,
+      "text": "I'm confused abou what to do first",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 190,
+      "text": "I\"m not sure what to do first",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 191,
+      "text": "I don't know how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 192,
+      "text": "I\"m not sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 193,
+      "text": "I dot'know how to tart",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": null,
+        "mode": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 194,
+      "text": "I don't know how to get started",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "greet"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "retrieve",
+        "mode": "retrieval"
+      }
+    }
+  ],
+  [
+    {
+      "id": 195,
+      "text": "I don't know what to do first",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 196,
+      "text": "I\"m not sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 197,
+      "text": "I\"m not sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 198,
+      "text": "I'm not sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 199,
+      "text": "I just dont' know how to stawrt",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": null,
+        "mode": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 200,
+      "text": "I don't know how to get started",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "greet"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "retrieve",
+        "mode": "retrieval"
+      }
+    }
+  ],
+  [
+    {
+      "id": 201,
+      "text": "I dont' know where to begin",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 202,
+      "text": "I jsut don't know how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 203,
+      "text": "I jsut don't know how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 204,
+      "text": "I jsut don't know how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 205,
+      "text": "I just don't know how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 206,
+      "text": "I don't know where to get started",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "navigation",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "greet"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "retrieve",
+        "mode": "retrieval"
+      }
+    }
+  ],
+  [
+    {
+      "id": 207,
+      "text": "I''m  confused how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 208,
+      "text": "I jsut don't kow where to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 209,
+      "text": "I don't evenk now how to beging",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": null,
+        "mode": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 210,
+      "text": "I dont know where to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 211,
+      "text": "how do I add new transactions?",
+      "social": {
+        "intent": "guidance",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 212,
+      "text": "I\"m not really sure where to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 213,
+      "text": "how do I add transactions?",
+      "social": {
+        "intent": "guidance",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 214,
+      "text": "how do I add transactions?",
+      "social": {
+        "intent": "guidance",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 215,
+      "text": "how do I add transactions?",
+      "social": {
+        "intent": "guidance",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 216,
+      "text": "how do I add transactions?",
+      "social": {
+        "intent": "guidance",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 217,
+      "text": "how do I add transactions?",
+      "social": {
+        "intent": "guidance",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 218,
+      "text": "how do I add new transactions?",
+      "social": {
+        "intent": "guidance",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 219,
+      "text": "how do I enter transactions?",
+      "social": {
+        "intent": "guidance",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 220,
+      "text": "I'm confused on how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 221,
+      "text": "I don't know how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 222,
+      "text": "I don't kow how to get started",
+      "social": {
+        "intent": "acknowledgements",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "retrieve",
+        "mode": "retrieval"
+      }
+    }
+  ],
+  [
+    {
+      "id": 223,
+      "text": "I just don't know how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 224,
+      "text": "I don't really know where to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 225,
+      "text": "how do I add transactons?",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 226,
+      "text": "how do I add transactions?",
+      "social": {
+        "intent": "guidance",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 227,
+      "text": "not sure how to get started",
+      "social": {
+        "intent": "acknowledgements",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "retrieve",
+        "mode": "retrieval"
+      }
+    }
+  ],
+  [
+    {
+      "id": 228,
+      "text": "I don't konw how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 229,
+      "text": "I'm mot sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 230,
+      "text": "I\"m ot sure how to get started",
+      "social": {
+        "intent": "acknowledgement",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "retrieve",
+        "mode": "retrieval"
+      }
+    }
+  ],
+  [
+    {
+      "id": 231,
+      "text": "I\"m not sure ow to get started",
+      "social": {
+        "intent": "acknowledgement",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "retrieve",
+        "mode": "retrieval"
+      }
+    }
+  ],
+  [
+    {
+      "id": 232,
+      "text": "I\"m not really sure where to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 233,
+      "text": "I'm not sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 234,
+      "text": "I jsut don't know how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 235,
+      "text": "IM not sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 236,
+      "text": "i\"m not really sure how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 237,
+      "text": "how do I add new transactions?",
+      "social": {
+        "intent": "guidance",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 238,
+      "text": "how do I edit my account balances?",
+      "social": {
+        "intent": "guidance",
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 239,
+      "text": "I\"m not sure how to get started",
+      "social": {
+        "intent": "acknowledgement",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "retrieve",
+        "mode": "retrieval"
+      }
+    }
+  ],
+  [
+    {
+      "id": 240,
+      "text": "I don't know where to starrt",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "navigation",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": null,
+        "mode": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 241,
+      "text": "I just don't konw where to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 242,
+      "text": "how do I add transactions?",
+      "social": {
+        "intent": "guidance",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 243,
+      "text": "how do i edit my account balances?",
+      "social": {
+        "intent": "guidance",
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 244,
+      "text": "edit my cash account to",
+      "social": {
+        "intent": null,
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 245,
+      "text": "edit my cash account to",
+      "social": {
+        "intent": null,
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 246,
+      "text": "edit my cash account to 10",
+      "social": {
+        "intent": null,
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 247,
+      "text": "adjust cash balance to",
+      "social": {
+        "intent": null,
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 248,
+      "text": "adjust cash account balance to",
+      "social": {
+        "intent": null,
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 249,
+      "text": "change cashe account 0",
+      "social": {
+        "intent": null,
+        "topic": "trends",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "analytics",
+        "target": "trends",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 250,
+      "text": "change cash balance 0",
+      "social": {
+        "intent": null,
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 251,
+      "text": "HOw do I enter transactions?",
+      "social": {
+        "intent": "guidance",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 252,
+      "text": "I don't know how to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 253,
+      "text": "how do I enter transactions?",
+      "social": {
+        "intent": "guidance",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 254,
+      "text": "I don't know what to do first",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "orientation",
+        "mode": "orientation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 255,
+      "text": "how do I add trasactions?",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 256,
+      "text": "how do I add transactions?",
+      "social": {
+        "intent": "guidance",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 257,
+      "text": "how do I revise my account balances?",
+      "social": {
+        "intent": "guidance",
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 258,
+      "text": "how do I edit my account balances?",
+      "social": {
+        "intent": "guidance",
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 259,
+      "text": "how can I enter transactions?",
+      "social": {
+        "intent": "guidance",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 260,
+      "text": "How do I change my account balances?",
+      "social": {
+        "intent": "guidance",
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise",
+        "mode": "revision"
+      }
+    }
+  ],
+  [
+    {
+      "id": 261,
+      "text": "how do I enter new incomes?",
+      "social": {
+        "intent": "guidance",
+        "topic": "support",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": null,
+        "target": null,
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 262,
+      "text": "How do I add an income?",
+      "social": {
+        "intent": "guidance",
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 263,
+      "text": "How do I add a bill?",
+      "social": {
+        "intent": "guidance",
+        "topic": "expenses",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "expenses",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 264,
+      "text": "how do I add transactions?",
+      "social": {
+        "intent": "guidance",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 265,
+      "text": "how do I add an income?",
+      "social": {
+        "intent": "information",
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 266,
+      "text": "how do I add a bill?",
+      "social": {
+        "intent": "information",
+        "topic": "expenses",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "expenses",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 267,
+      "text": "how do I add transactions?",
+      "social": {
+        "intent": "information",
+        "topic": "transactions",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "transactions",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 268,
+      "text": "how do I add an income?",
+      "social": {
+        "intent": "guidance",
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 269,
+      "text": "how do I add expenses?",
+      "social": {
+        "intent": "guidance",
+        "topic": "expenses",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "expenses",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 270,
+      "text": "how do I add new bills?",
+      "social": {
+        "intent": "guidance",
+        "topic": "expenses",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "expenses",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 271,
+      "text": "how do I add an income?",
+      "social": {
+        "intent": "guidance",
+        "topic": "accounts",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 272,
+      "text": "how do I add an income?",
+      "social": {
+        "intent": "guidance",
+        "topic": "income",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "income",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 273,
+      "text": "how do I add an expense?",
+      "social": {
+        "intent": "guidance",
+        "topic": "income",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "income",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 274,
+      "text": "how do I creae a new bill?",
+      "social": {
+        "intent": "guidance",
+        "topic": "expenses",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "expenses",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 275,
+      "text": "how do I add an income?",
+      "social": {
+        "intent": "guidance",
+        "topic": "income",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "income",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 276,
+      "text": "how do I add an expense?",
+      "social": {
+        "intent": "guidance",
+        "topic": "expenses",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "expenses",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ],
+  [
+    {
+      "id": 277,
+      "text": "how do I add an income account?",
+      "social": {
+        "intent": "guidance",
+        "topic": "income",
+        "suggestion": null,
+        "objective": "StatementObjective.QUESTION",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "income",
+        "command": "create",
+        "mode": "creation"
+      }
+    }
+  ]
+]
