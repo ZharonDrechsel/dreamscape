@@ -51,7 +51,6 @@ class CashFlowView(QWidget):
         self.expense_view = ExpenseView(files=self.files)
         self.nav_widget = QWidget()
         self.income_view = IncomeLedger(files=self.files)
-        # self.views = {'expenses': ExpenseView(files=self.files), 'incomes': IncomeLedger(files=self.files)}
         self.page1=QPushButton('Incomes')
         self.page2=QPushButton('Expenses')
 
@@ -72,7 +71,3 @@ class CashFlowView(QWidget):
         self.main_layout.addLayout(self.flow_stack)
    
         self.setLayout(self.main_layout)
-
-    # def sizeHint(self):
-    #     return QSize(800, 500)
-

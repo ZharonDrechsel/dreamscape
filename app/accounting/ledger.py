@@ -10,7 +10,7 @@ from . import statements as statements # type: ignore
 from typing import Dict, List
 from enum import Enum
 from datetime import date, timedelta
-
+from ..gui.ritualUI import vocabulary as vocab
 class Ledger:
     '''
         Ledger class stores all transactions and accounts centrally and accessed through the program.  
@@ -61,6 +61,7 @@ class Ledger:
         self.account_classes = {}
         self.account_balances = {}
         
+        
     def get_primary(self):
         return self.file_cabinet.transactions_folder['primary_transactions']
 
@@ -81,17 +82,33 @@ class Ledger:
                 amounts.append(income.net_amount)
         return amounts
     
-    def add_allocation(self, allocation):
+    def _add_allocation(self, allocation):
         new_allocations = []
         if not self.file_cabinet.budget_folder['allocations']:
             new_allocations.append(allocation)
             self.file_cabinet.budget_folder['allocations'] = new_allocations
             return
         self.file_cabinet.budget_folder['allocations'].append(allocation)
-
-    def save_allocations(self):
+        self._save_allocations()
+    
+    def _save_allocations(self):
         if self.file_cabinet.budget_folder['allocations']:
-            statements.save_allocations_to_file(self.file_cabinet.budget_folder['allocations'])
+            statements.write_allocations_db(self.file_cabinet.budget_folder['allocations'])
+
+    def _add_spending_category(self, category):
+        new_cetegory = []
+        if not self.file_cabinet.budget_folder['spending_category']:
+            new_cetegory.append(category)
+            self.file_cabinet.budget_folder['spending_category'] = new_cetegory
+            return
+        self.file_cabinet.budget_folder['spending_category'].append(category)
+        
+    
+    def _save_spending_categories(self):
+        if self.file_cabinet.budget_folder['spending_category']:
+            statements.write_categories_db(self.file_cabinet.budget_folder['spending_category'])
+
+
 
     def get_double_entry(self):
         for i, transaction in enumerate(self.file_cabinet.transactions_folder['transactions']):
@@ -100,61 +117,88 @@ class Ledger:
         return self.double_entry_transactions
 
     def update_ledger(self):
-        self.save_accounts_ledger()  
-        self.save_transaction_ledger()
+        self._save_accounts_ledger()  
+        self._save_transaction_ledger()
         self.update_display_data()
         # self.file_cabinet.refresh_transaction_cache(last_date=self.file_cabinet.transactions_folder['earliest_loaded_date'])
 
     def update_display_data(self):
-        self.file_cabinet.transactions_folder['primary_transactions'], self.file_cabinet.transactions_folder['earliest_transaction_date'] = statements.load_transactions_db()
-        if len(self.file_cabinet.transactions_folder['primary_transactions']) >= 50:
+        self.file_cabinet.load_general_ledger()
+        transactions = self.file_cabinet.transactions_folder['primary_transactions']
+        if len(transactions) >= 50:
             self.file_cabinet.transactions_folder['end_of_data'] = False
         else:
             self.file_cabinet.transactions_folder['end_of_data'] = True
+        
         self.file_cabinet.income_folder["income"] = statements.load_income_db()
-        self.display_transactions = []
         self.build_sectioned_rows()
 
-    def save_accounts_ledger(self):
+    def _save_accounts_ledger(self):
         statements.write_accounts_db(self.file_cabinet.accounts_folder['accounts'])
 
     def set_goal(self, goal_info : dict):
         self.file_cabinet.budget_folder['monthly_goal'] = goal_info
 
-    def save_goal(self):
+    def _save_goal(self):
         statements.save_goal_to_file(self.file_cabinet.budget_folder['monthly_goal'])
 
-    def add_primary_transaction(self, transaction):
+    def _add_primary_transaction(self, transaction):
         self.file_cabinet.transactions_folder['primary_transactions'].insert(0, transaction)
     
-        # self.file_cabinet.transactions_folder['double_entry'].append(transaction)
 
-    def add_double_entry_transaction(self, transaction):
+    def _add_double_entry_transaction(self, transaction):
         self.file_cabinet.transactions_folder['double_entry'].append(transaction)
  
-    def save_transaction_ledger(self):
+    def _save_transaction_ledger(self):
         statements.write_transactions_to_db(self.file_cabinet.transactions_folder['primary_transactions'], primary = 1)
         statements.write_transactions_to_db(self.file_cabinet.transactions_folder['double_entry'], primary = 0)
         # self.refresh_transaction_display()
 
-    def save_bills(self, data: dict):
+    def _save_bills(self, data: dict):
         if data:
             statements.save_fixed_expenses(data)
 
-
-    def add_expenses(self, expense):
+    def _add_expenses(self, expense):
         self.file_cabinet.expenses_folder['monthly_bills'].append(expense)
         statements.write_expense_db(self.file_cabinet.expenses_folder['monthly_bills'])
 
+    def access_transactions(self):
+        return self.file_cabinet.transactions_folder.get("primary_transactions", [])
+    
+    def access_accounts(self):
+        return self.file_cabinet.accounts_folder.get("accounts", [])
+    
+    def access_spending_categories(self):
+        return self.file_cabinet.budget_folder.get("spending_category", [])
+    
+    def access_allocations(self):
+        return self.file_cabinet.budget_folder.get("allocations", [])
 
-    def add_income(self, income):
-        self.file_cabinet.income_folder['income'].append(income) 
+    def update_transactions_folder(self, file, transaction, secondary):
+        self._add_primary_transaction(transaction)
+        self._add_double_entry_transaction(secondary)
+        self._save_transaction_ledger()
+
+    def update_budgeting_folder(self, item):
+        self._add_spending_category(item)
+        self._save_spending_categories()
+
+    def _save_incomes(self):
         statements.write_income_db(self.file_cabinet.income_folder['income'])
+
+
+    def update_income_folder(self, item):
+        self._add_income(item)
+
+    def _add_income(self, income):
+        self.file_cabinet.income_folder['income'].append(income) 
 
     def get_last_transaction_date(self):
         if self.file_cabinet.transactions_folder['earliest_transaction_date']:
             return self.file_cabinet.transactions_folder['earliest_transaction_date']
 
+    def get_end_of_data(self):
+        return self.file_cabinet.transactions_folder['end_of_data']
 
     def get_account_balances(self):
         balances = {}
@@ -162,8 +206,8 @@ class Ledger:
         if accounts:
             for account in accounts:
                 balances[account.account_name] = account.account_balance
-
         return balances
+    
 
     def get_activity(self):
         pass
@@ -171,46 +215,33 @@ class Ledger:
 
 
     def get_account_transactions(self):
+        accounts = self.file_cabinet.accounts_folder['accounts']
+        if not accounts:
+            return
+        
         account_types = []
         acc_transactions = {}
-        if self.file_cabinet.accounts_folder['accounts']:
-            for account in self.file_cabinet.accounts_folder['accounts']:
-                if account.account_type not in account_types:
-                    account_types.append(account.account_type)
-                else:
-                    continue
+        for account in accounts:
+            if account.account_type not in account_types:
+                account_types.append(account.account_type)
+            else:
+                continue
+        if account_types:
+            for name in account_types:
+                acc_transactions[name] = [acc for acc in self.file_cabinet.accounts_folder['accounts'] if acc.account_type == name]
 
-            if account_types:
-                for name in account_types:
-                    acc_transactions[name] = [acc for acc in self.file_cabinet.accounts_folder['accounts'] if acc.account_type == name]
+        self.account_transactions = acc_transactions
 
-            self.account_transactions = acc_transactions
-
-
-    # def build_sectioned_rows(self):
-
-    #     current_date = date.today()
-    #     if self.primary_transactions:
-    #         for txn in self.primary_transactions:
-    #             date_str = txn.transaction_date.strftime("%Y-%m-%d")
-
-    #         if date_str != current_date:
-    #             self.display_transactions.append({"type": "header", "date": date_str})
-    #             current_date = date_str
-
-    #         self.display_transactions.append({"type": "txn", "txn": txn})
 
     def build_sectioned_rows(self):
         txns = self.file_cabinet.transactions_folder['primary_transactions']
         if not txns:
             return
 
-        # Correct initialization
         current_date = None
 
         for txn in txns:
             txn_date = txn.transaction_date  # date object
-            check_date = txn_date + timedelta(days=1)
             if current_date is None or txn_date != current_date:
                 # Only convert to string when storing
                 self.display_transactions.append({
@@ -224,25 +255,47 @@ class Ledger:
                 "txn": txn
             })
 
-    def refresh_transaction_display__data(self):
-        # if self.file_cabinet.transactions_folder['cache']: 
-        #     for i, txn in self.file_cabinet.transactions_folder['cache']:
-        #         self.display_transactions.insert(i, txn)
-        #     self.build_sectioned_rows()
-        # last = self.get_last_transaction_date()
-        # self.file_cabinet.refresh_transaction_cache(last_date=last)
+    def refresh_transaction_display_data(self):
         self.build_sectioned_rows()
 
 
     def open_file_cabinet(self):
-        self.file_cabinet.load_records()
+        self.file_cabinet.load_general_ledger()
+        self.file_cabinet.load_cash_flow()
         self.build_sectioned_rows()
         self.get_account_transactions()
+        self.file_cabinet.create_library()
         self.files_opened = True
+
+    def set_projected_file(self):
+        projections = {}
+        if self.file_cabinet.income_folder['income']:
+            for income in self.file_cabinet.income_folder['income']:
+                if income.occurrences:
+                    for proj, value in income.occurrences.items():
+                        projections[proj] = value
+
+
+    def build_data_structures(self, structure, files, section, field, fallback, secondary = None):
+        folder = getattr(self.file_cabinet, f"{files}_folder")
+        data = folder[section]
+        if isinstance(structure, list):
+            for item in data:
+                structure.append(getattr(item, field, fallback))
+            return structure
+        elif isinstance(structure, dict):
+            for item in data:
+                structure[getattr(item, field, fallback)] = getattr(item, secondary, fallback) if secondary else fallback
+            return structure
+ 
+
     
     class FileCabinet:
     
         def __init__(self):
+
+            self.end_of_transactions = True
+            self.library = []
 
             self.user_profile_folder = {
                 "preferences": None,
@@ -295,9 +348,11 @@ class Ledger:
             }
 
             self.budget_folder = {
-                "monthly_goal": {},
+                "goals": [],
                 "allocations": [],
                 "adjusted_allocations": [],
+                "projected_incomes": {},
+                "spending_category" : [],
                 "differential": 0,
                 "funds": 0
             }
@@ -306,67 +361,52 @@ class Ledger:
                 "monthly_update_flag": None
             }
 
-        def load_records(self):
+        def load_general_ledger(self):
             '''
             Load all records from the database and return a FileCabinet instance containing the data.
             '''
-            
-            self.transactions_folder['primary_transactions'], self.transactions_folder['earliest_transaction_date'] = statements.load_transactions_db()
-            if len(self.transactions_folder['primary_transactions']) < 50:
-                self.transactions_folder['end_of_data'] = True
-            # if not self.transactions_folder['end_of_data']:
-            #     self.transactions_folder['cache'], cache_date= statements.load_transactions_db(starting_date=self.transactions_folder['earliest_transaction_date'])
-            # if self.transactions_folder['cache']:
-            #     self.transactions_folder['cache_date'] = cache_date
-            # if self.transactions_folder['earliest_transaction_date']:
-            #     self.refresh_transaction_cache(self.transactions_folder['earliest_transaction_date'])
-            self.transactions_folder['double_entry'], valid_date = statements.load_transactions_db(primary=0)
             self.accounts_folder['accounts'] = statements.load_accounts_db()
+            self.transactions_folder['primary_transactions'], self.transactions_folder['earliest_transaction_date'] = statements.load_transactions_db()
+            
+            if len(self.transactions_folder['primary_transactions']) >= 50:
+                self.end_of_transactions = False
+   
+            self.transactions_folder['double_entry'], valid_date = statements.load_transactions_db(primary=0)
+
+
+
+        def load_cash_flow(self):           
             self.expenses_folder['monthly_bills'] = statements.load_expense_db()
             self.income_folder['income'] = statements.load_income_db()
-            self.budget_folder['monthly_goal'] = statements.load_goal_from_file()
-            
-            self.budget_folder['allocations'] = statements.load_allocations_from_file()
+            self.budget_folder['goals'] = statements.load_goal_from_file()         
+            self.budget_folder['spending_category'] = statements.load_categories_db()
 
 
-    
 
-        # def refresh_transaction_cache(self, last_date):
-        #     if self.transactions_folder['cache']:
-        #         for  index, tnx in self.transactions_folder['cache']:
-        #             new = self.transactions_folder['cache'].pop(index)
-        #             self.transactions_folder['primary_transactions'].append(new)
-        #     self.transactions_folder['cache'], self.transactions_folder['earliest_loaded_date'] = statements.load_transactions_db(starting_date=last_date)
-        # def refresh_transaction_cache(self, last_date):
-        #     # 1. If cache has items, append them to primary list
-        #     if not self.transactions_folder['cache']: 
-        #         return # nothing left to load
-        #     # if self.transactions_folder['cache']:
-        #     for txn in self.transactions_folder['cache']:
-        #         self.transactions_folder['primary_transactions'].append(txn)
 
-        #     # update earliest_loaded_date from the last appended txn
-        #     self.transactions_folder['earliest_loaded_date'] = self.transactions_folder['cache'][-1].transaction_date
+        def create_library(self):
+            library = {}
+            for folder, field in vocab.SEARCHABLE_FIELDS.items():
+                folder_files = None
+                folder_files = getattr(self, f"{folder}_folder") 
 
-        #     # clear cache
-        #     self.transactions_folder['cache'] = []
+                if folder_files:
+                    target_fields = vocab.SEARCHABLE_FIELDS.get(folder, [])
+                    folder_names = vocab.TARGET_FOLDERS.get(folder, [])
 
-        # # 2. Load next 50 into cache
-        #     self.transactions_folder['cache'], self.transactions_folder['cache_date'] = statements.load_transactions_db(
-        #     starting_date=last_date
-        # )
-        # def refresh_transaction_cache(self, last_date):
-            
-        #     self.transactions_folder['primary_transactions'], self.transactions_folder['earliest_loaded_date'] = statements.load_transactions_db(
-        #         starting_date=last_date)
+                    for field in target_fields:
+                        field_values = []
+                        for folder_name in folder_names:
+                            folder = folder_files[folder_name]
+                            values = [getattr(item, field) for item in folder]                          
+                            values = [t for t in values if isinstance(t, str)]
+                            field_values.extend(value for value in values if value not in field_values)                      
+                            library[field] = field_values
+            self.library = library
+                    
 
-        #         self.transactions_folder['earliest_loaded_date'] = self.transactions_folder['cache'][-1].transaction_date
-        #         self.transactions_folder['cache'] = []
+                    
 
-        #     # 2. Load next 50 into cache - OUTSIDE the if block
-        #     self.transactions_folder['cache'], self.transactions_folder['cache_date'] = statements.load_transactions_db(
-        #         starting_date=last_date
-        #     )
 class Visibility(Enum):
     PERSONAL = 1
     BUSINESS = 2

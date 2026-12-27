@@ -1,5 +1,14 @@
 
 from datetime import date, datetime
+import logging
+
+
+logging.basicConfig(
+    filename='dreamscape_semantics.log',
+    level=logging.ERROR,
+    format='%(asctime)s - %(levelname)s - %(message)s'
+)
+
 
 
 
@@ -7,6 +16,9 @@ def float_context(float_entry):
     amount_failed = False
     try:
         return float(float_entry), amount_failed
+    except TypeError:
+        amount_faile = True
+        return None, amount_failed
     except ValueError:
         amount_failed = True
         return None, amount_failed
@@ -42,15 +54,22 @@ def date_context(date_str):
         return None, date_failed
     
 
-def validate_context(files: dict, folder: str, index = 0):
+def unlock_files(files: dict, folder: str, index = 0):
     try:
         return files[folder][index]
+    except KeyError:
+        logging.error(f"validation error: SOURCE -- {__name__} method -- validate_contest")
+        return None
     except IndexError:
         return None
 
 def account_context(files: dict, folder: str, index = 0):
     try:
         return files[folder][index]
+    except KeyError:
+        logging.error(f"validation error: SOURCE -- {__name__} method -- account_context")
+        return None
     except IndexError:
         return None
+
 

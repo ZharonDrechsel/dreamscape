@@ -1,13 +1,14 @@
 import sqlite3
 # Connect to the database
-conn = sqlite3.connect(r'\Users\zdrec\projects\fin_app\app\accounting\ledger.db')
+conn = sqlite3.connect(r'\Users\zdrec\projects\fin_app\app\accounting\budget.db')
 cursor = conn.cursor()
 
 
 
-# cursor.execute('''UPDATE transactions
-#                SET is_primary = 1
-#                WHERE transaction_number = 2 AND transaction_classifier = 'debit' ''')
+cursor.execute('''DELETE FROM bil''')
+conn.commit()
+conn.close()
+
 # cursor.execute(''' DELETE from income_source next_occurrence where income_id = 1''')
 # cursor.execute('''UPDATE bills SET initial_date = due_date''')
 # conn.commit()
@@ -24,14 +25,20 @@ cursor = conn.cursor()
 #     print(f" - {col[1]}: {col[2]}")
 # conn.commit()
 
+
 # conn.close()
-cursor.execute('''DELETE from income_source''')
-conn.commit()
-# cursor.execute('''UPDATE bills
-#                SET initial_due_date = '2026-01-20'
-#                WHERE name = 'cable' ''')
+# cursor.execute('''ALTER TABLE income_source ADD COLUMN source_creation DATE;''')
 # conn.commit()
-conn.close()
+# cursor.execute(''' UPDATE income_source set source_creation = "2026-05-23" where income_id = 1;''')
+
+# conn.commit() 
+# cursor.execute(''' UPDATE income_source set source_creation = "2026-06-01" where income_id = 2;''')
+# conn.commit()
+# cursor.execute(''' UPDATE income_source set next_occurrence = "2026-06-01" where income_id = 2;''')
+# conn.commit()
+# cursor.execute(''' UPDATE income_source set first_occurrence = "2026-06-01" where income_id = 2;''')
+# conn.commit()
+# conn.close()
 
 # cursor.execute("UPDATE transactions SET transaction_date = '2026-03-05' " \
 # "WHERE transaction_number = 53")
@@ -55,19 +62,32 @@ conn.close()
 #     FOREIGN KEY (account_code) REFERENCES accounts(account_code)
 # );""")
 # conn.commit()
-# # # # conn.close()
+
+# cursor.execute("""
+# CREATE TABLE IF NOT EXISTS domain_registery(
+#     id INTEGER PRIMARY KEY,
+#     name TEXT UNIQUE,
+#     alias TEXT UNIQUE,
+#     role TEXT,
+#     access_code TEXT,
+#     access_key INTEGER,
+#     FOREIGN KEY(access_key) references domain_registery(id)
+
+# );""")
+# conn.commit()
+# conn.close()
 # # # # conn = sqlite3.connect(r'\Users\zdrec\projects\fin_app\app\accounting\ledger.db')
 # # # # cursor = conn.cursor()
 # cursor.execute(""" CREATE TABLE IF NOT EXISTS income_source(
 #     income_id INTEGER PRIMARY KEY,
 #     source TEXT,
-#     classification TEXT,
+#     classification TEXT NOT NULL,
 #     net_amount REAL NOT NULL,
 #     gross_amount REAL NOT NULL,
 #     tax_amount REAL NOT NULL,
-#     recurrence TEXT,
-#     payment_method TEXT, 
-#     routing TEXT,
+#     recurrence TEXT NOT NULL,
+#     payment_method TEXT NOT NULL, 
+#     routing TEXT NOT NULL,
 #     is_recurring INTEGER NOT NULL DEFAULT 0,
 #     status TEXT NOT NULL DEFAULT 'PAID',
 #     next_occurrence DATE,
@@ -270,97 +290,119 @@ conn.close()
 # # # # # # # # # # # conn.close()
 # try:
 #     data = [
-#     (101, 'cash', 'CAS01', 'asset', 0.00, 'Cash', 'dual'),
-#     (102, 'checking', 'CHK01', 'asset', 0.00, 'Checking', 'personal'),
-#     (103, 'savings', 'SAV01', 'asset', 0.00, 'Savings', 'personal'),
-#     (104, 'business', 'BUS01', 'asset', 0.00, 'Business', 'business'),
-#     (105, 'investments', 'INV01', 'asset', 0.00, 'Investments', 'dual'),
+#     (1, 'system', 'sys', 'administration', 'sys::high::system', None),
+#     (2, 'user', 'user', 'interacion', "user::med::user", None),
+#     (3, 'accounting', 'acc', 'operations', "acc::med::ledger", None),
+#     (4, 'budgeting', 'budg', 'operations', "budg::med::budget", None),
+#     (5, 'analytics', 'data', 'operations', "data::med::ledger", None),
+#     (6, 'planning', 'plan', 'information', "plan::low::budget", None),
+#     (7, 'accounts', 'acn', 'deposition', "acn::low::ledger", 3),
+#     (8, 'transactions', 'txn', 'deposition', "txn::low::ledger", 3),
+#     (9, 'income', 'inc', 'deposition', 'inc::low::ledger', 3),
+#     (10, 'expenses', 'exp', 'anticiapation', 'exp::low::ledger', 3),
+#     (11, 'spending_category', 'cat', 'evaluation', 'cat::low::budget', 4),
+#     (12, 'allocations', 'alc', 'evalutation', 'cat::low::budget', 4)
+#     ]
     
+# #     (106, 'supplies', 'SUP01', 'asset', 0.00, 'Supplies', 'business'),
+# #     (107, 'accounts_receivable', 'ACR01', 'asset', 0.00, 'Accounts Receivable', 'business'),
+# #     (108, 'prepaid_insurance', 'PRI01', 'asset', 0.00, 'Prepaid Insurance', 'dual'),
+# #     (109, 'prepaid_rent', 'PRR01', 'asset', 0.00, 'Prepaid Rent', 'business'),
+# #     (110, 'electronics', 'ELE01', 'asset', 0.00, 'Electronics', 'business'),
+# #     (111, 'vehicle', 'VEH01', 'asset', 0.00, 'Vehicle', 'dual'),
+# #     (112, 'equipment_office', 'EQO01', 'asset', 0.00, 'Office Equipment', 'business'),
+# #     (113, 'property', 'PRO01', 'asset', 0.00, 'Property', 'business'),
+# #     (114, 'equipment_production', 'EQP01', 'asset', 0.00, 'Production Equipment', 'business'),
+
+# #     (115, 'accumulated_depreciation_electronics', 'ACE01', 'asset', 0.00, 'Electronics Acc. Dep.', 'business'),
+# #     (116, 'accumulated_depreciation_vehicle', 'ACV01', 'asset', 0.00, 'Vehicl Acc. Dep.', 'business'),
+# #     (117, 'accumulated_depreciation_equipment_office', 'ACO01', 'asset', 0.00, 'Office Equip. Acc Dep', 'business'),
+# #     (118, 'accumulated_depreciation_equipment_production', 'ACEP01', 'asset', 0.00, 'Production Equip. Acc. Dep.', 'business'),
+# #     (119, 'accumulated_depreciation_property', 'ACP01', 'asset', 0.00, 'Property Acc. Dep.', 'business'),
+# #     (120, 'operations', 'OPR01', 'asset', 0.00, 'Operations', 'business'),
+# #     (201, 'credit_cards', 'CRC02', 'liability', 0.00, 'Credit Cards', 'dual'),
+# #     (202, 'accounts_payable', 'ACP02', 'liability', 0.00, 'Accounts Payable', 'business'),
+# #     (203, 'short_term_loans', 'STL02', 'liability', 0.00, 'Short-Term Loans', 'dual'),
+# #     (204, 'long_term_loans', 'LTL02', 'liability', 0.00, 'Long-Term Loans', 'dual'),
+# #     (205, 'unearned_fees', 'UNF02', 'liability', 0.00, 'Unearned Fees', 'business'),
+# #     (206, 'taxes_payable', 'TAP02', 'liability', 0.00, 'Tax Payable', 'business'),
+# #     (207, 'wages_payable', 'WAP02', 'liability', 0.00, 'Wage Payable', 'business'),
+
+# #     (301, 'common_stock', 'COS03', 'equity', 0.00, 'Common Stock', 'business'),
+# #     (302, 'retained_earnings', 'REE03', 'equity', 0.00, 'Retained Earnings', 'dual'),
+# #     (303, 'net_income', 'NEI03', 'equity', 0.00, 'Net Income', 'dual'),
+# #     (304, 'dividends', 'DIV03', 'equity', 0.00, 'Dividends', 'business'),
+# #     (305, 'owners_draw', 'OWN03', 'equity', 0.00, 'Owners Draw', 'business'),
+
+# #     (401, 'salary', 'SAL04', 'income', 0.00, 'Salary', 'personal'),
+# #     (402, 'interest', 'INT04', 'income', 0.00, 'Interest', 'personal'),
+# #     (403, 'sales_revenue', 'SAR04', 'income', 0.00, 'Sales Revenue', 'business'), 
+# #     (404, 'rent_income', 'REI04', 'income', 0.00, 'Rent Income', 'business'),
+# #     (405, 'capital_gains', 'CAP04', 'income', 0.00, 'Capital Gains', 'dual'),
+# #     (406, 'tax_returns', 'TAI04', 'income', 0.00, 'Tax Income', 'business'),
+# #     (407, 'commission_and_bonuses', 'COM', 'income', 0.00, 'Bonuses', 'dual'),
+# #     (408, 'other', 'OTH04', 'income', 0.00, 'Other Income', 'dual'),
     
-#     (106, 'supplies', 'SUP01', 'asset', 0.00, 'Supplies', 'business'),
-#     (107, 'accounts_receivable', 'ACR01', 'asset', 0.00, 'Accounts Receivable', 'business'),
-#     (108, 'prepaid_insurance', 'PRI01', 'asset', 0.00, 'Prepaid Insurance', 'dual'),
-#     (109, 'prepaid_rent', 'PRR01', 'asset', 0.00, 'Prepaid Rent', 'business'),
-#     (110, 'electronics', 'ELE01', 'asset', 0.00, 'Electronics', 'business'),
-#     (111, 'vehicle', 'VEH01', 'asset', 0.00, 'Vehicle', 'dual'),
-#     (112, 'equipment_office', 'EQO01', 'asset', 0.00, 'Office Equipment', 'business'),
-#     (113, 'property', 'PRO01', 'asset', 0.00, 'Property', 'business'),
-#     (114, 'equipment_production', 'EQP01', 'asset', 0.00, 'Production Equipment', 'business'),
 
-#     (115, 'accumulated_depreciation_electronics', 'ACE01', 'asset', 0.00, 'Electronics Acc. Dep.', 'business'),
-#     (116, 'accumulated_depreciation_vehicle', 'ACV01', 'asset', 0.00, 'Vehicl Acc. Dep.', 'business'),
-#     (117, 'accumulated_depreciation_equipment_office', 'ACO01', 'asset', 0.00, 'Office Equip. Acc Dep', 'business'),
-#     (118, 'accumulated_depreciation_equipment_production', 'ACEP01', 'asset', 0.00, 'Production Equip. Acc. Dep.', 'business'),
-#     (119, 'accumulated_depreciation_property', 'ACP01', 'asset', 0.00, 'Property Acc. Dep.', 'business'),
-#     (120, 'operations', 'OPR01', 'asset', 0.00, 'Operations', 'business'),
-#     (201, 'credit_cards', 'CRC02', 'liability', 0.00, 'Credit Cards', 'dual'),
-#     (202, 'accounts_payable', 'ACP02', 'liability', 0.00, 'Accounts Payable', 'business'),
-#     (203, 'short_term_loans', 'STL02', 'liability', 0.00, 'Short-Term Loans', 'dual'),
-#     (204, 'long_term_loans', 'LTL02', 'liability', 0.00, 'Long-Term Loans', 'dual'),
-#     (205, 'unearned_fees', 'UNF02', 'liability', 0.00, 'Unearned Fees', 'business'),
-#     (206, 'taxes_payable', 'TAP02', 'liability', 0.00, 'Tax Payable', 'business'),
-#     (207, 'wages_payable', 'WAP02', 'liability', 0.00, 'Wage Payable', 'business'),
-
-#     (301, 'common_stock', 'COS03', 'equity', 0.00, 'Common Stock', 'business'),
-#     (302, 'retained_earnings', 'REE03', 'equity', 0.00, 'Retained Earnings', 'dual'),
-#     (303, 'net_income', 'NEI03', 'equity', 0.00, 'Net Income', 'dual'),
-#     (304, 'dividends', 'DIV03', 'equity', 0.00, 'Dividends', 'business'),
-#     (305, 'owners_draw', 'OWN03', 'equity', 0.00, 'Owners Draw', 'business'),
-
-#     (401, 'salary', 'SAL04', 'income', 0.00, 'Salary', 'personal'),
-#     (402, 'interest', 'INT04', 'income', 0.00, 'Interest', 'personal'),
-#     (403, 'sales_revenue', 'SAR04', 'income', 0.00, 'Sales Revenue', 'business'), 
-#     (404, 'rent_income', 'REI04', 'income', 0.00, 'Rent Income', 'business'),
-#     (405, 'capital_gains', 'CAP04', 'income', 0.00, 'Capital Gains', 'dual'),
-#     (406, 'tax_returns', 'TAI04', 'income', 0.00, 'Tax Income', 'business'),
-#     (407, 'commission_and_bonuses', 'COM', 'income', 0.00, 'Bonuses', 'dual'),
-#     (408, 'other', 'OTH04', 'income', 0.00, 'Other Income', 'dual'),
-    
-
-#     (501, 'rent', 'REN05', 'expense', 0.00, 'Rent', 'dual'),
-#     (502, 'grocery', 'GRO05', 'expense', 0.00, 'Grocery', 'personal'),
-#     (503, 'internet', 'INT05', 'expense', 0.00, 'Internet', 'dual'),
-#     (504, 'phone', 'PHO05', 'expense', 0.00, 'Phone', 'dual'),
-#     (505, 'insurance', 'INS05', 'expense', 0.00, 'Insurance', 'dual'),
-#     (506, 'cable', 'CAB05', 'expense', 0.00, 'Cable', 'dual'),
-#     (507, 'utilities', 'UTI05', 'expense', 0.00, 'Utilities', 'dual'),
-#     (508, 'maintenance_and_repairs', 'MAR05', 'expense', 0.00, 'Maintenance', 'dual'),
-#     (509, 'transportation', 'TRA05', 'expense', 0.00, 'Transportation', 'dual'),
-#     (510, 'education', 'EDU05', 'expense', 0.00, 'Education', 'personal'),
-#     (511, 'medical', 'MED05', 'expense', 0.00, 'Medical', 'dual'),
-#     (512, 'entertainment', 'ENT05', 'expense', 0.00, 'Entertainment', 'dual'),
-#     (513, 'property_tax', 'PRT05', 'expense', 0.00, 'Property Tax', 'dual'),
-#     (514, 'vehicle_expense', 'VEX05', 'expense', 0.00, 'Vehicle Expense', 'dual'),
-#     (515, 'supplies_expense', 'SUX05', 'expense', 0.00, 'Supplies Expense', 'business'),
-#     (516, 'office_equipment_expense', 'OEX05', 'expense', 0.00, 'Office Expense', 'business'),
-#     (517, 'production_equipment_expense', 'PEX05', 'expense', 0.00, 'Production Equip Expense', 'business'),
-#     (518, 'electronics_expense', 'ELX05', 'expense', 0.00, 'Electronics Expense', 'business'),
-#     (519, 'property_expense', 'PRX05', 'expense', 0.00, 'Property Expense', 'dual'),
-#     (520, 'miscellaneous', 'MIS05', 'expense', 0.00, 'Miscellaneous Expense', 'dual'),
-#     (521, 'depreciation_property', 'DPR05', 'expense', 0.00, 'Property Depreciation', 'business'),
-#     (522, 'depreciation_office_equipment', 'DOX05', 'expense', 0.00, 'Office Equip. Depreciation', 'business'),
-#     (523, 'depreciation_vehicle', 'DVX05', 'expense', 0.00, 'Vehicle Depreciation', 'business'), 
-#     (524, 'depreciation_electronics', 'DEX05', 'expense', 0.00, 'Electronics Depreciation', 'business'),
-#     (525, 'depreciation_production_equipment', 'DPX05', 'expense', 0.00, 'Production Equip Depreciation', 'business'),
-#     (526, 'cost_of_goods_sold', 'COG05', 'expense', 0.00, 'COG', 'business'),
-#     (527, 'payroll_tax', 'PAT05', 'expense', 0.00, 'Payroll Tax', 'business'), 
-#     (528, 'wages', 'WAG05', 'expense', 0.00, 'Wages', 'business'),
-#     (529, 'advertising_and_marketing', 'ADV05', 'expense', 0.00, 'Marketing', 'business'),
-#     (530, 'dining', 'DIN05', 'expense', 0.00, 'Dining', 'dual'),
-#     (531, 'travel', 'TRV05', 'expense', 0.00, 'Travel', 'dual'), 
-#     (532, 'bank_fees', 'FEE05', 'expense', 0.00, 'Bank Fees', 'dual'),
-#     (533, 'professional_fees', 'PRO05', 'expense', 0.00, 'Professional Fees', 'business')
-# ]
-#     cursor.executemany('''
-#     INSERT INTO accounts (account_number, account_name, account_code, account_type, account_balance, display_name, classification)
-#     VALUES (?, ?, ?, ?, ?, ?, ?)
-#     ''', data)
+# #     (501, 'rent', 'REN05', 'expense', 0.00, 'Rent', 'dual'),
+# #     (502, 'grocery', 'GRO05', 'expense', 0.00, 'Grocery', 'personal'),
+# #     (503, 'internet', 'INT05', 'expense', 0.00, 'Internet', 'dual'),
+# #     (504, 'phone', 'PHO05', 'expense', 0.00, 'Phone', 'dual'),
+# #     (505, 'insurance', 'INS05', 'expense', 0.00, 'Insurance', 'dual'),
+# #     (506, 'cable', 'CAB05', 'expense', 0.00, 'Cable', 'dual'),
+# #     (507, 'utilities', 'UTI05', 'expense', 0.00, 'Utilities', 'dual'),
+# #     (508, 'maintenance_and_repairs', 'MAR05', 'expense', 0.00, 'Maintenance', 'dual'),
+# #     (509, 'transportation', 'TRA05', 'expense', 0.00, 'Transportation', 'dual'),
+# #     (510, 'education', 'EDU05', 'expense', 0.00, 'Education', 'personal'),
+# #     (511, 'medical', 'MED05', 'expense', 0.00, 'Medical', 'dual'),
+# #     (512, 'entertainment', 'ENT05', 'expense', 0.00, 'Entertainment', 'dual'),
+# #     (513, 'property_tax', 'PRT05', 'expense', 0.00, 'Property Tax', 'dual'),
+# #     (514, 'vehicle_expense', 'VEX05', 'expense', 0.00, 'Vehicle Expense', 'dual'),
+# #     (515, 'supplies_expense', 'SUX05', 'expense', 0.00, 'Supplies Expense', 'business'),
+# #     (516, 'office_equipment_expense', 'OEX05', 'expense', 0.00, 'Office Expense', 'business'),
+# #     (517, 'production_equipment_expense', 'PEX05', 'expense', 0.00, 'Production Equip Expense', 'business'),
+# #     (518, 'electronics_expense', 'ELX05', 'expense', 0.00, 'Electronics Expense', 'business'),
+# #     (519, 'property_expense', 'PRX05', 'expense', 0.00, 'Property Expense', 'dual'),
+# #     (520, 'miscellaneous', 'MIS05', 'expense', 0.00, 'Miscellaneous Expense', 'dual'),
+# #     (521, 'depreciation_property', 'DPR05', 'expense', 0.00, 'Property Depreciation', 'business'),
+# #     (522, 'depreciation_office_equipment', 'DOX05', 'expense', 0.00, 'Office Equip. Depreciation', 'business'),
+# #     (523, 'depreciation_vehicle', 'DVX05', 'expense', 0.00, 'Vehicle Depreciation', 'business'), 
+# #     (524, 'depreciation_electronics', 'DEX05', 'expense', 0.00, 'Electronics Depreciation', 'business'),
+# #     (525, 'depreciation_production_equipment', 'DPX05', 'expense', 0.00, 'Production Equip Depreciation', 'business'),
+# #     (526, 'cost_of_goods_sold', 'COG05', 'expense', 0.00, 'COG', 'business'),
+# #     (527, 'payroll_tax', 'PAT05', 'expense', 0.00, 'Payroll Tax', 'business'), 
+# #     (528, 'wages', 'WAG05', 'expense', 0.00, 'Wages', 'business'),
+# #     (529, 'advertising_and_marketing', 'ADV05', 'expense', 0.00, 'Marketing', 'business'),
+# #     (530, 'dining', 'DIN05', 'expense', 0.00, 'Dining', 'dual'),
+# #     (531, 'travel', 'TRV05', 'expense', 0.00, 'Travel', 'dual'), 
+# #     (532, 'bank_fees', 'FEE05', 'expense', 0.00, 'Bank Fees', 'dual'),
+# #     (533, 'professional_fees', 'PRO05', 'expense', 0.00, 'Professional Fees', 'business')
+# # ]
+    # cursor.executemany('''
+    # INSERT INTO domain_registery (id, name, alias, role,  access_code, access_key)
+    # VALUES (?, ?, ?, ?, ?, ?)
+    # ''', data)
 
 # # Commit the transaction
+    # conn.commit()
+
+# # CREATE INDEX idx_due_date ON bills(due_date);""")
+# # conn.commit()
+#     cursor.execute("""
+#     CREATE INDEX idx_name ON domain_registery(name);""")
 #     conn.commit()
-# # # # # # #     print("Data inserted successfully.")
+#     cursor.execute("""
+#     CREATE INDEX idx_alias ON domain_registery(alias);""")
+#     conn.commit()
+#     cursor.execute("""
+#     CREATE INDEX idx_role ON domain_registery(role);""")
+#     conn.commit()
+#     cursor.execute("""
+#     CREATE INDEX idx_access_code ON domain_registery(access_code);""")
+#     conn.commit()
+# # # # # # # #     print("Data inserted successfully.")
 # except sqlite3.Error as e:
-#     print(f"An error occurred: {e}")
+    # print(f"An error occurred: {e}")
 
 # finally:
 #    conn.close()

@@ -11,14 +11,16 @@ class Coordinator:
     
     def __init__(self, communication_log):
 
-        self.department_communications = communication_log ##
+        self.department_communications = communication_log # stores current dialoges / pending implemntation
         
-        self.job = None
+        self.job = None 
         self.processing = None 
 
         self.pending_action = None
         self.reference_files = None
         self.file_name = None
+        self.process = None
+        self.pending_data = {}
         self.process_log = {}
         self.message_log = {}
 
@@ -31,8 +33,39 @@ class Coordinator:
             self.end_of_process = len(self.process_log)
             print(f"created end of process   {self.end_of_process}")
 
-        
+#         Identity information: Who initiated the transaction (user IDs, roles, IP addresses)
+# Temporal data: Precise timestamps (preferably in UTC with millisecond precision)
+# Action details: The specific operation performed and affected resources
+# Transaction parameters: Amount, currency, accounts involved, etc.
+# System state: Application state before and after the transaction
+# Authorization context: What permissions allowed the transaction
+# Reference data: Transaction IDs, request IDs, and correlation IDs for tracing across services
 
+
+
+class Interaction:
+    def __init__(self, event_id, timestamp, actor_id, actor,
+                 interactive_state, department_id, department,
+                 activities, resource, resource_id, context, 
+                 previous_state, end_state,
+                 ):
+        self.event_id = event_id
+        self.timestamp = timestamp
+        self.actor_id = actor_id
+        self.actor = actor
+        self.interactive_state = interactive_state
+        self.department_id = department_id
+        self.deparmtent = department
+        self.activities = activities 
+        self.resource = resource
+        self.resourc_id = resource_id
+        self.context = context
+        self.previous_state = previous_state
+        self.end_state = end_state
+
+
+    def __str__(self):
+        return f"{self.event_id}"
 
     def update_process(self):
         self._tcu += 1

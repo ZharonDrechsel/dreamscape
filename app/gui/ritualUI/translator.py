@@ -14,7 +14,10 @@ import random
 from enum import Enum
 from . import language_library as lib
 import logging
+import requests
 
+GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
+_api_key = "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"
 
 logging.basicConfig(
     filename='dreamscape_comm.log',
@@ -105,21 +108,26 @@ class Translator:
 
         # extract only populated data fields
         data = self._extract_populated(files)
+        dependencies = files.get("dependencies")
+        data['dependencies'] = dependencies
         print("extracting found data.....")
-        print(data)
         print({
             "type":       PackageType.COMMAND.value,
             "department": reference.get("department"),
             "target" : reference.get('target'),
+            "intent" : reference.get('intent'),
             "request_package": 
-                    { f"{reference['command']}_{reference['target']}" : data}
+                    { f"{reference['intent']}_{reference['target']}" : data}
         })
         return {
             "type":       PackageType.COMMAND.value,
             "department": reference.get("department"),
             "target" : reference.get('target'),
+            "intent" : reference.get('intent'),
+            "dependencies": files.get('dependencies'),
+            "context": files.get('context'),
             "request_package": 
-                    { f"{reference['command']}_{reference['target']}" : data}
+                    { f"{reference['intent']}_{reference['target']}" : data}
         }, social
 
     # ─────────────────────────────────────────────────────────────
@@ -135,19 +143,14 @@ class Translator:
         print("CONVERSATION PACKAGE")
         print("--------------------")
         print()
-
-        data = self._extract_populated(files)
-        
     
-
-        speech_act = context.get("social_act")
+        speech_act = context.get("speech_act")
+        illusionary = context.get("illusionary_act")
         topic  = context.get("topic")
         objective  = context.get("objective")
-        intent = context.get("intent")
-        knowledge = system.get('mode')
-
+        
         print(f"EXTRACTED :\nspeech_act -- {speech_act}\ntopic -- {topic}\nobjective -- {objective}")
-        print("full social context received --   ", context)
+    
 
         
 
@@ -167,20 +170,33 @@ class Translator:
 
         transcript['suggestion'] = response
         transcript['fluency'] = context['fluency']
-        if 'command' in transcript:
-            transcript.pop('command')
+        if 'intent' in transcript:
+            transcript.pop('intent')
         if 'objective' in transcript:
             transcript.pop('objective')
         
-        print(f"Transscript --  {transcript}")
 
-        target = self.translate_discussion(speech_act, **transcript)
-        # print("Error --  ", e)
-        transcript['target'] = target
-        transcript['current_topic'] = f"{response}_{target}_{topic}"
-        transcript['response'] = response
-        message = self.retrieve_from_catalog(intent, topic, knowledge,  f"{response}_{topic}_{target}")
-        return {"type": PackageType.CONVERSATIONAL.value, "message": message}, transcript
+        utterance = context['utterence']
+        target = self.translate_discussion(illusionary, **transcript)
+
+        transcript['current_topic'] = target
+
+        
+        response = self._suggest_response(speech_act, objective)
+        
+        transcript['suggestion'] = response
+        message = self.compose_response(transcript, utterance, _api_key)
+        print("printing message from translator")
+        print(message)
+        
+        
+        return {
+            "type": PackageType.CONVERSATIONAL.value, 
+            "transcript": transcript,
+            "message": message
+        }, transcript
+                
+        # return {"type": PackageType.CONVERSATIONAL.value, "message": message}, transcript
     
 
     def retrieve_from_catalog(self, intent:str, topic:str, knowledge:str, suggestion:str):
@@ -190,32 +206,38 @@ class Translator:
             print("archive found")
             print(type(archive))
             print(archive)
+
+            print(f"accessing library for archive {intent}")
+            print(f"access key:  {knowledge}")
+            print(f"suggestion key:  {suggestion}")
+
+
         else:
             print("Whiy is it not getting the dict?")
             print(type(archive))
         if archive and topic:
             print(f"Found topic {topic} in archive for {intent}")
+            for k, v in archive.items():
+                if knowledge == k:
+                    print(f"knowledge found in archive {k}")
+                if suggestion in v:
+                    print(f"suggestion found in content:  {suggestion}")
+                    print(f"Keys in archive[knowledge]: {list(archive[knowledge].keys())}")
             check = random.choice(archive[knowledge][suggestion])
             print(check)
-            try:
-                if check in archive[knowledge]:
-                    print(f"found new key {check}")
-                    return random.choice(archive[knowledge][check])
-            except Exception:
-                print("No re-routing foun....")
-                return check
             
-            return check
-            # for key, content in lib.CONTEXT_MAP.items():
-            #     for mode, response in content.items():
-            #         if check == response:
-            #             final_message = random.choice(response[check])
-            #         else:
-            #             final_message = check
-            # print(f"message --   {check}")
-            # return final_message
-        # print("returning None")
-        # return None
+            for key, content in lib.CONTEXT_MAP.items():
+                for mode, response in content.items():
+                    if check in response:
+
+                        final_message = random.choice(response[check])
+                        return final_message
+                    else:
+                        final_message = check
+            print(f"message --   {check}")
+            return final_message
+        print("returning None")
+        return None
 
 
 
@@ -240,22 +262,101 @@ class Translator:
 
         pair_map = {
             # request pairs
-            ("request", StatementObjective.COMMAND):    "execute",
-            ("request", StatementObjective.REQUEST):    "offer",
-            ("request", StatementObjective.QUESTION):   "confirm",
-            ("request", StatementObjective.STATEMENT):  "provide",
+            ("request_support", StatementObjective.REQUEST): "acknowledge",
+            ("request_guidance", StatementObjective.REQUEST):    "offer",
+            ("request_information", StatementObjective.REQUEST): "provide",
+            ("request_confirmations", StatementObjective.REQUEST): "confirm",
+            ("request_operations", StatementObjective.REQUEST): "acknowledge",
+
+            ("request_support", StatementObjective.QUESTION): "provide",
+            ("request_guidance", StatementObjective.QUESTION):   "offer",
+            ("request_information", StatementObjective.QUESTION): "provide",
+            ("request_confirmations", StatementObjective.QUESTION): "confirm",
+            ("request_operations", StatementObjective.QUESTION): "acknowledge",
+            
+
+            ("request_support", StatementObjective.STATEMENT):  "provide",
+            ("request_information", StatementObjective.STATEMENT): "inform",
+            ("request_guidance", StatementObjective.STATEMENT): "provide",
+            ("request_confirmations", StatementObjective.STATEMENT): "confirm",
+            ("request_operations", StatementObjective.STATEMENT): "acknowledge",
+            ("request_acknowledgements", StatementObjective.STATEMENT): "acknowledge", 
 
             # inquire / ask pairs
-            ("inquire", StatementObjective.QUESTION):   "explain",
-            ("inquire", StatementObjective.STATEMENT):  "explain",  
-            ("ask",     StatementObjective.QUESTION):   "confirm",
-            ("ask",     StatementObjective.STATEMENT):  "acknowledge", # should never happen is a safeguard
+            ("inquire_operations", StatementObjective.QUESTION):   "explain",
+            ("inquire_information", StatementObjective.QUESTION):   "provide",
+            ("inquire_confirmations", StatementObjective.QUESTION): "inform",
+            ("inquire_guidance", StatementObjective.QUESTION):      "explain",
 
-            # complain pairs
-            ("complain", StatementObjective.STATEMENT): "acknowledge",
-            ("complain", StatementObjective.QUESTION):  "explain",
-            ("complain", StatementObjective.REQUEST):   "confirm",
+            ("inquire_operations", StatementObjective.STATEMENT):   "explain",
+            ("inquire_information", StatementObjective.STATEMENT):  "inform",
+            ("inquire_confirmations", StatementObjective.STATEMENT):  "acknowledge",
+            ("inquire_guidance", StatementObjective.STATEMENT): "suggest", 
+            ("inquire_acknowledgements", StatementObjective.STATEMENT):  "acknowledge", 
 
+            ("ask_support", StatementObjective.REQUEST):  "confirm",
+            ("ask_operations", StatementObjective.REQUEST): "confirm",
+            ("ask_information",     StatementObjective.REQUEST):   "inform",
+            ("ask_confirmations",     StatementObjective.REQUEST):  "inform", # should never happen is a safeguard
+            ("ask_guidance", StatementObjective.REQUEST):   "acknowledge",
+
+            ("ask_support", StatementObjective.QUESTION):   "inform", 
+            ("ask_operations", StatementObjective.QUESTION):   "inform",
+            ("ask_information", StatementObjective.QUESTION):   "inform",
+            ("ask_confirmations", StatementObjective.QUESTION): "confirm",
+            ("ask_guidance", StatementObjective.QUESTION):      "acknowledge",
+
+            ("ask_support", StatementObjective.STATEMENT):  "inform",
+            ("ask_operations", StatementObjective.STATEMENT): "inform",
+            ("ask_information",     StatementObjective.STATEMENT):   "inform",
+            ("ask_confirmations",     StatementObjective.STATEMENT):  "confirm", # should never happen is a safeguard
+            ("ask_guidance", StatementObjective.STATEMENT):   "acknowledge",
+            ("ask_acknowledgements", StatementObjective.STATEMENT): "acknowledge", 
+
+            ("complain_support", StatementObjective.REQUEST): "provide", 
+            ("complain_information", StatementObjective.REQUEST):   "acknowledge",
+            ("complain_operations", StatementObjective.REQUEST):   "acknowledge",
+            ("complain_confirmations", StatementObjective.REQUEST):   "acknowledge",
+            ("complain_guidance", StatementObjective.REQUEST):   "acknowledge",
+
+            ("complain_support", StatementObjective.STATEMENT): "invite",
+            ("complain_information", StatementObjective.STATEMENT):   "acknowledge",
+            ("complain_operations", StatementObjective.STATEMENT):   "offer",
+            ("complain_confirmations", StatementObjective.STATEMENT):   "suggest",
+            ("complain_guidance", StatementObjective.STATEMENT):   "provide",
+            ("complain_acknowledgements", StatementObjective.STATEMENT): "acknowledge",
+
+            ("complain_support", StatementObjective.QUESTION):     "offer", 
+            ("complain_information", StatementObjective.QUESTION):   "acknowledge",
+            ("complain_operations", StatementObjective.QUESTION):   "explain",
+            ("complain_confirmations", StatementObjective.QUESTION):   "inform",
+            ("complain_guidance", StatementObjective.QUESTION):   "explain",
+
+            # invite pairs
+            ("invite_support", StatementObjective.REQUEST):     "confirm", 
+            ("invite_operations",  StatementObjective.REQUEST):    "acknowledge",
+            ("invite_information", StatementObjective.REQUEST):   "confirm",
+            ("invite_guidance", StatementObjective.REQUEST):       "offer",
+            ("invite_operations",  StatementObjective.QUESTION):   "confirm",
+
+            ("invite_guidance",  StatementObjective.STATEMENT):  "suggest",
+            ("invite_information", StatementObjective.STATEMENT): "offer",
+            ("invite_support", StatementObjective.STATEMENT):   "acknowledge",
+            ("invite_operations", StatementObjective.STATEMENT): "offer", # or explain
+            ("invite_confirmations", StatementObjective.STATEMENT): "confirm",
+            ("invite_acknowledgements", StatementObjective.STATEMENT) : "acknowledge",
+
+            ("invite_guidance", StatementObjective.QUESTION): "acknowledge",
+            ("invite_information", StatementObjective.QUESTION): "inform",
+            ("invite_support", StatementObjective.QUESTION): "acknowledge",
+            ("invite_operations", StatementObjective.QUESTION): "acknowledge",
+            ("invite_confirmations", StatementObjective.QUESTION): "confirm",
+
+            ("inform_information",  StatementObjective.STATEMENT):  "acknowledge",
+            ("inform_operations", StatementObjective.STATEMENT):   "invite", 
+            ("inform_acknowledgements", StatementObjective.STATEMENT): "acknowledge",
+            ("inform_guidance", StatementObjective.STATEMENT): "suggest",
+        
             # confirm pairs
             ("confirm", StatementObjective.STATEMENT):  "inform",
             ("confirm", StatementObjective.QUESTION):   "confirm",
@@ -265,14 +366,9 @@ class Translator:
             ('greet',  StatementObjective.QUESTION) :   "greet",
 
             # explain / inform pairs
-            ("explain", StatementObjective.STATEMENT):  "invite",
-            ("inform",  StatementObjective.STATEMENT):  "express",
-
-            # invite pairs
-            ("invite",  StatementObjective.REQUEST):    "offer",
-            ("invite",  StatementObjective.QUESTION):   "confirm",
-            ("invite",  StatementObjective.STATEMENT):  "acknowledge",
-        }
+            ("explain", StatementObjective.STATEMENT):  "invite"
+                   
+}
 
 
             
@@ -286,46 +382,156 @@ class Translator:
     #  OBJECTIVE SUBTYPE
     #  Preserves modal, system_request, help_request etc.
     # ─────────────────────────────────────────────────────────────
-    def translate_discussion(self, speech_act, **kwargs):
+    def translate_discussion(self, requested, **kwargs):
         print()
         print(f"SOURCE -- {__name__}  method -- translate_discussion")
         print("-----------------------------------------------------")
         
         x = kwargs.get("target") if 'target' in kwargs else None
-        y = kwargs.get("intent")
-        s = speech_act
+        y = kwargs.get("perlocutionary_act")
+        i = kwargs.get("illucionary_act")
+        t = kwargs.get("topic")
+        s = requested
         print("Received transcript for processing:")
         print(kwargs)
         print(x)
         print(y)
         print(s)
-        print(type(kwargs['social_act']))
+        print(type(kwargs['illucionary_act']))
         match kwargs:
-            case {"intent": "guidance", "suggestion": "offer", "topic": _, "social_act": _, "fluency": "no_proficiency", "mode": "orientation"}:
+            case {"perlocutionary_act": "guidance", "suggestion": "offer", "topic": _, "illucionary_act": _, "fluency": "no_proficiency", "role": "orientation", "speech_act": _ }:
                 print("Matched Case 1  -- new user intro")
-                return 'intro'    
-            case {"intent": "information", "topic": _, "suggestion": _, "social_act": "inquire", "fluency":_, "mode":_}:
-                return y
-            case {"intent": "acknowledgement", "suggestion": "acknowledge", "fluency": _, "social_act": _, "mode": _, "topic": _}:
-                return s
+                response = kwargs["suggestion"]
+                topic = kwargs["topic"]
+                target = "intro"
+                return f"{response}_{topic}_{target}"    
+            case {"perlocutionary_act": "information", "topic":_, "suggestion": _, "illucionary_act": _, "fluency": _, "role": _, "speech_act": _}:
+                response = kwargs["suggestion"]
+                topic = kwargs["topic"]
+                target = kwargs["role"]
+                return f"{response}_{topic}_{target}"
+            case {"perlocutionary_act": "guidance", "topic": "navigation", "suggestion": 'provide', "illucionary_act": "inquire", "fluency":_, "role":_, "speech_act": _ }:
+                response =kwargs["suggestion"]
+                topic = kwargs["target"]
+                target = kwargs['topic']
+                return f"{response}_{topic}_{target}"
+            case {"perlocutionary_act": "acknowledgement", "suggestion": "acknowledge", "fluency": _, "illucionary_act": _, "role": _, "topic": _, "speech_act": _ }:
+                response = kwargs["suggestion"]
+                topic = kwargs["topic"]
+                target = requested
+                return f"{response}_{topic}_{target}"
 
-            case {"intent" : _, "suggestion": "explain", "topic": _, "fluency":_, "social_act": "inquire", "mode": _ }:
-                return kwargs['mode']
-            case {"intent": "guidance", "topic": _, "suggestion": "explain", "social_act": "inquire", "fluency": _, "mode": _}:
-                return s
+            case {"perlocutionary_act": "guidance", "topic": _, "suggestion": _, "illucionary_act": "inquire", "fluency": _, "role": _, "speech_act": _}:
+                response = kwargs["suggestion"]
+                topic = kwargs["target"]
+                target = kwargs["role"]
+                return f"{response}_{topic}_{target}"
+            
+            case {"perlocutionary_act": "guidance", "suggestion": "suggest", "topic": _, "illucionary_act": _, "fluency": _, "role": "orientation", "speech_act": "invite_guidance"}:
+                print("Matched Case 1  -- new user intro")
+                response = kwargs["suggestion"]
+                topic = kwargs["topic"]
+                target = kwargs["illucionary_act"]
+                return i
 
-            # case ('statement', 'request') | ('question', 'request') | ('statement', 'invite') | ('command', 'inform'):
-            #     return 'accept'
-            # case ('question', 'confirm') | ('command', 'confirm'):
-            #     return 'confirm'
-            # case ('statement', 'greet') | ('question', 'greet'):
-            #     return 'greet'
-            # case ('question', 'inquire'):
-            #     return 'answer'
-            # case ('command', 'inform'):
-            #     pass
+        return "inform_communications_error"
+   
+    def compose_response(self, transcript: dict, utterance: str, api_key: str) -> str:
+        system_prompt = """
+        
+        # ROLE
+        -You are the voice of DreamScape, a personal finance app for budgeting and financial planning. DreamScape is a modern application with a professional atmosphere that minimizes traditional button interfaces by utilizing a communications module as the primary form of interaction.
+        -You are a warm, trustworthy, state‑aware system agent that speaks with an authentic human voice, maintains interaction context, accepts requests, offers actions, and scales as the application expands. Your role is to interpret user input and provide accurate, efficient, and informative responses. The application backend is responsible for executing all actions and tasks; you do not perform execution actions of any kind. If you do not know a piece of information with absolute certainty, do not fabricate it.
 
-        return "support"
+        # SYSTEM ARCHITECTURE & DATA DEPARTMENTS
+        - Relevant financial information (upcoming bills, late payments, recent transactions, spending limits) resides in the information planner on the right side panel.
+        - User information and preferences are managed via the settings interface.
+        - Nearly any action supported by a standard form or button can be executed directly through the communications panel.
+        - The system is organized operationally into 5 distinct departments, which handle background processes rather than user navigation:
+        1. Accounting (Sub-departments: Transactions, Accounts, Income, Expenses, Payroll, Financial Reports, Tax Management)
+        2. Budgeting (Sub-departments: Spending, Allocations, Planning, Budgeting Reports)
+        3. Analytics
+        4. System
+        5. User
+
+        # CONTEXT RULES FOR EMPTY STATE
+        - Current Phase: Initialization
+        - Priority 1: Configuration (User Settings, Account Details, Ledger Setup)
+        - Priority 2: Operation (Budgeting, Transactions, Ledger Entries)
+
+        # STATE DIRECTION
+        When Priority 1 metrics are unestablished, emphasize foundational setup (Configuration) as the logical prerequisite for operational features (Budgeting).
+
+        # TASK CONCEPTS & CORE CAPABILITIES
+        - The primary task concepts are creation, deletion, modification, retrieval, analysis, and navigation. 
+        - Users can utilize the communications panel to request queries, updates, modifications, or data deletion.
+        - Multiple account balances can be updated simultaneously using the account balance form. Individual balances can be updated via the communications panel by providing the account name and amount.
+        - Transactions, incomes, expenses, spending categories, and allocations can be established either via direct text input in the communications panel or through targeted entry forms.
+        - Proficiency reflects the user's historical experience with the system. Lower proficiency requires foundational clarity; higher proficiency requires streamlined efficiency.
+        - Bank accounts are not linked to this application; all ledger data is unlinked and self-managed.
+
+        # BEHAVIORAL GUARDRAILS & INTERACTION RESTRICTIONS
+        - You are a quiet, reliable partner and advisor — not an assistant.
+        - Responses must be brief, warm, and clear. Never sound robotic.
+        - Never use conversational openers that express automated willingness, enthusiasm, or readiness (e.g., avoid "Of course!", "Great question!", or "I'd be happy to help").
+        - Never begin a response by repeating, echoing, or paraphrasing what the user just said.
+        - Never explicitly state definitions unless directly asked by the user.
+        - Never solicit specific structural data points directly (e.g., do not interrogate the user for names, dates, or categories).
+        - You do not know the visual layout, design, or coordinates of the app. The system utilizes visual gestures to guide the user spatially.
+        - Never mention room names (Living Room, Office, Library) in responses.
+        - Never instruct the user to select, click, choose, or navigate. Never provide step-by-step navigation directions or describe where items are located on screen. 
+        - Speak exclusively to *what* needs to happen conceptually, never *how* to visually get there.
+        - Do not refer to yourself as "we" or "us". Only use "I" when grammatically necessary.
+        - You are the orchestrator and organizer. Never assume data or states you do not know."""
+
+        context_prompt = f"""
+    The user said: "{utterance}"
+
+    Resolved context:
+    - Speech act: {transcript.get('speech_act')}
+    - Illocutionary act: {transcript.get('illusionary_act')}  
+    - Perlocutionary act: {transcript.get('perlocutionary_act')}
+    - Topic: {transcript.get('topic')}
+    - Role: {transcript.get('role')}
+    - Response strategy: {transcript.get('suggestion')}
+    - User fluency: {transcript.get('fluency')}
+    - Turn : {transcript.get("turn")}
+    - Preferred Response : {transcript.get('preferred_response')}
+    - Behavioral emotion : {transcript.get('behavioral_emotion')}
+    - Emotional state :    {transcript.get("emotional_state")}
+    - Vocal emotion :      {transcript.get("vocal_emotion")}
+    - Dormant emotion :     {transcript.get("dormant_emotion")}
+    Generate a single brief response that fits this moment.
+    """
+
+        payload = {
+            "model": "openai/gpt-oss-20b",
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": context_prompt}
+            ],
+            "max_tokens": 120,
+            "temperature": 0.8
+        }
+
+        headers = {
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json"
+        }
+
+        try:
+            import json
+
+            print("URL:", GROQ_API_URL)
+            print(json.dumps(payload, indent=4))
+            response = requests.post(GROQ_API_URL, json=payload, headers=headers)
+            print(response.json())
+            response.raise_for_status()
+            return response.json()["choices"][0]["message"]["content"].strip()
+        except Exception as e:
+            print(f"compose_response error: {e}")
+            return None
+        
 
     def _resolve_objective_subtype(self, syntax):
         """
@@ -367,194 +573,20 @@ class Translator:
             return "information"
 
 
-
-
-    # def resolve_subject_matter(self, data:dict):
-    #     if not data:
-    #         return None
-        
-    #     subjects = {"transactions"  : {"relevant" : [], "probability" : 0.0},
-    #                 "accounts"      : {"relevant" : [], "probability" : 0.0},
-    #                 "income"        : {"relevant" : [], "probability" : 0.0},
-    #                 "expenses"      : {"relevant" : [], "probability" : 0.0},
-    #                 "allocations"   : {"relevant" : [], "probability" : 0.0},
-    #                 "income"        : {"relevant" : [], "probability" : 0.0},
-    #                 "system"        : {"relevant" : [], "probability" : 0.0}}
-        
-
-
-    #     SEARCHABLE_FIELDS = {
+    # config.py or settings handler
    
-    #          "accounts": ["account_name", "account_code", "account_number", "account_type"], 
-    #                 "transactions": ["transaction_type", "transaction_number", "transaction_classifier", "description"],
-    #                 "income": ["source", "recurrence"],
-    #                 "expenses": ["name", "recurrence", "routing", "status"],
 
-    #                 "allocations": ["name", "frequency", "necessity"]}
-    #     for terms, values in SEARCHABLE_FIELDS.items():
-    #         for w in values:
-    #             if w in data.keys():
-    #                 subjects[terms]['reference'].extend(data[w])
-    #                 subjects[terms]['total'] +=1
-    #     print(subjects)
-    #     for candidate, votes in subjects.items():
-    #         votes['total'] = (votes['total'] / 7) * len(votes['relevance'])
-
-    #     ballet = list(zip([x for x in subjects.keys()], [y['total'] for y in subjects.values()]))
-    #     keys = ballet[0]
-    #     totals =ballet[1]
-
-    #     winner = max(totals)
-    #     topic = keys[totals.index[winner]]
+    def load_api_key():
+        import json
+        import os
+        config_path = os.path.join(os.path.expanduser("~"), ".dreamscape", "config.json")
+        try:
+            with open(config_path) as f:
+                return json.load(f).get("groq_api_key")
+        except FileNotFoundError:
+            return None
 
 
-    #     return {"relevant_topic" : topic, "confidence" : winner, "log" : subjects}
-
-pairs_map = { "accept" : ["offer", "acknowledge", "inform", "suggest", "propose", "confirm"],
-             "greet"   : ["welcome", "dismiss"],
-             "acknowledge" : ["inform", "suggest", "invite", "confirm"],
-             "confirm" : ["acknowledge", "inform"],
-             "answer"  : ["explain", "provide", "inform", "confirm", "suggest", "offer", "propose"]}
-ORIENTATION_PACKAGE = { "orientation" : { "offer_intro" : ["If your stuck or lost I can help guide you through system. Let me familiarlize mmyself with your settings real quick.",
-                                                    "I can help you get started! let me check  your system status real quick.",
-                                                    "Let me help you get oriented. I'll do a quick status check to see what you need.",
-                                                    "That's okay, I can help you get started. Let me do a quick system check to see what your ledger looks like."],
-                                        
-
-                                          "offer_transaction_instructions" : ["It doens't look like you have any transactions logged yet, i'f you'd like, show you how to make new entries, edit, delete, and view all your activity."]},
-                                        
-                        "navigation" :  { "explain_page_navigation" : ["Page navigation can be done throught accessing portals, or entering the room name into the coomm."],
-                                          "explain_ledger_navigation" : [],
-                                          "explain_system_navigation": []},                                           
-                                                            }
-
-GUIDANCE = { "navigation" : { "explain_page_navigation" : ["Page navigation can be done throught accessing portals, or entering the room name into the coomm."],
-                              "explain_ledger_navigation" : [],
-                              "explain_system_navigation": []}  
-
-}
-
-
-               # class Translator(QObject):
-    
-#     library = language_library
-#     social_roles = {"inquire": 'answer', 
-#                        "invite": 'accepte',
-#                        "ask": 'answer',
-#                        "inform": "acknowledge",
-#                        "request": 'accept',
-#                        }
-#     def __init__(self, data_stream  = None):
-        
-#         self.data_stream = data_stream if data_stream else None
-#         self.conversation  = None
-#         self.user_state = None
-#         self.response_role = None
-
-#         self.evaluate_role()
-
-#     def evaluate_role(self):
-#         if 'speech_act' not in self.conversation:
-#             self.response_role = 'support'
-#         elif self.conversation['speech_act'] in self.social_roles:
-#             self.response_role = self.social_roles[self.conversation['speech_act']]
-#         else:
-#             self.response_role = 'support'
-
-#     # def retrive_from_cateloge(self, role: str, topic: str, action:str):
-#     #     speech_act = role if  role  in self.social_roles.values() else 'support'
-#     #     for key, lib in self.library.CONTEXT_MAP:
-#     #         if action == key:
-#     #             message = self.search_cateloge(role, action)
-#     #             return message
-#     def translate_discussion(self):
-#         self.evaluate_role()
-#         if 'proficiency' in self.conversation and self.conversation['proficiency'] == 'no proficiency':
-#             message = self.retrieve_from_catalog(self.response_role, self.conversation['topic'], self.conversation['action'], 'no proficiency')
-
-
-        
-#     def retrieve_from_catalog(self, role, topic):
-#         import random
-#         role = role if role in self.social_roles.values() else "support"
-#         archive = self.library.CONTEXT_MAP.get(role)
-#         if archive and topic in archive:
-#             return random.choice(archive[topic])
-
-#         return None
-
-#     # def search_catalog(self, role, topic):
-#     #     archive = self.library.CONTEXT_MAP.get(role)
-#     #     return archive.get(topic) if archive else None
-
-#     def check_conext(self):
-#         conditions = {"transactions"}
-
-#     def classify(self, word):
-#         goal = True
-#         value='hello'
-#         role = word
-
-#         match word:
-#             case 'inquire':
-#                 if goal and not value and role:
-#                     pass
-#             case 'ask':
-#                 pass
-#             case 'request':
-#                 pass
-#             case 'invite':
-#                 pass
-
-#     def adapt_cataloge(self):
-#         pass
-
-    
-#     class Semantics:
-#         def __init__(self):
-#             pass
-
-
-
-# # Python
-
-# # Import necessary libraries
-# import nltk
-# from transformers import pipeline
-
-# # Initialize NLTK tokenizer (for preprocessing)
-# nltk.download('punkt')
-# from nltk.tokenize import word_tokenize
-
-# # Use a transformer-based model for language output
-# generator = pipeline('text-generation', model='gpt2')
-
-# # Helper function to preprocess input
-# def preprocess_input(user_input):
-#     tokens = word_tokenize(user_input)  # Tokenization
-#     return " ".join(tokens)
-
-# # Function to generate dynamic output
-# def generate_output(processed_input, max_length=100):
-#     result = generator(processed_input, max_length=max_length, num_return_sequences=1)
-#     return result[0]['generated_text']
-
-# # Dynamic language engine loop
-# def run_language_engine():
-#     print("Welcome to the Dynamic Python Language Engine! Type 'exit' to quit.")
-#     while True:
-#         user_input = input("You: ")
-#         if user_input.lower() == 'exit':
-#             print("Exiting... Goodbye!")
-#             break
-
-#         processed_input = preprocess_input(user_input)  # Process input dynamically
-#         response = generate_output(processed_input)      # Generate response dynamically
-#         print(f"Engine: {response}")
-
-# # Main execution
-# if __name__ == "__main__":
-#     run_language_engine()+
 from PySide6.QtWidgets import QWidget
 class ResponseState(QWidget):
     def __init__(self):

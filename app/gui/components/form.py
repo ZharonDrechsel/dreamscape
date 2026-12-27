@@ -366,12 +366,12 @@ class Form(QWidget):
 
 class FixedExpenseUpdateRequest(Form):
     # request = Signal(dict)
-    role = 'revise'
-    receiver = 'bills'
+    role = 'create'
+    receiver = 'accounting'
     def __init__(self, parent = None, formatted = False):
         options = ['Add', 'Delete', 'Edit'] 
         delete = ['bill_name', 'due_date', 'payment']
-        message = {"title" : 'Fiexed Expense Update', 
+        message = {"title" : 'Fiexed Expense Up.date', 
                    'message': 'Enter your monthly bills below'}
         
         entries = {}
@@ -419,8 +419,10 @@ class FixedExpenseUpdateRequest(Form):
         if self.entries:
             if self.selection == 'New':
   
+
+                
                 bill = self.entries['bill_name'].text()
-                date = self.entries['due_date'].text()
+                date = self.entries['due_date']
                 amount = self.entries['payment'].text()
                 routing = self.entries['routing'].text()
                 recurrence = self.entries['recurrence'].text()
@@ -428,21 +430,41 @@ class FixedExpenseUpdateRequest(Form):
 
                 status = 'unpaid'
 
-                data = {1:{'role': self.role, 'recepient': self.recepient, 'option': 'New', 'data': {'bill_name': bill, 'amount': amount, 'date': date, 'status': status, 'routing': routing, 'recurrence': recurrence, 'recurrence_interval': recurrence_interval}}}
-       
+                if isinstance(date, QDateEdit): 
+                    formatted_date = date.date().toString("MM/dd/yyyy") 
+                elif isinstance(date, pydate): 
+                    formatted_date = datetime.strftime(date, "%m/%d/%Y") 
+                else: 
+                    formatted_date = date.text()
+
+
+                data = {"routing" : {1:{'role': self.role, 'receiver': self.receiver, "target": "expenses", "intent" : f"{self.role}_expenses", 'option': 'Delete'}},
+                        'data': {'name': [bill], 'amount': [amount], 'date': [formatted_date], "routing": [routing], "recurrence": [recurrence], "recurrence_interval": [recurrence_interval]}}
+
                 for entry in self.entries.values(): 
                     if isinstance(entry, QDateEdit):
                         entry.setDate(QDate.currentDate())
                     else:
                         entry.setText("")
-
                 return data
+            
             if self.selection == 'Delete':
+
+
+                if isinstance(date, QDateEdit): 
+                    formatted_date = date.date().toString("MM/dd/yyyy") 
+                elif isinstance(date, pydate): 
+                    formatted_date = datetime.strftime(date, "%m/%d/%Y") 
+                else: 
+                    formatted_date = date.text()
+                    
                 bill = self.entries['bill_name'].text()
-                date = self.entries['due_date'].text()
+                date = self.entries['due_date']
                 amount = self.entries['payment'].text()
-                data = {1:{'role': self.role, 'receiver': self.receiver, 'option': 'Delete', 'data': {'name': bill, 'amount': amount, 'date': date}}}
-                for entry in self.entries.values(): entry.setText("")
+                data = {"routing" : {1:{'role': self.role, 'receiver': self.receiver, "intent" : f"{self.role}_expenses", 'option': 'Delete'}},
+                        'data': {'name': [bill], 'amount': [amount], 'date': [date]}}
+                for entry in self.entries.values(): 
+                    entry.setText("")
                 return data
             if self.selection == 'Edit':
 
@@ -454,13 +476,16 @@ class FixedExpenseUpdateRequest(Form):
                 recurrence_interval = self.entries['recurrence_interval'].text()
 
        
-                data = {1:{'role': self.role, 'receiver': self.receiver, 'option': 'Edit', 'data': {bill : {'amount': amount, 'date': date, 'status': status, 'routing': routing, 'recurrence': recurrence, 'recurrence_interval': recurrence_interval}}}}
+                data = {"routing" : {1:{'role': self.role, 'receiver': self.receiver, "intent" : f"{self.role}_expenses", 'option': 'Edit'}},
+                        'data': {bill : {'amount': [amount], 'date': [date], 'status': [status], 'routing': [routing], 'recurrence':[recurrence], 'recurrence_interval': recurrence_interval}}}
+                
                 for entry in self.entries.values(): 
                     if isinstance(entry, QDateEdit):
                         entry.setDate(QDate.currentDate())
                     else:
                         entry.setText("")
                 return data
+            
         for entry in self.entries.values(): 
                 if isinstance(entry, QDateEdit):
                     entry.setDate(QDate.currentDate())
@@ -663,7 +688,7 @@ class NewTransactionEntryRequest(Form):
                     category_name = category.currentText()
                     print(repr(category_name))
                     if category_name == 'cash_deposit':
-                        account_type = 'cash transfer'
+                        account_type = 'cash_transfer'
                         secondary_account = 'cash'
                     else:
                         if selected_type == 'deposit':
@@ -723,7 +748,7 @@ class GoalUdateRequest(Form):
         options = ['New Goal', 'Update Goal', 'Delete Goal', 'Goal Category']
         message = {'title' : 'Goal Update Request', 'message' : "Set new goals and goal dates below."}
         entries = {}
-        labels = {'amount': QLabel('Amount'), 'date': QLabel('Goal Date'), 'reason': QLabel('Goal Reason')}
+        labels = {'amount': QLabel('Amount'), 'date': QLabel('Goal Date'), 'goal_category': QLabel('Goal Category')}
         super().__init__(options=options, message=message, entries=entries, labels=labels)
 
         self.setStyleSheet('''QWidget {background-color: #0218c5;}''')
@@ -756,9 +781,9 @@ class GoalUdateRequest(Form):
     def get_data(self):
         amount = self.entries['amount'].text()
         date = self.entries['date'].text()
-        reason = self.entreis['reason'].text()
+        goal_category = self.entries['goal_category'].text()
 
-        data = {1:{'role': self.role, 'receiver': self.receiver, 'target': 'goal' ,'data': {'reason': [reason], 'float_amount': [amount], 'date': [date]}}}
+        data = {1:{'role': self.role, 'receiver': self.receiver, 'target': 'goal' ,'data': {'goal_category': [goal_category], 'float_amount': [amount], 'date': [date]}}}
         for entry in self.entries.values(): entry.setText("")
         return data
     

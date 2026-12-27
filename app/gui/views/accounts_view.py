@@ -12,12 +12,12 @@ Accounts View for the office accounts display.
 
 
 ## import widgets
-from PySide6.QtWidgets import (QWidget, QFrame, QLabel, QLineEdit, QScrollArea
+from PySide6.QtWidgets import (QPushButton, QWidget, QFrame, QLabel, QLineEdit, QScrollArea
 ) 
 
 ## import layouts
 from PySide6.QtWidgets import (QHBoxLayout, QStackedLayout, QSizePolicy, QVBoxLayout, QGridLayout, QSpacerItem)
-
+from PySide6.QtGui import QIcon, QFont
 ## import components
 from PySide6.QtCore import Qt, QPoint, Signal, QRect, QPropertyAnimation, QEasingCurve, QSize
 from functools import partial
@@ -44,8 +44,10 @@ class AccountView(QWidget):
         #========================================#
 
         self.accounts_container = QWidget()  ## container for all account views
-        self.test_layout = QHBoxLayout()
+        self.test_layout = QVBoxLayout()
         self.accounts_scroll = QScrollArea()
+        self.content_buttons_layout = QHBoxLayout()
+        self.test_layout.addLayout(self.content_buttons_layout)
 
   
         # self.other_layout = QVBoxLayout()
@@ -53,16 +55,13 @@ class AccountView(QWidget):
         # self.test_layout.addLayout(self.other_layout)
         # self.setMaximumHeight(500)
         self.accounts_scroll.setWidgetResizable(True)
-        self.accounts_scroll.viewport().setStyleSheet(" {background-color: transparent;} ")
+        # self.accounts_scroll.viewport().setStyleSheet(" QWidget {background-color: transparent;} ")
         #=========================================#
         # Initialize the account view and button
         #=========================================#
    
 
         self.update_form = AccountBalanceUpdateForm()  
-        # self.test = NewTransactionEntryRequest()
-        print(f"SOURCE  {__name__}  method __init__")
-        print(f"balance form sise hint  {self.update_form.sizeHint()}")
         for (classification, label), button in zip(self.update_form.account_types.items(), self.update_form.panel_buttons):
             button.clicked.connect(lambda _, c=classification: self.show_account_forms(c))
 
@@ -81,22 +80,35 @@ class AccountView(QWidget):
             "expense": AccountCategoryView("expense"),
         }
 
+        self.pages = {"balances" : QPushButton("Balances"),
+                      "accounts" : QPushButton("Chart of Accounts"),
+                      "balance_form" : QPushButton("Balance Update Form")}
+        page_buton_font = QFont("Nexa", 16)
+        self.content_buttons_layout.setSpacing(50)
+        self.content_buttons_layout.setAlignment(Qt.AlignTop)
+        
+        for key, btn in self.pages.items():
+            btn_frame = QFrame()
+            btn_blanket = QHBoxLayout()
+            btn_frame.setLayout(btn_blanket)
+            btn_blanket.addWidget(btn)
+            btn_frame.setObjectName(f"{key}_button")
+            btn_frame.setMaximumHeight(65)
+            btn_frame.setSizePolicy(QSizePolicy.Minimum, QSizePolicy.Fixed)
+            btn.setFont(page_buton_font)
+            btn.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
+            btn_frame.setStyleSheet(f"QFrame#{key}_button " "{background: #0f0f0f; color: #d3a1c0; border-left: 2px outset #d3a1c0; border-right: 2px outset #d3a1c0; border-bottom: 2px outset #d3a1c0; border-radius: 6px; padding-bottom: 20px;}")
+            btn.setStyleSheet("QPushButton {background: transparent; border: none; color: #4682b4;}")
+            btn.clicked.connect(partial(self.toggle_account_update_form))
+            self.content_buttons_layout.addWidget(btn_frame)
+
+        self.content_buttons_layout.setContentsMargins(10, 2, 10, 2)
         self.fill_accounts()
         full_layout = QVBoxLayout()
-        # first = QHBoxLayout()
-        # second = QHBoxLayout()
-        # third = QHBoxLayout()
 
-        # first.addWidget(self.categories['asset'])
-        # first.addWidget(self.categories['liability'])
-        # second.addWidget(self.categories['expense'])
-        # third.addWidget(self.categories['income'])
-        # third.addWidget(self.categories['equity'])
+
         for name, view in self.categories.items():
             full_layout.addWidget(view)
-        # full_layout.addLayout(first)
-        # full_layout.addLayout(second)
-        # full_layout.addLayout(third)
 
         h_widget = QFrame()
         h_widget.setLayout(full_layout)
@@ -104,11 +116,10 @@ class AccountView(QWidget):
         self.accounts_stack.addWidget(self.accounts_scroll)
         h_widget.setStyleSheet("QFrame {background: #0f0f0f}")
         
-        # second.setAlignment(Qt.AlignLeft)
-        self.accounts_stack.addWidget(self.accounts_scroll)
+   
         self.accounts_stack.addWidget(self.update_form)
-        # self.accounts_stack.addWidget(self.test)
         self.accounts_container.setLayout(self.accounts_stack)
+        self.test_layout.addLayout(self.content_buttons_layout)
         self.test_layout.addWidget(self.accounts_container)
 
         self.setLayout(self.test_layout)
@@ -140,12 +151,14 @@ class AccountView(QWidget):
         if self.data_stream.file_manager.file_cabinet.accounts_folder['accounts']:
             files = self.data_stream.file_manager.file_cabinet.accounts_folder['accounts']
             for index, acc in enumerate(files, start = 0):
-                if acc.account_type in all_accounts and (acc.classificaton == 'personal' or acc.classificaton == 'dual'):
+                if acc.account_type in all_accounts and (acc.classification == 'personal' or acc.classification == 'dual'):
                     all_accounts[acc.account_type].append(acc)
         if all_accounts:
             for i, (name, type_accounts) in enumerate(all_accounts.items(), start = 0):
                 self.seperate_account_types(type_accounts)
    
+
+
     def seperate_account_types(self, accounts):
         header_layout = QHBoxLayout()
         header_holder = QFrame()
@@ -153,14 +166,12 @@ class AccountView(QWidget):
         
         account_type = accounts[0].account_type
         header_holder.setObjectName(f"{account_type}_card")
-        # header_holder.setStyleSheet(f"QFrame#{account_type}_card" " {border-bottom: 2px solid white;")
         header_holder.setStyleSheet(
     f"QFrame#{account_type}_card {{ border-bottom: 2px solid white;}}"
 )
 
         header = QLabel(account_type.capitalize())
         header_layout.setAlignment(Qt.AlignTop)
-        # header.setAlignment(Qt.AlignTop)
         header.setStyleSheet("font-family: 'Nexa'; font-size: 22px; color: #d3a1c0; font-weight: bold;")
         header_layout.addWidget(header)
         self.categories[account_type].add_header(header_holder)
@@ -194,9 +205,9 @@ class AccountView(QWidget):
         self.animation.start()
         self.revealed = not self.revealed
 
-    def refresh_accounts(self):
 
-        
+
+    def refresh_accounts(self):
         all_accounts = {'asset': [], 'liability': [], 'equity': [], 'income': [], 'expense': []}
         if self.data_stream.file_manager.file_cabinet.accounts_folder['accounts']:
             files = self.data_stream.file_manager.file_cabinet.accounts_folder['accounts']
@@ -208,7 +219,6 @@ class AccountView(QWidget):
             for i, (name, type_accounts) in enumerate(all_accounts.items(), start = 0):
 
                 account_class = self.categories[name]
-                account_class.clear_grid()
           
                 for index, acc in enumerate(type_accounts, start = 0):
                     account_class.add_account(acc, index)
@@ -243,17 +253,13 @@ class AccountView(QWidget):
                 self.delete_layout(item.layout())
 
     def reset_accounts_grid(self, cat_layout, g_layout):
-        # Remove old grid from parent
         self.remove_layout(cat_layout, g_layout)
-
-        # Delete all children of the old grid
         self.delete_layout(self.accounts_grid)
-
-        # Create a new grid
         self.accounts_grid = QGridLayout()
-
-        # Add it back to the parent layout
         cat_layout.insertLayout(1, self.accounts_grid)
+
+
+
 
 class AccountCategoryView(QFrame):
     """
@@ -263,26 +269,18 @@ class AccountCategoryView(QFrame):
 
     def __init__(self, category_name):
         super().__init__()
-        self.setObjectName(f"{category_name}_frame")
-        # self.setFrameShape(QFrame.Shape.Panel)
-        # self.setLineWidth(3)    
+        self.setObjectName(f"{category_name}_frame")   
         self.setStyleSheet(f"QFrame#{category_name}_frame " "{background: #0f0f0f; border-top: 5px outset #d3a1c0; border-right: 2px ridge #d3a1c0; border-left: 2px ridge #d3a1c0; border-bottom: 1px outset #d3a1c0; border-radius: 6px; padding: 2px}")
         self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Minimum)
-        # self.setStyleSheet("QFramee {border-top: 5px outset #d3a1c0; border-right: 2px ridge #d3a1c0; border-left: 2px ridge #d3a1c0; border-bottom: 1px outset #d3a1c0; border-radius: 6px; padding: 2px}")
+        
         self.section_layout = QHBoxLayout()
-
         self.category_layout = QVBoxLayout()
         self.accounts_grid = QGridLayout()
-        # self.entries = QVBoxLayout()
+        
         self.accounts_grid.setSpacing(10)
         self.accounts_grid.setHorizontalSpacing(30)
-        # self.accounts_grid.setContentsMargins(10, 5, 10, 5)
         self.category_layout.setContentsMargins(5, 5, 5, 5)
-        # self.category_layout.setAlignment(Qt.AlignCenter)
 
-        # self.category_layout.addLayout(self.section_layout)
-        # self.category_layout.addLayout(self.accounts_grid)
-        # self.category_layout.addStretch()
         self.setLayout(self.category_layout)
         
 
@@ -294,19 +292,16 @@ class AccountCategoryView(QFrame):
         balance_layout = QHBoxLayout()
         balance_frame.setLayout(balance_layout)
         balance_frame.setObjectName(account.display_name)
-        # balance_frame.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Minimum)
         balance_frame.resize(QSize(300, 300))
         balance_frame.setMaximumHeight(400)
         label = QLabel(account.display_name)
-        # section = QLabel(account.account_type)
-        # section.setStyleSheet("font-family: 'Georgia'; font-size: 16px; font-weight: bold; color: black")
-        # self.category_layout.addWidget(section)
+      
         label.setStyleSheet("font-family: 'Nexa'; font-size: 18px; font-weight: bold; color: #4682b4")
         label.setMaximumHeight(40)
         amount = QLabel(f"${account.account_balance:.2f}")
+        
         amount.setStyleSheet("font-family: 'Space Mono'; font-size: 18px; color: gold;")
         amount.setMaximumHeight(40)
-        # amount.setMinimumWidth(80)
         balance_frame.setStyleSheet(f"QFrame#{account} {{background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1, stop: 0 #0f0f0f, stop: 1 transparent); border-bottom: 2px ridge black; border-top:6px ridge #0d1f3c;}}")
         # self.entries.addWidget(QLineEdit())
         # MAX_ROWS = 5
@@ -316,35 +311,11 @@ class AccountCategoryView(QFrame):
         balance_layout.addWidget(label)
         balance_layout.addWidget(amount)
         self.category_layout.addWidget(balance_frame)
-        # self.accounts_grid.addWidget(label, row, col , alignment=Qt.AlignLeft| Qt.AlignTop)      # row first, then column
-        # self.accounts_grid.addWidget(amount, row, col + 1, alignment=Qt.AlignLeft| Qt.AlignTop)
-        # section = QLabel(account.account_type)
-        # section.setStyleSheet("font-family: 'Georgia'; font-size: 16px; font-weight: bold; color: black")
-        # self.section_layout.addWidget(section)
 
-    # def clear_grid(self):
-    #     while self.accounts_grid.count():
-    #         item = self.accounts_grid.takeAt(0)
-    #         widget = item.widget()
-    #         if widget is not None:
-    #             widget.deleteLater()
+
 
     def add_header(self, name):
         self.accounts_grid.addWidget(name, 0, 0, 1, 10)
         self.accounts_grid.setColumnStretch(0, 2)
         
 
-
-    
-
-        # row_frame.mousePressEvent =  partial(self.show_popup, dialog, row_frame) ##self.show_popup(account.account_name, str(account.account_balance))
-
-# from PySide6.QtCore import QSize
-# class AccountView(QFrame):
-#     def sizeHint(self):
-#         return QSize(600, 2100)
-
-# from PySide6.QtCore import QSize
-# class AccountCategoryView(QFrame):
-#     def sizeHint(self):
-#         return QSize(300, 300)

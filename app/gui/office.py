@@ -19,8 +19,8 @@ including transaction entry, account management, and reporting tasks.
 # PySide6 Widgets
 from PySide6.QtWidgets import (
     QVBoxLayout, QHBoxLayout, QStackedLayout, QFormLayout,
-    QWidget, QTableView, QFrame, QLabel, QPushButton, QTextEdit, QLineEdit,
-    QSizePolicy, QHeaderView,  QApplication, QGraphicsOpacityEffect, QGridLayout, QStyledItemDelegate
+    QWidget, QTableView, QFrame, QLabel, QPushButton, QLineEdit,
+    QSizePolicy, QHeaderView,  QGraphicsOpacityEffect, QGridLayout, QStyledItemDelegate
 )
 
 # PySide6 Core
@@ -31,19 +31,16 @@ from PySide6.QtGui import QColor, QPalette, QBrush, QRadialGradient, QFont, QPen
 
 # Internal imports
 from ..skyline import SkyLine
-from ..gui.views.transaction_model import TransactionModel
-from ..gui.views.accounts_view import AccountView
-from ..gui.account_balance_update_form import AccountBalanceUpdateForm
+# from ..gui.views.accounts_view import AccountView
 from ..gui.components.form import NewTransactionEntryRequest
 from ..gui.components.form import FixedExpenseUpdateRequest
 from ..gui.components.form import IncomeEntryRequest
-from ..gui.components.form import GoalUdateRequest
 from ..gui.components.form import AllocationCreationForm
 from ..gui.components.form import Form
 from ..gui.views.expenseview import ExpenseView # type: ignore
 # from ..gui.components.communications import Communications
 from ..gui.views.cash_flow_view import CashFlowView # type: ignore
-from ..gui.components.environments import OfficeEnvironment
+# from ..gui.components.environments import OfficeEnvironment
 
 
 # ============================================================================
@@ -78,7 +75,7 @@ class Office(QWidget):
         self.controller = controller
 
         # self.transaction_ledger = self.data_stream.get_transactions()
-        self.system_records.archive_opened.connect(self.display_transactions)
+        # self.system_records.archive_opened.connect(self.display_transactions)
         
         # ===================================================================
         #                   INITIALIZE SKYLINE HEADER
@@ -126,15 +123,13 @@ class Office(QWidget):
         self.communications = comm
         self.transaction_form = NewTransactionEntryRequest()
         self.fixed_expense_form = FixedExpenseUpdateRequest()
-        self.account_update_form = AccountBalanceUpdateForm()
-        self.accounts_file = AccountView(self.data_stream)
+
         self.transaction_view = QTableView()
         self.expnseview = ExpenseView(files = self.data_stream)
         self.forecast_button_layout = QHBoxLayout()
         self.forecast_button = QPushButton("forecast")
         self.transaction_cache = self.data_stream.file_manager.display_transactions
 
-        my_environment = OfficeEnvironment()
 
 
         
@@ -150,10 +145,10 @@ class Office(QWidget):
    
         ## Display functons for views, buttnos, and page styling
         self.build_frame()
-        self._create_transaction_view()
-        self._create_account_view()
+        # self._create_transaction_view()
+        # self._create_account_view()
         self._create_navigation_buttons()
-        self._create_content_buttons()
+        # self._create_content_buttons()
 
 
         
@@ -179,8 +174,7 @@ class Office(QWidget):
         
         self.portal_layout.addLayout(self.comm_layout)
         self.portal_layout.addWidget(self.portal)
-        self.comm_layout.addWidget(my_environment.interaction_window, 1)
-        self.comm_layout.addWidget(my_environment.response_info)
+       
         self.portal_widget.setLayout(self.portal_layout)
         
         self.full_page_layout.addWidget(self.desktop_widget,2)
@@ -202,34 +196,11 @@ class Office(QWidget):
 
         self.full_page_layout.setSpacing(10)
         self._apply_gradient_background()
-        
-        # ======================================
-        # Final Page Assembly
-        # ======================================
-        
-
-
-        # self.page_layout.addWidget(self.skyline)
-        # self.page_layout.addLayout(self.page_options_layout)
-        # self.page_layout.addWidget(self.full_page_widget, 1)  # allow vertical stretch
-        # self.page_layout.addStretch()
-
-        
-        # Add forecast button
-
-        # self.forecast_button.clicked.connect(self.skyline.toggle_header)
-        # self.forecast_button_layout.addWidget(self.forecast_button)
-
-
-        # self.page_layout.addStretch()
-        
-        
+ 
         
         
         self.transaction_form.request.connect(self.interpret_request)
-        # self.communications.request_form_button.clicked.connect(lambda: self.set_request_form_options())
         self.desktop_widget.setObjectName('desktop')
-        # self.desktop_widget.setStyleSheet("QFrame#desktop {border: 15px double grey ; border-radius 20px; margin: 2px; } ")
     
     def build_frame(self):
         self.setLayout(self.page_layout)
@@ -258,76 +229,76 @@ class Office(QWidget):
             self.data_stream.process_pattern(message)
 
 
-    def _create_transaction_view(self):
-        """Create and configure the transaction table view."""
+    # def _create_transaction_view(self):
+    #     """Create and configure the transaction table view."""
         
 
         
-        self.model = TransactionModel(self.transaction_cache)
-        font = QFont()
+    #     self.model = TransactionModel(self.transaction_cache)
+    #     font = QFont()
 
-        self.transaction_view.setModel(self.model)
-        self.transaction_view.setAlternatingRowColors(False)
+    #     self.transaction_view.setModel(self.model)
+    #     self.transaction_view.setAlternatingRowColors(False)
     
-        self.transaction_view.setStyleSheet("""
-            QTableView {
-                                            background: #0f0f0f;
-                gridline-color: transparent;
-                color: transparent;
-                font-weight: bold;
-                margin: 5px;
-                padding: 20px;
-                font-size: 18pt;
+    #     self.transaction_view.setStyleSheet("""
+    #         QTableView {
+    #                                         background: #0f0f0f;
+    #             gridline-color: transparent;
+    #             color: transparent;
+    #             font-weight: bold;
+    #             margin: 5px;
+    #             padding: 20px;
+    #             font-size: 18pt;
                                             
-            }
-                                            QTableView::item ( border: none;)
+    #         }
+    #                                         QTableView::item ( border: none;)
            
-                                            QTableView::viewport { background: transparent; }
-        """)
+    #                                         QTableView::viewport { background: transparent; }
+    #     """)
 
 
-        header = self.transaction_view.horizontalHeader()
-        font.setPointSize(14)  # Set desired font size
-        font.setBold(True)     # Optional: make it bold
-        header.setFont(font)
-        fixed_height = 60  
+    #     header = self.transaction_view.horizontalHeader()
+    #     font.setPointSize(14)  # Set desired font size
+    #     font.setBold(True)     # Optional: make it bold
+    #     header.setFont(font)
+    #     fixed_height = 60  
 
-        self.transaction_view.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
-        self.transaction_view.verticalHeader().setDefaultSectionSize(fixed_height)
-        self.transaction_view.viewport().setStyleSheet("border: none;")
-        self.transaction_view.setItemDelegate(TransactionDelegate(self.transaction_view))
-        header.setVisible(False)
-        self.desktop_layout.addWidget(self.transaction_view)
-        self.transaction_view.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+    #     self.transaction_view.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
+    #     self.transaction_view.verticalHeader().setDefaultSectionSize(fixed_height)
+    #     self.transaction_view.viewport().setStyleSheet("border: none;")
+    #     self.transaction_view.setItemDelegate(TransactionDelegate(self.transaction_view))
+    #     header.setVisible(False)
+    #     self.desktop_layout.addWidget(self.transaction_view)
+    #     self.transaction_view.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
         
-        scrollbar = self.transaction_view.verticalScrollBar()
-        scrollbar.valueChanged.connect(self.check_scroll_position)
+    #     scrollbar = self.transaction_view.verticalScrollBar()
+    #     scrollbar.valueChanged.connect(self.check_scroll_position)
 
-    def check_scroll_position(self, value):
-        sb = self.transaction_view.verticalScrollBar()
-        last = self.data_stream.file_manager.get_last_transaction_date() 
-        if value == sb.maximum(): 
-            if self.data_stream.file_manager.file_cabinet.transactions_folder.get('end_of_data'):
-                return
+    # def check_scroll_position(self, value):
+    #     sb = self.transaction_view.verticalScrollBar()
+    #     last = self.data_stream.file_manager.get_last_transaction_date() 
+    #     if value == sb.maximum(): 
+    #         if self.data_stream.file_manager.file_cabinet.transactions_folder.get('end_of_data'):
+    #             return
             
-            self.data_stream.file_manager.update_display_data()
-            self.display_transactions(is_open = True)
+    #         self.data_stream.file_manager.update_display_data()
+    #         self.display_transactions(is_open = True)
 
 
-    def _create_account_view(self):
-        """Create the account view and add to desktop layout."""
+    # def _create_account_view(self):
+    #     """Create the account view and add to desktop layout."""
         
-        v_layout = QVBoxLayout()
-        h_layout = QHBoxLayout()
-        push_widget = QWidget()
-        final_widget = QWidget()
-        # self.accounts_file.setSizePolicy(QSizePolicy.Minimum, QSizePolicy.Fixed)
-        push_widget.setLayout(h_layout)
-        h_layout.addWidget(self.accounts_file)
-        v_layout.addWidget(self.contents_widget)
-        v_layout.addWidget(push_widget)
-        final_widget.setLayout(v_layout)
-        self.desktop_layout.addWidget(final_widget)
+    #     v_layout = QVBoxLayout()
+    #     h_layout = QHBoxLayout()
+    #     push_widget = QWidget()
+    #     final_widget = QWidget()
+    #     # self.accounts_file.setSizePolicy(QSizePolicy.Minimum, QSizePolicy.Fixed)
+    #     push_widget.setLayout(h_layout)
+    #     h_layout.addWidget(self.accounts_file)
+    #     v_layout.addWidget(self.contents_widget)
+    #     v_layout.addWidget(push_widget)
+    #     final_widget.setLayout(v_layout)
+    #     self.desktop_layout.addWidget(final_widget)
 
 
 
@@ -343,7 +314,7 @@ class Office(QWidget):
         button_style = """
             QPushButton {
                 border: 0px;
-                background: transparecontent_buttons_layoutnt;
+                background: transparetcontent_buttons_layoutnt;
                 color: #4682b4;
                 padding-right: 10px;
             }
@@ -391,71 +362,7 @@ class Office(QWidget):
         self.page_options_layout.setSpacing(25)
 
     
-    def _create_content_buttons(self):
-        """Create table of contents buttons for account categories."""
-        # Create font
-        font = QFont()
-        font.setFamily("Georgia")
-        font.setPointSize(18)
-        font.setBold(True)
-        font.setItalic(True)
-        
-        button_style = """
-            QPushButton {
-                border: 0px;
-                background-color: #0f0f0f;
-                color: white;
-                padding-right: 10px;
-            }
-        """
-        
-        # Create buttons dictionary
-        self.content_buttons = {
-            'asset_content_button': QPushButton("Assets"),
-            'liability_content_button': QPushButton('Liabilities'),
-            'equity_content_button': QPushButton('Equity'),
-            'incomes_content_button': QPushButton('Income'),
-            'expense_content_button': QPushButton('Expense'),
-            'update_balances_button': QPushButton('update')
-        }
-        
-        # Style and add buttons
-        for button in self.content_buttons.values():
-            button.setStyleSheet(button_style)
-            button.setFont(font)
-            self.table_of_contents_layout.addWidget(button)
-        
-        self.content_buttons['asset_content_button'].clicked.connect(
-            lambda: self.accounts_file.accounts_stack.setCurrentIndex(0)
-        )
-        self.content_buttons['liability_content_button'].clicked.connect(
-            lambda: self.accounts_file.accounts_stack.setCurrentIndex(1)
-        )
-    
-        self.content_buttons['update_balances_button'].clicked.connect(
-            lambda: self.accounts_file.accounts_stack.setCurrentIndex(2)
-        )
 
-
-    def set_request_form_options(self):
-        from PySide6.QtWidgets import QMenu
-        pos = self.communications.request_form_button.mapToGlobal(QPoint(0, self.communications.request_form_button.height()))
-        
-        self.menu = QMenu(self)
-        # self.update_accounts = self.menu.addAction("Account Balance Form")
-        # self.update_accounts.triggered.connect(lambda : self.request(AccountBalanceUpdateForm))
-        self.enter_transactions = self.menu.addAction('Transaction Form')
-        self.enter_transactions.triggered.connect(lambda : self.request(NewTransactionEntryRequest))
-        self.add_incomes = self.menu.addAction('Income Form')
-        self.add_incomes.triggered.connect(lambda : self.request(IncomeEntryRequest))
-        self.add_expenses = self.menu.addAction('Expense Form')
-        self.add_expenses.triggered.connect(lambda : self.request(FixedExpenseUpdateRequest))
-        self.add_allocationns = self.menu.addAction('Allocation Form')
-        self.add_allocationns.triggered.connect(lambda : self.request(AllocationCreationForm))
-        self.update_goal = self.menu.addAction('Goal Form')
-
-        self.menu.move(pos)
-        self.menu.show()
 
 
     def _apply_gradient_background(self):
@@ -474,19 +381,19 @@ class Office(QWidget):
         self.full_page_widget.setPalette(palette)
 
     
-    def display_transactions(self, is_open):
-        """
-        Display all transactions in the table view.
+    # def display_transactions(self, is_open):
+    #     """
+    #     Display all transactions in the table view.
 
-        Parameters
-        ----------
-        is_open : bool
-            Signal indicating if file is loaded
-        """
-        if is_open:
-            self.transaction_cache = self.data_stream.file_manager.display_transactions
-            self.model.rows = self.transaction_cache
-            self.model.layoutChanged.emit()
+    #     Parameters
+    #     ----------
+    #     is_open : bool
+    #         Signal indicating if file is loaded
+    #     """
+    #     if is_open:
+    #         self.transaction_cache = self.data_stream.file_manager.display_transactions
+    #         self.model.rows = self.transaction_cache
+    #         self.model.layoutChanged.emit()
 
 
 
@@ -584,43 +491,6 @@ class Office(QWidget):
 
         self.forms_open = not self.forms_open
         
-        
-    # def fade_out(self, duration=400):
-    #     from PySide6.QtCore import QSequentialAnimationGroup
-    #     # Reuse the same opacity effect if it exists
-    #     effect = self.forms_container.graphicsEffect()
-    #     if effect is None:
-    #         effect = QGraphicsOpacityEffect(self.forms_container)
-    #         self.forms_container.setGraphicsEffect(effect)
-
-    #     fade = QPropertyAnimation(effect, b"opacity")
-    #     fade.setDuration(duration)
-    #     fade.setStartValue(1)
-    #     fade.setEndValue(0)
-
-    #     shrink = QPropertyAnimation(self.forms_container, b"maximumSize")
-    #     shrink.setDuration(duration)
-    #     shrink.setEndValue(QSize(0, 0))
-
-    #     group = QSequentialAnimationGroup()
-    #     group.addAnimation(fade)
-    #     group.addAnimation(shrink)
-
-        # def cleanup():
-        #     # delete the form inside the container
-        #     layout = self.forms_container.layout()
-        #     if layout.count():
-        #         w = layout.takeAt(0).widget()
-        #         w.deleteLater()
-
-        #     # reset container size for next open
-        #     self.forms_container.setMaximumSize(QSize(16777215, 16777215))
-
-        # group.finished.connect(cleanup)
-        # group.start()
-
-        # self.anim_group = group
-        # self.forms_open = False
 
 
     def overview(self):
@@ -697,56 +567,6 @@ class Drawer(QWidget):
         self.anim.start()
 
 
-# class Environment(QFrame):
-#     def __init__(self, parent = None):
-#         super().__init__(parent)
-#         self.setObjectName('BaseEnvironment')
-
-#         self.name = "Zharon"
-
-# class OfficeEnvironment(Environment):
-#     def __init__(self, parent = None):
-#         super().__init__(parent)
-#         self.setObjectName('OfficeEnvironment')
-
-#         self.office_environment_layout = QVBoxLayout()
-#         self.header_layout = QHBoxLayout()
-#         self.desk_drawers = QStackedLayout()
-#         self.row_one_layout = QHBoxLayout()
-#         self.row_two_layout = QHBoxLayout()
-#         self.options_layout = QVBoxLayout()
-
-
-#         # manage_accounts_button = QPushButton('Manage Accounts')
-#         # manage_transactions_button = QPushButton('Manage Transactions')
-#         # manage_accounts_button.setStyleSheet( """ QPushButton {background-color: #000000; border: 0px} """)
-#         # font = QFont('Georgia', 18)
-#         # manage_transactions_button.setStyleSheet( """ QPushButton {background-color: #000000; border: 0px} """)
-#         # manage_accounts_button.setFont(font)
-#         # manage_transactions_button.setFont(font)
-
-
-#         header_title = QLabel("Office Space")
-    
-
-#         header_title.setStyleSheet("""QLabel {color: lightblue; font-size: 24px; font-family: Georgia;}""")
-#         message_label = QLabel("Use the query bar or select one of the options")
-#         message_label.setStyleSheet("""QLabel {color: #118C4F; font-size: 18px; font-family: Georgia; font-style: italics;}""")
-
-#         self.header_layout.addWidget(header_title)
-#         self.header_layout.addStretch()
-
-#         self.row_one_layout.addWidget(self.manage_accounts_button)
-#         self.row_one_layout.addWidget(manage_transactions_button)
-#         self.options_layout.addLayout(self.row_one_layout)
-#         self.office_environment_layout.addLayout(self.header_layout)
-#         self.office_environment_layout.addWidget(message_label)
-#         self.office_environment_layout.addLayout(self.options_layout)
-#         # self.office_environment_layout.addLayout(self.drawer_layout)
-#         # self.office_environment_layout.addLayout(self.desk_drawers)
-
-#     def fill_drawer(self):
-#         drawer = Drawer()
 
 class Drawer(QFrame):
     def __init__(self):
@@ -765,48 +585,6 @@ class TransactionsDrawer(Drawer):
 
 
 
-
-# class OptionDrawer(Drawer):
-#     def __init__(self, parent = None):
-#         super().__init__()
-
-        
-#         manage_accounts_button = QPushButton('Manage Accounts')
-#         manage_transactions_button = QPushButton('Manage Transactions')
-#         manage_accounts_button.setStyleSheet( """ QPushButton {background-color: #000000; border: 0px} """)
-#         font = QFont('Georgia', 18)
-#         manage_transactions_button.setStyleSheet( """ QPushButton {background-color: #000000; border: 0px} """)
-#         manage_accounts_button.setFont(font)
-#         manage_transactions_button.setFont(font)
-# test = Environment()
-# test.name
-# test2= OfficeEnvironment()
-# class CommunicationsPortal:
-#     def __init__(self):
-#         self.current_form = None
-#         self.portal_position = QWidget()  # Your green sphere location
-        
-#     def transmit_form(self, form):
-#         """Materialize a new form from the portal"""
-#         if self.current_form:
-#             self.recall_form(self.current_form)  # Animate back, delete
-        
-#         self.current_form = form
-#         form.setParent(self.portal_position)
-#         self.materialize_animation(form)  # Animate out from sphere
-    
-#     def recall_form(self, form):
-#         """Return form to the ether"""
-#         # Animate back to (0,0), fade out
-#         # On finished: form.deleteLater()
-
-
-# class TransactionDelegate(QStyledItemDelegate):
-#     def paint(self, painter, option, index):
-#         super().paint(painter, option, index)
-#         painter.setPen(QPen(QColor("#000000"), 1, Qt.DotLine))
-#         painter.drawLine(option.rect.bottomLeft(), option.rect.bottomRight())
-
 class TransactionDelegate(QStyledItemDelegate):
     def paint(self, painter, option, index):
         row = index.model().rows[index.row()]
@@ -817,8 +595,3 @@ class TransactionDelegate(QStyledItemDelegate):
         
         super().paint(painter, option, index)
         
-        # keep your dotted line or remove it
-        # painter.setPen(QPen(QColor("#000000"), 1, Qt.DotLine))
-        # painter.drawLine(option.rect.bottomLeft(), option.rect.bottomRight())
-        # painter.setPen(QPen(QColor("#000000"), 1, Qt.DotLine))
-        # painter.drawLine(option.rect.bottomLeft(), option.rect.bottomRight())

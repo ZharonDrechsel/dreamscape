@@ -9,49 +9,24 @@ Created on Sun Nov 16 22:41:47 2025
 
 from PySide6.QtCore import QObject, Signal
 from datetime import date, datetime
-import spacy
+import numpy as np
+from typing import List, Dict, Tuple, Optional
+
 import re
 import nltk
-
+import string
 ## custom import
 from .gui.ritualUI.syntax import Syntax
 from .gui.ritualUI import context
-
-# ________________________ REGEX Pattern Checks ____________________
-ACCOUNTING_TARGETS = ['cash', 'checking', 'savings', 'business', 'investments', 
-                      'supplies', 'accounts receivable', 'prepaid insurance', 
-                      'prepaid rent', 'electronics', 'vehicle', 'equipment office', 
-                      'property', 'equipment production', 'accumulated depreciation_electronics', 
-                      'accumulated depreciation vehicle', 'accumulated depreciation equipment office', 
-                      'accumulated depreciation equipment production', 'accumulated depreciation property', 
-                      'operations', 'credit cards', 'accounts payable', 
-                      'short term loans', 'long term loans', 'unearned fees', 
-                      'taxes payable', 'wages payable', 'common stock', 
-                      'retained earnings', 'net income', 'dividends', 'owners draw', 
-                      'salary', 'interest', 'sales revenue', 'rent income', 
-                      'capital gains', 'tax returns', 'commission and bonuses', 
-                      'other', 'rent', 'grocery', 'internet', 'phone', 'insurance', 
-                      'cable', 'utilities', 'maintenance and repairs', 'transportation', 
-                      'education', 'medical', 'entertainment', 'property tax', 'vehicle expense', 
-                      'supplies expense', 'office equipment expense', 'production equipment expense', 
-                      'electronics expense', 'property expense', 'miscellaneous', 
-                      'depreciation property', 'depreciation office equipment', 
-                      'depreciation vehicle', 'depreciation electronics', 
-                      'depreciation production equipment', 'cost of goods sold', 
-                      'payroll tax', 'wages', 'advertising and marketing', 'dining', 
-                      'travel', 'bank fees', 'professional fees']
-
+from .gui.ritualUI import emotional_state as ems
+from .gui.ritualUI import vocabulary as vocab
+from .gui.ritualUI import _semantics as terms
 
 POL_REQ = 'please'
-
 WH = re.compile(r"^(who|what|where|when|why|how)\b", re.I)
-
 REQ_YOU = re.compile(r"\b(can|could|will|would|may|might|should|shall|must)\s+you\b", re.I)
-
 REQ_SELF = re.compile(r"\b(can|could|may|might|should|shall|must|do|would)\s+I\b", re.I)
-
 REQ_WE = re.compile(r"\b(can|could|should|will|would|may|might|shall|must)\s+we\b", re.I)
-
 MODAL = re.compile(r"^(can|could|will|would|may|might|should|shall|must|is)\b", re.I)
 
 
@@ -73,150 +48,28 @@ COMMAND_VERBS = ["deposit", "withdraw", "transfer", "list", 'purchase',
                    'find', 'search', 'locate', 'try', 'forget', 'undo', 'project', 'explain',
                     'describe', 'give' ]
 
-import string
 
-str.maketrans('', '', string.punctuation)
-MODIFICATION  = ['change', 'set', 'modify', 'adjust', 'alter', 'revise',
-'edit'] 
-
-CREATION = ['new', 'add', 'create', 'enter', 'insert', 'record']
-
-DELETION = ['delete', 'remove', 'cut', 'erase', 'clear', 'drop', 'cancel']
-
-RETRIEVAL = ['view', 'see', 'get', 'show', 'display', 'list;', 'find', 'search', 'lookup', 'check', 'project']
-
-ANALYSIS = ['calculate', 'compute', 'analyze', 'summarize', 'total', 'compare']
-
-NAVIGATION = ['open', 'close', 'go to', 'switch to', 'navigate']
-
+MODIFICATION  =        ['change', 'set', 'modify', 'adjust', 'update', 'alter', 'revise','edit'] 
+CREATION =             ['new', 'add', 'create', 'enter', 'insert', 'record']
+DELETION =             ['delete', 'remove', 'cut', 'erase', 'clear', 'drop', 'cancel']
+RETRIEVAL =            ['view', 'see', 'get', 'show', 'display', 'list;', 'find', 'search', 'lookup', 'check', 'project']
+ANALYSIS =             ['calculate', 'compute', 'analyze', 'summarize', 'total', 'compare']
+NAVIGATION =           ['open', 'close', 'go to', 'switch to', 'navigate']
 CONFIRMATION_CONTROL = ['confirm', 'cancel', 'undo', 'save', 'apply']
-
-ORIENTATION = [ 'start', 'begin', 'lost', 'first', 'confused', 'guide', 'guidance',
-                            'orientation',  'getting started', 'where to start', 'not sure',
-                            'do first', 'what first', 'what to to', 'get started', 'where to start']
-
-KNOWLEDGE = {"create" : "creation",
-             "delete" : "deletion",
-             "retrieve" : "retrieval",
-             "analyze" : "analysis",
-             "navitate" : "navigaton",
-             "orientation": "orientation",
-             "revise" : "revision"
-            }
-
-ASPECTS = {'allocations': ['allocations', 'allocation', 'alocation', 'allocatoin', 'allocaion', 'alocatoins', 'allocatoins', 'spending', 'distribution'],
-           'amount': ['total', 'balence', 'balanc', 'balances', 'balences', 'totals', 'amoont', 'amont', 'amunt', 'ammount', 'totol', 'sum' ],
-           'monthly_bills': ['bills', 'bill', 'bil'],
-           'double_entry_transactions': ['secondary']
-           }
-
-DEPARTMENTS_CHECKS = {
-    'accounts':     ['account', 'accounts', 'acont', 'accunt', 'accont', 'balance', 'balances', 'balanse', 
-                    'balence', 'balanc', 'ballance', 'ballances', 'balences', 'account balance', 
-                    'accounts balance', 'incomes', 'accont number',  'accont number', 'accont name', 
-                    'account code', 'assets', 'asset', 'liabilities', 'ilability', 'equities', 'equity',
-                    'expense', 'income', ''],     
-   
-    'transactions': ['transactions', 'transaction', 'transacion', 'transactoin', 'transactoins', 
-                     'transactons', 'transaction history', 'transaction record', 'transaction ledger',
-                     'transaction number', 'transaction date', 'transaction amount'],     
-    
-    'income':       ['incomes', 'income', 'salary', 'commission', 'commissions', 'commissions and bonuses', 
-                    'bonuses', 'bonus', 'comission', 'commision', 'commissoin', 'salry', 'salery', 'tax income',
-                        'icncome', 'tax return', 'paycheck',  'cash in'],        
-    
-    'expenses':     ['expense', 'expenses', 'bill', 'bills', 'fixed expense', 'expanse', 'expens', 'expence',
-                    'fixed', 'payments', 'payment', 'allocations', 'recurrence', 'due', 'overdue', 'allocation'],    
-    
-    'reports':      ['reports', 'overview', 'info'],       
-    'goals':        ['goal', 'goals', 'plan'],       
-    'allocations':  ['allocation', 'allocations', 'spending plan', 'distribution', 'funds'],   
-    'settings':     ['settings'],      
-    'profile':      ['profile'],      
-    'system':       ['system'],   
-}
-
-
-DEPARTMENTS = {
-    'accounting':   ['accounts', 'transactions', 'income', 'expenses',
-                     'taxes', 'payroll', 'bills', 'bill', 'ledger',
-                     'balance', 'balances', 'entry', 'entries'],
-    'budgeting':    ['allocations', 'allocation', 'goal', 'goals',
-                     'planning', 'plan', 'adjustments', 'funds',
-                     'saving', 'budget', 'distribute'],
-    'analytics':    ['report', 'reports', 'overview', 'summary',
-                     'trends', 'trend', 'compare', 'forecast',
-                     'projection', 'projections', 'analysis'],
-    'library':      ['files', 'file', 'archive', 'archives',
-                     'records', 'record', 'documents', 'document',
-                     'history'],
-    'business':     ['invoice', 'invoices', 'client', 'clients',
-                     'vendor', 'vendors', 'receivable', 'payable',
-                     'contract', 'contracts'],
-    'system':       ['backup', 'maintenance', 'sync', 'navigate',
-                     'open', 'close', 'restart'],
-    'user':         ['preferences', 'preference', 'profile', 'theme',
-                     'display', 'login', 'password', 'settings'],
-}
+ORIENTATION =          [ 'start', 'begin', 'lost', 'first', 'confused', 'guide', 'guidance',
+                        'orientation',  'getting started', 'where to start', 'not sure',
+                        'do first', 'what first', 'what to to', 'get started', 'where to start']
 
 
 # ── Target map ────────────────────────────────────────────────────
 # Sub-department targets within accounting (extend for others later)
 # Each key is a target. Values VOTE for that target.
 
-TARGETS = {
-    'transactions': ['transaction', 'transactions', 'entry', 'entries',
-                     'ledger', 'purchase', 'deposit', 'transfer',
-                     'payment', 'charge', 'expense entry', 'withdraw', ''],
-    'accounts':     ['account', 'accounts', 'balance', 'balances',
-                     'checking', 'savings', 'cash', 'credit'],
-    'income':       ['income', 'salary', 'paycheck', 'payday',
-                     'commission', 'bonus', 'revenue', 'earnings'],
-    'expenses':     ['expense', 'expenses', 'bill', 'bills',
-                     'subscription', 'recurring', 'fixed'],
-    'allocations':  ['allocation', 'allocations', 'budget', 'funds',
-                     'distribution', 'spending plan'],
-    'goals':        ['goal', 'goals', 'saving', 'savings', 'target'],
-    'taxes':        ['tax', 'taxes', 'withholding', 'returns'],
-    'payroll':      ['payroll', 'wages', 'wage', 'salary expense'],
-}
 
-
-# ── Anchor words ──────────────────────────────────────────────────
-# If present, these lock the target immediately — no voting needed.
-# Key = anchor word, value = target it locks.
-
-ANCHORS = {
-    'transaction':  'transactions',
-    'transactions': 'transactions',
-    'invoice':      'business',
-    'payroll':      'payroll',
-    'allocation':   'allocations',
-    'allocations':  'allocations',
-    'budget':       'allocations',
-}
-
-
-
-single_numeric_recepient = ['account', 'accounts']
-
-multiple_field = ['bill', 'bills', 'income', 'incomes', 'transaction', 'transactions', 'allocation', 'allocations', 'goal']
-
-ACCESS_KEYS = {
-    "secure": {
-        "department": ["accounts"]
-    },
-    "non_numerice": {"targets": ['name', 'date', 'type', 'class', 'classification', 'description', 'account', 'title']
-                     },
-    "open_access": {
-        "recipients": ["expenses", "budget", "income", "incomes",
-                       "transaction", "transactions",
-                       "allocation", "allocations", "goal"]
-    }
-}
-
-
-
+OPERATIONS = ['create', 'retrieve', 'update', 'delete', 'analyze', 'navigate', 'confirm', 'cancel', 'undo', 'save', 'apply',
+              'bought', 'spent', 'paid', 'purchased', 'grabbed', 'picked up', 'received', 'earned', 'deposited', 'got paid', 'received', 'earned', 'got paid', 'deposited',
+              'calculate', 'compute', 'analyze', 'summarize', 'total', 'compare', 'open', 'close', 'go to', 'switch to', 'navigate', 'confirm', 'cancel', 'undo', 'save', 'apply',
+              ]
 CASUAL_ACTIONS = {
     # purchase/spend implies create + transaction
     'bought':       ('create', 'transactions'),
@@ -232,7 +85,7 @@ CASUAL_ACTIONS = {
     'deposited':    ('create', 'transactions'),
 }
 
-
+OPERATIONS = [MODIFICATION, RETRIEVAL, DELETION, ANALYSIS, NAVIGATION, CONFIRMATION_CONTROL]
 
 class Interpreter(QObject):
 
@@ -247,7 +100,7 @@ class Interpreter(QObject):
     request = Signal(dict)    
 
 
-    def __init__(self, interaction: str,path:str = None, syntax = None,  data_stream = None):
+    def __init__(self, interaction: str, data_stream = None):
         """
         Parameters
         ---------
@@ -261,30 +114,32 @@ class Interpreter(QObject):
                 skyline class instance for header and notification managemnt
         """
         super().__init__()
+
         self.utterance = interaction
         self.data_stream = data_stream if data_stream else None
-        self.syntax_analyzer = Syntax(self.utterance)
-        self._nlp = self.syntax_analyzer._nlp
+        self.punctuation = nltk.download("punct", quiet=True)
+        self.parts_of_speech = vocab.PARTS_OF_SPEECH
+        self.req_starters = vocab.REQUEST_STARTERS
 
-        
         self.morphology = None
         self.confidence = None
-
+        self.expression = None
+        self.perlocution = None
         self.context = {}
         self.semantics = {}
         
-        self.expression = None
-        self.intention = None
-    
         self.syntax = {"objective" : None, "modal" : False,  "verb_phrase" : [],  
                        "nount_phrase" : [], "parts" : [], 'pos' : []}
-        
-        # if 'syntax' not in self.context:
-        #     self.context['syntax'] = self.syntax
-        # if 'expressions' not in self.context:
-        #     self.context['expressions'] = self.expression
 
-        self.analyze_transformation()
+
+        self.syntax_analyzer = Syntax(self.utterance, 
+                                      parts_of_speech=self.parts_of_speech, 
+                                      semantic_package=vocab.TERM_PACKAGE, 
+                                      strict_pos=True)
+        
+        self._nlp = self.syntax_analyzer._nlp
+ 
+
                 
 
     def translate(self, tracker_id = 0):
@@ -292,43 +147,58 @@ class Interpreter(QObject):
         print("ENTERING INTERPRETATION MODEL")
         print("-----------------------------")
         print()
+
+        tokens = self.syntax_analyzer.get_parts(self.utterance, extension = vocab.ACCOUNTING_FIELDS)
+        print(tokens)
+        normalized = terms.normalize(tokens)
+        print(normalized)
+        pos = nltk.pos_tag(normalized)
+        print(pos)
         
-        analyzer = Syntax(self.utterance)
-        objective, transformation = self.analyze_transformation(extension = analyzer, mode = 'complex')
+        self.syntax['parts'] = normalized
+        self.context['expressions'] = pos
+        self.syntax['pos'] = pos
+        
+        inflections = self.get_freqs()
+        objective, transformation = self.analyze_transformation(mode = 'complex', parts = pos)
+        emotional = ems.sense_emotional_state(utterance=self.utterance, 
+                                             mood=transformation, objective=objective.value)
+
+        
         self.syntax['objective'] = objective
         print(f"Utterance ID -- {tracker_id} Objective: {objective}")
         
-        tokens = analyzer.get_parts(self.utterance)
-        inflections = self.get_freqs()
-        pos = nltk.pos_tag(tokens)
-       
         print("Parts of Speech")
         print("---------------")
         print(inflections)
         for item in pos:
             print(f"{item[0]} -- {item[1]}")
-    
-        self.syntax['pos'] = pos
-        self.syntax['parts'] = tokens
 
+        folders = self.data_stream.retrieve_file_folders()
         self.collect_elements(freqs=inflections)
         for term in inflections.keys():
-            self.create_library(term)
+            for field, values in folders.items():
+                self.match_targets(values, term, field)
         
         print("Bulding contextual library....")
         print()
-        print(self.context)
         
-        command = self._extract_role(tokens)
+        intent = self._extract_role(normalized)
 
         print("INHERITANCE")
         print("-----------")
         print()
-
+        
+        # nltk.download("punct", quiet=True)
+        clean_tokens = [
+            token.strip(string.punctuation)  # Remove leading/trailing punctuation
+            for token in normalized
+            if token.strip(string.punctuation)  # Skip empty results
+]
         system = context.internalize(
-            tokens,
+            clean_tokens,
             self.context,
-            cycles = 3,
+            cycles = 5,
             utterance_id = tracker_id
         )
 
@@ -344,7 +214,8 @@ class Interpreter(QObject):
         print("-------------------")
         
         social = context.conversational_context(
-            sentence_parts=tokens,
+            utterance=self.utterance.lower(),
+            sentence_parts=clean_tokens,
             files = self.context,
             cycles = 3,
             utterance_id= tracker_id
@@ -361,34 +232,56 @@ class Interpreter(QObject):
         print("Applyinig context")
         print("-----------------")
         print()
+        return self.interpret_context(intent, system, social, pos, inflections, objective, emotional)
 
 
-
+    def interpret_context(self, intent, system, social, pos, inflections, objective, emotional):
+        
         key = next(iter(social))
         access = next(iter(system))
         
-        system[access]['command'] = command if command else None
-        system[access]['mode'] = KNOWLEDGE[command] if command else None
-
+        social[key]['utterence'] = self.utterance
+        votes = system[access]['votes']
+        social_ques = social[key]['confidence']
+        
+        if 'income' in votes and ('accounts' in votes or 'transactions' in votes):
+            target = system[access].get('target')
+            if votes[target] < .5 and 'employment' in social_ques:
+                system[access]["target"] = "income"
+        
+        if intent:
+            system[access]['intent'] = intent 
+        else:
+            intent = terms.resolve_intent(pos, inflections, self.req_starters)
+            system[access]['intent'] = intent 
+     
+        system[access]['role'] = vocab.KNOWLEDGE[intent] if intent else None
         social[key]['objective'] = objective
 
-        if not social[key]['intent']:
-            social[key]['intent'] = self.intention
+        topic = terms.resolve_topic(system, access, self.context)
+        social[key]['topic'] = topic
+        
+        if not social[key]['perlocutionary_act']:
+            social[key]['perlocutionary_act'] = self.perlocution if self.perlocution else "information"
         if not social[key]['topic']:
-            social[key]['topic'] = system[access]['target'] if system[access]['target'] else  'support'
-        if not system[access]['command']:
-            for item , pos in inflections.items():
-                if pos[1] in ['VB', 'VBP'] and pos[0] not in REQ_STARTERS:
-                    system[access]['command'] = pos[0]
-                    break
+            social[key]['topic'] = self.get_noun_chunks(self.utterance)
 
-        self.semantics['target'] = system['target'] if 'target' in system else None
-        self.semantics['department'] = system['department'] if 'department' in system else None
-        self.semantics['receiver'] = system['receiver'] if 'receiver' in system else None
-        self.process_extra_data()
-        return system, social
+        self.semantics['target'] = system[access]['target'] if 'target' in system[access] else None
+        self.semantics['department'] = system[access]['department'] if 'department' in system[access] else None
+        self.semantics['receiver'] = system[access]['receiver'] if 'receiver' in system[access] else None
+        terms.process_vestigial_context(self.syntax, self.semantics, self.context)
 
 
+        state = emotional["emotional_state"]
+        
+        social[key]["emotional_state"] = emotional["heritage"]
+        social[key]["behavioral_emotion"] = state[0]
+        social[key]["vocal_emotion"] = state[1]
+        social[key]["dormant_emotion"] = state[2]
+        
+        return system, social, emotional
+
+    
     def check_interoggative(self, phrase, pos = None):
         """
         Classifies interrogatives into 'question' (wh-) or 'request' (modal).
@@ -396,56 +289,62 @@ class Interpreter(QObject):
         """
         parts = self.syntax_analyzer.get_parts(phrase)
         if parts[0].lower() == 'please':
-            if parts[1] in COMMAND_VERBS:
-                return 'request'
-            elif pos:
-                if pos.lower() == 'verb':
-                    return 'request'
-       
+            for base in OPERATIONS:
+                if len(parts) > 1 and parts[1] in base:
+                    self.perlocution = 'operations'
+                else:
+                    self.perlocution = "information"
+            return 'request'
+        if parts[0].lower() == "where":
+            self.perlocution = "information"
+            return 'question'
         phrase = phrase.strip() 
         if WH.match(phrase) and REQ_SELF.search(phrase):
             print("found wh starter")
-            self.intention = 'guidance'
+            self.perlocution = 'guidance'
             return 'question'
-        if REQ_YOU.search(phrase): 
-            print("fount REQ_YOU starter")
-            self.intention = 'operations'
-            return "request" 
+        if REQ_YOU.search(phrase):
+            print("found REQ_YOU starter")
+            self.perlocution = "information"  # default
+            for item in pos:
+                if item[1] == 'VB':
+                    self.perlocution = "operations"
+                    break
+            return "request"
         if REQ_SELF.search(phrase): 
             print("found REQ_SELF stertter")
-            self.intention = 'confirmations'
-            self.syntax['modal'] = True
+            self.perlocution = 'information'
             return "question" 
         if REQ_WE.search(phrase):
             print("found REQ_ME starter") 
-            self.intention = 'confirmations'
+            self.perlocution = 'information'
             return "question" 
         if WH.match(phrase): 
             print("found WH starter")
-            self.intention = 'information'
-            return "information" 
+            self.perlocution = 'information'
+            return "question" 
         if MODAL.search(phrase): 
             print("the phrase is a modal question")
-            self.intention = 'modal'
+            self.perlocution = 'confirmation'
             self.syntax['modal'] = True
             return "question"
 
         return None
 
-    def analyze_transformation(self, extension = None, mode = None):
+    def analyze_transformation(self, extension = None, mode = None, parts = None):
         """
         Sentence Analysis for purpose statement or 'objective'. 
         This method determines objective through syntax conditions
         Set self.objective: 'question', 'request', 'statement', 'exclamative', or 'command'
         """
-        sentence = self.utterance.lower()
-        sentence = sentence.strip()
+        sentence = self.utterance.strip().lower()
+        tokens = parts
         transformation = None
         print()
         print("--PROCESSING OBJECTIVE--")
         print()
         if sentence.endswith("?"):
-            transformation = self.check_interoggative(sentence)
+            transformation = self.check_interoggative(sentence, tokens)
             if transformation in ['request', 'help_request', 'choice_request', 'personal_request', 'system_request']:
                 self.syntax["objective"] = StatementObjective.REQUEST
             elif transformation == 'question':
@@ -464,72 +363,35 @@ class Interpreter(QObject):
             if transformation == 'polite_request':
                 print("the complex structrure is a Request")
                 self.syntax["objective"] = StatementObjective.REQUEST
-                self.intention = "operations"
+                self.perlocution = "operations"
             elif transformation == 'interrogative':
                 print("The complex structure is a question")
-                transformation = self.check_interoggative(check_sentence)
+                transformation = self.check_interoggative(check_sentence, tokens)
                 if transformation:
                     if transformation == 'question':
                         self.syntax["objective"] = StatementObjective.QUESTION
-                        self.intention = "information"
                     elif transformation in ['request', 'help_request', 'choice_request', 'personal_request', 'system_request']:
                         print("The pattern is identified as a request")
                         self.syntax["objective"] = StatementObjective.REQUEST
-                        self.intention = "confirmations"
                     else:
                         print("The pattern was undetermined and set to request")
                         self.syntax["objective"] = StatementObjective.REQUEST
-                        self.intention = "guidance"
             elif transformation == 'exclamative':
                 print("The pattern is identified as a decliration")
                 self.syntax["objective"] = StatementObjective.DECLARATION
-                self.intention = "acknowledgements"
+                self.perlocution = "acknowledgements"
             elif transformation == 'imperative':
                 print("the pattern is identified as a command ")
                 self.syntax["objective"] = StatementObjective.COMMAND
-                self.intentions = "operations"
+                self.perlocution = "operations"
             else:
                 print("the pattern is identified as a statemen")
                 self.syntax["objective"] = StatementObjective.STATEMENT
-                self.intention = "acknowledgement"
+                self.perlocution = "acknowledgements"
     
         print(f"Sentance objected set to {self.syntax["objective"]}")
         print("Finalized Objective...........")
         return self.syntax['objective'], transformation
-
-    def verify_numeric(self, token):
-            print()
-            print(f" Source:  {self}     method: verify_numeric data process check")
-            print("Checking for numeric data.....")
-            print(token)
-            try:
-                print(f"attempting float for token : {token}")
-                float(token)
-                return True
-            except ValueError:
-                print("now numeric value found")
-                print( f"Unable to process the information package..")
-                return False
-                
-
-        # try:
-        #     objective = self.syntax['objective']
-        # except KeyError:
-        #     print("Key Error -- 'objective' -- not found in syntax.")
-        #     logging.error("Error processing command.", exc_info=True)
-        #     self.data_stream.display_message("Sorry, I couldn't understand that, could you repeat your request please?")
-        #     return
-
-
-    # def interpret_message(self):
-    #     # self.interpret_intent()
-
-    #     if self.utterance:
-    #         expression_parts = nltk.word_tokenize(self.utterance)
-    #         expressions = nltk.pos_tag(expression_parts) 
-    #         self.expression = expressions
-    #         self.syntax['expressions'] = expressions
-
 
 
     def collect_elements(self, freqs:dict):
@@ -538,156 +400,23 @@ class Interpreter(QObject):
         inflections = freqs
         
         for term in inflections.keys():
-            float_verification = self.verify_numeric(term)
+            float_verification = terms.verify_numeric(term)
             if float_verification:
                 nums.append(term)
         self.context['float_value'] = nums
 
         for term in inflections.keys():
-            date_verification = self.check_for_date(term)
+            date_verification = terms.check_for_date(term)
             if date_verification:
                 dates.append(term)
         self.context['date'] = dates
              
         
-        deps = self.syntax_analyzer.get_dependencies(self.utterance)
+        deps = self.syntax_analyzer.get_dependencies(self.syntax['parts'])
         if 'dependencies' not in self.context:
             self.context['dependencies'] = deps
 
 
-
-
-    def process_extra_data(self):
-        processed = []
-        unprocessed = []
-
-        if self.utterance:
-            parts = self.syntax_analyzer.get_parts(self.utterance)
-            for term in parts:
-                if term == self.semantics["target"] or term == self.semantics["receiver"]:
-                    processed.append(term)
-                for values in self.context.values():
-                    if term in values and term not in processed:
-                        processed.append(term)
-                if term not in processed:
-                    unprocessed.append(term)
-
-        self.context['context'] = unprocessed
-        print("processed extra terms........")
-
-
-
-
-    # def direct(self):
-    #     """
-    #     Objective-aware dispatcher.
-    #     Sets self.department, self.target, self.role then hands off
-    #     to the appropriate route_* method.
-    #     """
-    #     print(f"\n[direct] objective={self.syntax["objective"]}  utterance='{self.utterance}'")
-
-    #     if self.syntax["objective"] is StatementObjective.COMMAND:
-    #         self.route_command()
-    #         self.process_extra_data()
-        
-    #     # elif self.objective is StatementObjective.REQUEST:
-    #     #     self.route_request()          # stub — developed next
-
-    #     # elif self.objective is StatementObjective.QUESTION:
-    #     #     self.route_question()         # stub — developed next
-
-    #     # elif self.objective is StatementObjective.STATEMENT:
-    #     #     self.route_statement()        # stub — developed next
-
-    #     else:
-    #         # DECLARATION or unknown — log and no-op for now
-    #         print(f"[direct] unhandled objective: {self.syntax["objective"]}")
-
-    #     print(f"[direct] → department={self.semantics["receiver"]}  "
-    #         f"target={self.semantics["target"]}  role={self.semantics["role"]}")
-
-    
-    
-    #     # self.process_extra_data()
-    # def route_command(self):
-    #     """
-    #     Handles COMMAND objective.
-    #     1. Extract role from action verb
-    #     2. Anchor check — locks target immediately if anchor word present
-    #     3. Weighted term frequency fallback if no anchor
-    #     4. Derive department from winning target
-    #     """
-    #     parts = self.syntax_analyzer.get_parts(self.utterance.lower())
-
-    #     # ── 1. Extract role ───────────────────────────────────────────
-    #     self.semantics["role"] = self._extract_role(parts)
-                     
-    #     result = context.internalize(parts, info = self.context)
-        
-
-    #     self.semantics["target"]   = result['target']
-    #     self.semantics["receiver"] = result['department']
-    #     self.semantics["intent"] = f"{self.semantics['role']}_{self.semantics["target"]}"
-    #     self.confidence = result['confidence']
-    #     print(f": {self.semantics["target"] }    receiver:  {self.semantics["receiver"] }    confidence:  {self.confidence}")
-
-
-
-    # def route_request(self):
-    #     """
-    #     Handles REQUEST objective.
-    #     Stub — identifies implied action and target,
-    #     flags any missing required fields for follow-up.
-    #     """
-    #     parts = self.syntax_analyzer.get_parts(self.utterance.lower())
-    #     self.role = self._extract_role(parts)
-    #     self.target = self._weight_target(parts)
-    #     self.department = self._resolve_department(self.target)
-    #     # To check required fields, set self.pending_fields = [...]
-
-
-    # def route_question(self):
-    #     """
-    #     Handles QUESTION objective.
-    #     Stub — identifies query target and aspect,
-    #     will later query data and compose response.
-    #     """
-    #     print("[route_question] stub — not yet implemented")
-    #     parts = self.syntax_analyzer.get_parts(self.utterance.lower())
-    #     self.target = self._weight_target(parts)
-    #     self.department = self._resolve_department(self.target)
-    #     self.role = 'retrieve'
-    #     #: identify question aspect (amount? date? name?)
-    #     #       query data_stream, compose natural language response
-
-
-    # def route_statement(self):
-    #     """
-    #     Handles STATEMENT objective.
-    #     Stub — detects implied action from casual verbs,
-    #     prompts user toward a command if actionable.
-    #     """
-    #     print("[route_statement] stub — not yet implemented")
-    #     parts = self.syntax_analyzer.get_parts(self.utterance.lower())
-
-    #     # Check casual action map first
-    #     for word in parts:
-    #         if word in CASUAL_ACTIONS:
-    #             implied_role, implied_target = CASUAL_ACTIONS[word]
-    #             self.role = implied_role
-    #             self.target = implied_target
-    #             self.department = self._resolve_department(implied_target)
-    #             print(f"[route_statement] casual action '{word}' → "
-    #                 f"role={self.role} target={self.target}")
-    #             #  prompt user — "Want me to record that?"
-    #             return
-
-
-
-        # No actionable signal found — purely conversational
-        # self.role = None
-        # self.target = None
-        # self.receiver = None
 
     def _extract_role(self, parts):
         """
@@ -695,28 +424,29 @@ class Interpreter(QObject):
         Checks casual actions first, then your existing verb lists.
         """
         for word in parts:
-            if word in CASUAL_ACTIONS:
-                return CASUAL_ACTIONS[word][0]
+            if word in vocab.CASUAL_ACTIONS:
+                return vocab.CASUAL_ACTIONS[word][0]
             if word in ORIENTATION:
                 return 'orientation'
-            if word in MODIFICATION:
+            if word in vocab.MODIFICATION:
                 return 'revise'
-            if word in CREATION:
+            if word in vocab.CREATION:
                 return 'create'
-            if word in DELETION:
-                return 'remove'
-            if word in RETRIEVAL:
+            if word in vocab.DELETION:
+                return 'delete'
+            if word in vocab.RETRIEVAL:
                 return 'retrieve'
-            if word in ANALYSIS:
+            if word in vocab.ANALYSIS:
                 return 'analyze'
-            if word in NAVIGATION:
+            if word in vocab.NAVIGATION:
                 return 'navigate'
-            if word in CONFIRMATION_CONTROL:
+            if word in vocab.CONFIRMATION_CONTROL:
                 return 'confirm'
         return None
 
     def get_freqs(self):
-        doc = self._nlp(self.utterance)
+        string = ' '.join(self.syntax['parts'])
+        doc = self._nlp(string)
         freqs = {}
         for i, token in enumerate(doc, start = 0):
             if token not in freqs:
@@ -725,29 +455,8 @@ class Interpreter(QObject):
 
     def interpret_intent(self):
         if self.semantics["intent"]:
-            if self.semantics["intent"] in MODIFICATION:
+            if self.semantics["intent"] in vocab.MODIFICATION:
                 self.semantics["intent"]= 'update'
-
-
-    def check_for_date(self, word):
-        print()
-        print("Evaluation for date entry......")
-        date_formats = ['%Y-%m-%d',
-                        '%m/%d/%Y',
-                        '%B %d',
-                        '%b %d',
-                        '%m/%d/%y',
-                        '%m-%d-%Y'
-                        ]
-
-
-        for fmt in date_formats:
-            try:
-                datetime.strptime(word, fmt)
-                return True
-            except ValueError:
-                print("no date item found")
-        return False
 
 
 
@@ -758,51 +467,12 @@ class Interpreter(QObject):
         This function extracts meaning from the ledger by matching data
         folders and identifying information.  
         """
-
-        
-        # map of field names to understand the content
-        SEARCHABLE_FIELDS = {
-            "accounts": ["account_name", "account_code", "account_number", "account_type"],
-            "income": ["source", "recurrence", "classification", "net_amount", "gross_amount", "payment_method"],
-            "allocations": ["name", "frequency", "necessity"],
-            "expenses": ["name", "recurrence", "routing", "status", "payment", "payment_method", "due_date"],
-            "transactions": ["transaction_type", "transaction_number", "transaction_classifier", "description"],
-        }
-        
-        #all folder names found in the ledger
-        target_folders = {"accounts": ['accounts' ], "income": ['income'],
-                                    "allocations": ['allocations'],
-                                     'expenses': ['monthly_bills'], "transactions": ['primary_transactions', 'double_entry']}
-        
+        for field, values in vocab.SEARCHABLE_FIELDS:
+            self.match_targets(values, word, field)
 
 
-
-        for folder, field in SEARCHABLE_FIELDS.items():
-            folder_files = None
-            if folder == 'allocations':
-                folder_files =  getattr(self.data_stream.file_manager.file_cabinet, "budget_folder") if self.data_stream else None
-            else:
-
-                print(repr(self.data_stream))
-                folder_files = getattr(self.data_stream.file_manager.file_cabinet, f"{folder}_folder") if self.data_stream else None
-
-            if folder_files:
-
-                target_fields = SEARCHABLE_FIELDS.get(folder, [])
-                folder_names = target_folders.get(folder, [])
-                
-                for field in target_fields:
-                    for folder_name in folder_names:
-                        folder = folder_files[folder_name]
-                        values = [item.get(field) if isinstance(item, dict) else getattr(item, field) for item in folder]
-                        values = [v for v in values if isinstance(v, str)]
-                        self.match_targets(values, word, field, folder)
-                
-
-
-    def match_targets(self, data, token, field, folder):
+    def match_targets(self, data, token, field):
         standardized = {}
-        
         if field not in self.context:
             self.context[field] = []
         for name in data:
@@ -814,50 +484,82 @@ class Interpreter(QObject):
                         self.context[field].append(name)
         return
 
+    def clause_doc(self, clause_text: str):
+        """Return a spaCy Doc for the clause (cheap to call; caching optional)."""
+        return self._nlp(clause_text)
 
+    def get_prep_complements(self, clause_text: str) -> Dict[str, List[str]]:
+        """
+        Find prepositional phrases and return mapping: preposition -> [object_texts].
+        E.g., {'to': ['checking'], 'for': ['groceries']}
+        """
+        doc = self.clause_doc(clause_text)
+        prep_map: Dict[str, List[str]] = {}
+        for token in doc:
+            if token.dep_ == "prep":
+                objs = [child.text for child in token.children if child.dep_ in ("pobj", "dobj", "obj")]
+                if objs:
+                    prep_map[token.lemma_.lower()] = objs
+        return prep_map
 
+    def get_direct_objects(self, clause_text: str) -> List[str]:
+        """Return texts of direct objects (dobj/obj/pobj) found in the clause."""
+        doc = self.clause_doc(clause_text)
+        return [tok.text for tok in doc if tok.dep_ in ("dobj", "obj", "pobj")]
 
-    # def interperet_social_intent(self, sentence):
-    #     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    def get_noun_chunks(self, clause_text: str) -> List[str]:
+        """Return spaCy noun chunks for the clause (useful for multi-word account names)."""
+        doc = self._nlp(clause_text)
+        chunks =  [chunk.text for chunk in doc.noun_chunks]
 
-    #     tokenizer = DistilBertTokenizer.from_pretrained("intent_model")
-    #     model = DistilBertForSequenceClassification.from_pretrained("intent_model")
-    #     model.to(device)
+        for w in chunks:
+            if w.lower() in ["i", "my", "our", "mine", "you", "your", 'it', 'that', 'this', 'them', 'one']:
+                chunks.pop(chunks.index(w))
+                return chunks[0]
+        return chunks[0]
 
-    #     result = self.predict(sentence, model, tokenizer, device)
-    #     print(f"\n'{sentence}'")
-    #     print(f"  intent: {result['intent']}  confidence: {result['confidence']:.2f}")
-    #     return result
+    def get_verbs(self, clause_text: str) -> List[str]:
+        """Return verb lemmas found in the clause (useful for action detection)."""
+        doc = self.clause_doc(clause_text)
+        return [tok.lemma_.lower() for tok in doc if tok.pos_ == "VERB"]
 
+    def pronoun_candidates(self, clause_text: str) -> List[str]:
+        """Return pronouns present in clause (lowercased)."""
+        doc = self.clause_doc(clause_text)
+        return [tok.text.lower() for tok in doc if tok.pos_ == "PRON"]
 
-    # def predict(self, text, model, tokenizer, device):
-    #     print(f"Source -- {self} method -- predict")
-    #     print("Evaluating ai modle for ")
-    #     INTENTS = ['request', 'ask', 'inquire', 'inform', 
-    #             'complain', 'greet', 'confirm', 'explain', 'invite']
+    def find_account_candidates(self, clause_text: str, account_variants: Dict[str, str]) -> List[Tuple[str, str]]:
+        """
+        Return list of (original_token_or_chunk, canonical_account_key) pairs for matches found.
+        account_variants: mapping variant_lower -> canonical_key (e.g., 'chacking'->'checking').
+        The function checks tokens and noun-chunks for multi-word matches.
+        """
+        matches: List[Tuple[str, str]] = []
+        # token-level check
+        for tok in self.syntax_analyzer.get_parts(clause_text):
+            t = tok.lower().strip()
+            if t in account_variants:
+                matches.append((tok, account_variants[t]))
+        # noun-chunk-level check (captures multi-word names)
+        for nc in self.get_noun_chunks(clause_text):
+            nc_norm = nc.lower().strip()
+            if nc_norm in account_variants:
+                matches.append((nc, account_variants[nc_norm]))
+        return matches
 
-    #     label2id = {label: i for i, label in enumerate(INTENTS)}
-    #     id2label = {i: label for label, i in label2id.items()}    
-    #     MAX_LEN      = 64
-    #     model.eval()
-    #     encoding = tokenizer(
-    #         text,
-    #         truncation=True,
-    #         padding=True,
-    #         max_length=MAX_LEN,
-    #         return_tensors='pt'
-    #     ).to(device)
+    def resolve_pronoun(self, pron: str, dialog_state: dict) -> Optional[str]:
+        """
+        Simple deterministic pronoun resolver hook.
+        dialog_state should expose keys like {'last_account': 'checking'}.
+        Returns canonical account key or None.
+        """
+        if not dialog_state:
+            return None
+        # Basic heuristic: if pronoun is 'it' / 'that' / 'this' / 'them' and last_account exists, return it.
+        if pron.lower() in {'it', 'that', 'this', 'them', 'one'}:
+            return dialog_state.get('last_account')
+        return None
 
-    #     with torch.no_grad():
-    #         outputs = model(**encoding)
-    #         probs   = torch.softmax(outputs.logits, dim=1).cpu().numpy()[0]
-    #         pred_id = np.argmax(probs)
-
-    #     return {
-    #         'intent':     id2label[pred_id],
-    #         'confidence': float(probs[pred_id]),
-    #         'all_probs':  {id2label[i]: float(p) for i, p in enumerate(probs)}
-    #     }
 
 
 from enum import Enum 

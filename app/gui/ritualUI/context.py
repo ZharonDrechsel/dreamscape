@@ -14,61 +14,49 @@ Migration    →  cross-department inheritance
 
 # from . import language_library as lib
 # from . import language_library 
+import logging
 
-ANCHOR_KEYS = {
-                'accounts':     ['account', 'accounts', 'acont', 'accunt', 'accont', 'balance', 'balances', 'balanse', 
-                                'balence', 'balanc', 'ballance', 'ballances', 'balences', 'account balance', 
-                                'accounts balance', 'accont number', 'accont number', 'accont name', 'account code',
-                                'acccount', 'account number', 'account name', 'account type', 'account type', 'acconts types', 
-                                'acount types', 'account types', 'account nam'],      # account management
-                
-                'transactions': ['transactions', 'transaction', 'transacion', 'transactoin', 'transactoins', 'trnsaction'
-                                'transactons', 'transaction history', 'transaction record', 'transaction ledger',
-                                'transaction number', 'transaction date', 'transaction amount', 'transctom amont', 'tranasaction amont',
-                                'ttransactin numer', 'tranaction', 'transaction entry','transacton entries'],      # transaction management
-                
-                'income':       ['incomes', 'income', 'salary', 'salaries', 'payday', 'pay day', 
-                                 'commission', 'commissions', 'commissions and bonuses', 'bonuses', 
-                                 'bonus', 'comission', 'commision', 'commissoin', 'salry', 'salery', 'tax income',
-                                 'icncome', 'tax return', 'paycheck',  'cash in'],      
-    
-                'expenses':     ['expense', 'expenses', 'bill', 'bills', 'fixed expense', 'expanse', 'expens', 'expence',
-                                'fixed', 'payments', 'payment', 'allocations', 'recurrence', 'due', 'overdue', 'allocation'],      # expense management
-    
-                'reports':      ['reports', 'overview', 'info'],       # reporting/analytics
-    
-                'goals': ['goal', 'goals', 'plan'],        # savings goals
-    
-                'allocations': ['allocation', 'allocations', 'spending plan', 'distribution', 'funds'],        # budget allocations
-                'settings': ['settings'],      # app settings/preferences
-                'profile': ['profile'],       # user profile
-                'system': ['system'],        # system-level operations
-}
 
-# ['transactions', 'entered', 'transaction', 'history', 'descriptions' , 'journal', 
-#  'entries', 'purchase', 'entry', 'primary', 'seperate', 'secondary', 'double entry', 
-#  'match', 'transfer', 'check', 'depost', 'purchased', 'bought', 'paid', 'withdrawal', 'withdrew', 
-#  'deposited']
 
-# []
+logging.basicConfig(
+    filename='context_module.log',
+    level=logging.DEBUG,
+    format='%(asctime)s - %(levelname)s - %(message)s'
+)
 
-# ['allocation', 'category', 'budget', 'expeditures', 'budgeting', 
-#  'strategies', 'expenditure',  'spending', 'habits', 'availible funds', 'allocated', 
-#  'expenditures', 'plans', 'future', 'goal', 'planning', 'plan']
 
-# ['access', 'system', 'profile', 'department', 'logging', 'operating', 'operations', 'files', 'corrupted', 'loading']
-# ['navigate', 'around', 'pages', 'access', 'find', 'navigation', 'tabs',  'page', 'get back', 'where I started']
+TRIGRAMS = { "transactions":    ["tra", "ran", "ans", "nsa", "sac", "act", "cti", "tio", "ion", "ons"],
+             "accounts" :       ["acc", "cco", "cou", "oun", "unt"],
+             "allocations" :    ["all", "llo", "loc", "oca", "cat", "ati", "tio", "ion", "ons"],
+             "budgeting" :      ["bud", "udg", "dge", "get", "eti", "tin", "ing"],
+             "system" :         ["sys", "yst", "ste", "tem"],
+             "income" :         ["inc", "nco", "com", "ome"],
+             "expenses" :       ["exp", "xpe", "pen", "ens", "nse", "ses"], 
+             "analytics" :      ["ana", "nal", "aly", "lyt", "tic", "ics"],
+             "planning" :       ["pla", "lan", "ann", "nni", "nin", "ing"]}
 
-# ['account', 'balances',  'balance', 'accounts', 'receivable', 'asset', 'liablity',  'liabilties', 'code', 'common stock', 'retained earnings']
+
+
+
+
+
+ACCOUNTS  = {"cash" : ["cash", "cas", "cassh", "cashh"],
+             "checking" : ["checking", "checkings", "checkig", "checkin", "chacking", "choking", 
+                           "chking", "cheking", "checing" ],
+            "savings"   :   ["savings", "saving", "savin", "savving", "saaving", "savinngS", "savinng", "savingg"],
+        }
+
+
 SEARCHABLE_FIELDS = {
-    "accounting": { "accounts": ["account_name", "account_code", "account_number", "account_type"], 
-                    "transactions": ["transaction_type", "transaction_number", "transaction_classifier", "description"],
+    "accounting": { "accounts": ["account_name", "account_code", "account_number", "account_type", "transaction_type"], 
+                    "transactions": ["transaction_type", "transaction_number", "transaction_classifier", "account_type", "account_name"],
                     "income": ["source", "recurrence"],
-                    "expenses": ["name", "recurrence", "routing", "status"]},
+                    "expenses": ["name", "routing", "status"]},
     "budgeting" : {
-                    "allocations": ["name", "frequency", "necessity"],
+                    "allocations": ["name", "frequency", "necessity", "category"],
+                    "spending_category": ["category", "account_name", "name"]},
     }
-}
+
 # ─────────────────────────────────────────────────────────────────
 #  GENE POOLS  —  top level targets per department
 #  parallel to happy_gene_pool, sad_gene_pool etc.
@@ -77,7 +65,7 @@ SEARCHABLE_FIELDS = {
 accounting_gene_pool = ['transactions', 'accounts', 'income', 
                         'expenses', 'taxes', 'payroll', 'bills']
 
-budgeting_gene_pool  = ['allocations', 'goals', 'planning', 
+budgeting_gene_pool  = ['spending_category', 'allocations', 'goals', 'planning', 
                         'adjustments', 'funds']
 
 analytics_gene_pool  = ['reports', 'overview', 'forecast', 
@@ -100,23 +88,31 @@ user_gene_pool       = ['preferences', 'profile', 'theme',
 #  Values in one population can be keys in another (migration)
 # ─────────────────────────────────────────────────────────────────
 
+SEQUENCES = ["create a purchase transaction for groceries 400.00 05/24/2025",
+             "create a new transaction for a grocery purchase for 100.20",
+             "create a transaction for a rent payment in the amount of 100.34 dollars on 04/22/2025",
+             ]
+
+trasaction_vers = ['create', 'revise', 'delete', 'retriev']
+
+
 accounting_population = {
-    'transactions': ['transaction', 'transactions', 'entry', 'entries',
-                      'transfer', 'charge','ledger', 'record', 'post', 'journal',
-                      'entered', 'history', 'primary', 'seperate', 'secondary', 'double entry',
-                      'match', 'purchased', 'bought', 'paid', 'withdrew', 'withdraw', 'desposited', 'despositing'],   
+    'transactions': ['transaction', 'transactions', 'entry', 'entries', 'purchase', 'deposit', 'withdrawal', 
+                      'transfer', 'charge', 'ledger', 'record', 'journal', 'transfer', 'payment', 'misellaneeous', 
+                    'history', 'primary', 'seperate', 'secondary', 'double entry', 'miscellaneous', 'transreered', 'misc', 'missellaneous', 
+                    'purchased', 'bought', 'paid', 'withdrew', 'withdraw', 'desposited', 'despositing', 'transfered', 'trensferred', 'transfer'],   
     'accounts':     ['account', 'accounts', 'balance', 'balances', 'account balance',
                     'credit', 'account code', 'account type', 'receivable', 'receivables'
                      'asset', 'liability', 'equity', 'income account', 'expense account',
                      'income accounts', 'expense accounts', 'code', 'retained'],
-    'income':       ['income', 'salary', 'paycheck', 'payday',
-                     'commission', 'bonus', 'revenue', 'earnings', 'status',
+    'income':       ['income', 'salary', 'gross', 'net', 'paycheck', 'payday', 'incomes', 'source', 'recurring', 'recurrrence',
+                     'commission', 'bonus', 'revenue', 'earnings', 'status', 'projected', 
                      'wage', 'compensation', 'direct deposit', 'balance', 'wages', 'money',
                       'paycheck', 'sourece', 'tax returns', 'capital gains', 'rent income'],
     'expenses':     ['expense', 'expenses', 'bill', 'bills', 'spending', 'owed', 
                      'subscription', 'fixed', 'overhead', 'variable',  'owe', 'outstanding', 
                      'rent', 'utilities', 'insurance', 'maintenance', 'status', 'overcharge', 
-                      'due', 'payment', 'charge', 'paid', 'purchase', 'due date'],
+                      'due', 'payment', 'charge', 'paid', 'deliquent', 'due date',  ],
     'taxes':        ['tax', 'taxes', 'withholding', 'returns',
                      'payable', 'filing', 'deduction', 'payment', 'owed'],
     'payroll':      ['payroll', 'wages', 'wage', 'salary expense',
@@ -126,16 +122,18 @@ accounting_population = {
 }
 
 budgeting_population = {
-    'allocations':  ['allocation', 'allocations', 'budget', 'distribute',
-                     'spending plan', 'funds', 'assigned', 'category budget',
-                     'expenses', 'expenditure', 'expenditures', 'habits', 'category'],      
+    'spending_category': ['envelopes', 'envelope', 'spending', 'category', 'categories', 'named', 'frequency', 'limit', 
+                          'spending category', 'spending categories', 'budget category', 'budget categories', 'expense category', 'expense categories'],
+    'allocations':  [ 'allocation', 'allocations', 'budget', 'distribute', 'distributed', 
+                     'funds', 'assigned', 'variable', 'allocated', 'categories',
+                     'expenses', 'expenditure', 'expenditures', 'habits', ],      
     'goals':        ['goal', 'goals', 'saving', 'savings', 'target',
                      'milestone', 'plan', 'objective', 'fund', 'future'],
     'planning':     ['plan', 'planning', 'forecast', 'project',
                      'estimate', 'strategy', 'roadmap', 'strategies', 'future' ''],
 
     'funds':        ['fund', 'funds', 'pool', 'reserve', 'set aside', 'spending', 'habits'
-                     'earmark', 'allocation', 'availible', 'availibile funds'],
+                     'earmark', "allocated", 'availible', 'spending cash', 'availibile funds'],
 }
 
 analytics_population = {
@@ -208,13 +206,16 @@ user_population = {
 # ─────────────────────────────────────────────────────────────────
 
 ANCHORS = {
-    'transaction':  ('transactions', 'accounting'),
     'transactions': ('transactions', 'accounting'),
-    'invoice':      ('invoices',     'business'),
-    'payroll':      ('payroll',      'accounting'),
-    'allocation':   ('allocations',  'budgeting'),
-    'allocations':  ('allocations',  'budgeting'),
-    'budget':       ('allocations',  'budgeting'),
+    'transaction':  ('transactions', 'accounting'),
+    'invoice':      ('invoices', 'business'),
+    'payroll':      ('payroll', 'accounting'),
+    'allocations':  ('allocations', 'budgeting'),
+    'allocated':    ('allocations', 'budgeting'),
+    'category':     ('spending_category', 'budgeting'),
+    'envelope':     ('spending_category', 'budgeting'),
+    'accounts':     ('accounts', 'accounting'),
+    'balances':     ('accounts', 'accounting')
 }
 
 
@@ -249,26 +250,76 @@ population_map = list(zip(departments, keys_map))
 #  Values in one population can be keys in another (migration)
 # ─────────────────────────────────────────────────────────────────
 
-GUIDANCE = { 
-    "orientation" : {"intro":   
-                        [ 'start', 'begin', 'lost', 'first', 'confused', 'guide', 'guidance',
-                            'orientation',  'getting started', 'where to start', 'not sure',
+
+GUIDANCE = {"orientation" : [ 'start', 'begin', 'started', 'lost', 'first', 'confused', 'guide', 'guidance',
+                            'orientation',  'getting started', 'not sure',
                             'do first', 'what first', 'what to to', 'get started', 'where to start'],
 
-                    "navigation" :
-                        ['navigate', 'naviagtion', 'pages', 'where', 'around', 'pages', 'access',
-                            'lost', 'directions', 'move', 'page', 'room', 'find', 'tabs',
-                            'change sections','get to', 'navigate to', 'switch pages', 'find my way']},
-
-    'support' :    {"system" :        
+           "navigation" : 
+                        ['navigate', 'naviagtion', 'pages', 'around', 'access',
+                            'lost', 'directions', 'move', 'page', 'room', 'find', 'tabs'],
+                            
+            'support' :       
                         ['support', 'help', 'stuck', 'assist', 'problems', 'problem', 'assist',
                             'assistance', 'lost', 'fix', 'fixed', 'configure',
                             'system', 'provide', 'provide support', "isn't working", 'not working']}
+
+OPERATIONS  = { "service" : ['create', 'retrieve', 'update', 'delete', 'analyze', 'navigate', 'confirm', 'cancel', 'undo', 'save', 'apply',
+                            'bought', 'spent', 'paid', 'purchased', 'grabbed', 'picked up', 'received', 'earned', 'deposited''got paid', 'received', 'earned', 'got paid', 'deposited',
+                            'calculate', 'compute', 'analyze', 'summarize', 'total', 'compare', 'open', 'close', 'go to', 'switch to', 'navigate', 'confirm', 'cancel', 'undo', 'save', 'apply'],
+                "finance" : ["finance", "money", "cash", "funds", "budget", "spending", "expenses", "income", "accounts", "transactions", "bills", "payroll", "taxes"]}
+
+
+ACKNOWLDGEMENTS =    { "general": [
+        "tired", "exhausted", "cold", "hot", "snow", "rain",
+        "weather", "windy", "sunny", "storm", "day", "today",
+        "yesterday", "weekend", "morning", "night", "busy",
+        "slow", "long day", "work was", "i feel", "i'm feeling"
+    ]}
+CONTEXT_CATEGORIES = {
+
+
+    "hardship": [
+        "broke", "struggling", "struggle", "homeless", "fired", "unemployed", "unemployment", "homoelessness", "struggled", "homeless", "abandoned",
+        "late", "unfortunate", "lost", "tribulations", "overwhelmed", "rejected", "rejection", "rejections", "broken","deny", "begger", "begging", 
+        "denied", "denial", "disabled", "disability", "disabilities", "dyslexic", "crippled", "cripple", "failed", "failure", "failing", "fail", 
+        "injured", "injury", "inuries", "poverty", "jobless", "cheating", "cheated", "cheat", "hard", "hardship", "hardships", "difficulties", "tougled", 
+        "troubles", "troubling", "forclosure", "forclose", "forclosed", "constrained", "restrctions", "restricted"],
+
+    "amusement": [
+        "lol", "lmao", "amused", "amusing", "funny", "enjoy", "enjoyment", "enjoying", "music", "movie", "movies", "games", "game", "movie",
+        "song", "sing", "singing", "concert", "show", "theatre", "theatrical", "show", "park", "sport", "play", "sports", "playing", "outdoors", 
+        "festival", "festivities", "festivals", "joke", "joking", "jokes", "kidding", "tv", "t.v.", "t.v", "television", "hiking", "hike", "bike", 
+        "biking", "outdoors", "camping", "camp", "biked", "hiked", "camped", "rafting", "raft", "travel", "traveling", "traveled", "explore",
+        "shop", "shopping", "sledding", "played"],
+
+
+    "expectation": [
+        "anticpate", "expect", "await", "relish", "eager", "wait", "waiting", "waited", "expected", "anticipated", "anticipating", "expecting",
+        "awaiting", "eagerness", "eagerly", "expectancy", "outlook", "suspense", "proposition", "desire"]
+
 }
 
+# GUIDANCE = { 
+#     "orientation" : {"intro":   
+#                         [ 'start', 'begin', 'lost', 'first', 'confused', 'guide', 'guidance',
+#                             'orientation',  'getting started', 'where to start', 'not sure',
+#                             'do first', 'what first', 'what to to', 'get started', 'where to start'],
+
+#                     "navigation" :
+#                         ['navigate', 'naviagtion', 'pages', 'where', 'around', 'pages', 'access',
+#                             'lost', 'directions', 'move', 'page', 'room', 'find', 'tabs',
+#                             'change sections','get to', 'navigate to', 'switch pages', 'find my way', "where do I"]},
+
+#     'support' :    {"system" :        
+#                         ['support', 'help', 'stuck', 'assist', 'problems', 'problem', 'assist',
+#                             'assistance', 'lost', 'fix', 'fixed', 'configure',
+#                             'system', 'provide', 'provide support', "isn't working", 'not working']}
+# }
 
 
-INFORMATON = { "data" : {"general" :
+
+INFORMATON = { "emperical" : {"general" :
                                    ['was', 'that', 'on', 'to', 'from', 'me', 
                                     'for', 'is', 'if', 'a', 'in', 'is', 'there', 'does', 'any', 'an', 'some', 'be', 'it'] } }
 
@@ -282,7 +333,7 @@ INFORMATON = { "data" : {"general" :
 #         "respond" : ['respond']}
 
 
-CONTEXT_MAP = {"guidance": GUIDANCE}
+CONTEXT_MAP = {"guidance": GUIDANCE, "information": CONTEXT_CATEGORIES}
 # SOCIAL_RESPONSES = ['guidance', 'answer']
 # RESONSES =[GUIDANCE, answer]
 # CONTEXT_MAP = list(zip(SOCIAL_RESPONSES, RESONSES ))
@@ -301,15 +352,14 @@ EXPRESSIONS = {
 #  deterministic: selects by weight, not random choice
 # ─────────────────────────────────────────────────────────────────
 
-class SocialInheritance:
-    def __init__(self, role: str, text: str):
-        pass
+
 
 
 def check_routing_inheritance(term, population_dict, resolution_log,
-                               depth=0, max_depth=5,
+                               parts, depth=0, max_depth=5,
                                genes=None, alleles=None,
-                               migrations=None, migration_event=False):
+                               migrations=None, migration_event=False,
+                               mode = None, content = None):
     """
     Routing resolver using genetic inheritance traversal.
     Recursively resolves a term to its target through population dicts.
@@ -330,6 +380,9 @@ def check_routing_inheritance(term, population_dict, resolution_log,
     -------
     tuple : (resolved_target, source_population, resolution_log)
     """
+    print
+    print("_________CONTEXTUAL INHERITANCE RECURRENCE__________")
+    print()
 
     if genes is None:
         genes = []
@@ -338,114 +391,58 @@ def check_routing_inheritance(term, population_dict, resolution_log,
     if migrations is None:
         migrations = []
 
-    print(f"\n[resolver] depth={depth}  term='{term}'")
+    selected = None
+    term_list = None
+    word = None   # <-- THIS fixes the UnboundLocalError
+
+    print(f"processing for term  --  {term}")
 
     try:
-        for key in population_dict:
-            if key.lower() == term.lower():
-                print(f"[resolver] '{term}' matched key '{key}' at depth {depth}")
+        weighted = {}
+        if term.lower() in population_dict:
+            genes.append(term)
+            term_list = population_dict[term]
+            weighted[term] = weighted.get(term, 0) + 2
 
-                term_list = population_dict[key]
+        if term_list:
+            for word in term_list:
+                if word in parts:
+                    alleles.append(word)
+                    weighted[term] = weighted.get(term, 0) + 1
+        
+            
+        for _, other_pop in wave_map:
+            for k, v in other_pop.items():
+                if term.lower() == k:
+                    genes.append(k)
+                    weighted[term] = weighted.get(k, 0) + 2
+                if term.lower() in v:
+                    alleles.append(k)
+                    weighted[term] = weighted.get(k, 0) + 1
 
-                if term_list:
-                    # ── Weight selection (vs random.choice in emotion model) ──
-                    # Count how many terms in this list also appear as keys
-                    # (i.e. have their own identity) — prefer those
-                    # Exclude self-references to prevent infinite loops
-                    weighted = {}
-                    for candidate in term_list:
-                        if candidate.lower() == key.lower():
-                            continue  # skip self-reference
-                        score = 0
-                        # candidate is a key in current population → strong signal
-                        if candidate in population_dict:
-                            score += 2
-                        # candidate is a key in any other population → migration signal  
-                        for _, other_pop in wave_map:
-                            if candidate in other_pop:
-                                score += 1
-                        weighted[candidate] = score
+        if not weighted:
+                print("..no weighted context was found..")
+                return term, population_dict, resolution_log
+        selected = max(weighted, key=weighted.get)
 
-                    if not weighted:
-                        # all candidates were self-references — already resolved
-                        return key, population_dict, resolution_log
-
-                    # select highest scoring candidate
-                    selected = max(weighted, key=weighted.get)
-                    print(f"[resolver] weighted selection: {weighted}")
-                    print(f"[resolver] selected='{selected}'")
-
-                    genes.append(key)
-                    alleles.append(selected)
-
-                    drift = {
+        print("context References")
+        for x, y in weighted.items():
+            print(f"{x} --- score: {v}")                                                                                                      
+        
+        drift = {
                         'genes':      genes.copy(),
                         'variations': alleles.copy()
                     }
-                    resolution_log['inheritance'] = drift
+        resolution_log['inheritance'] = drift
 
-                    if depth + 1 >= max_depth:
-                        print(f"[resolver] max depth {max_depth} reached, returning '{selected}'")
-                        return selected, population_dict, resolution_log
-
-                # ── Migration event (cross-department) ───────────────────
-                if migration_event:
-                    print("[resolver] migration event active — searching all departments")
-                    matched_dept = None
-                    for dept_name, dept_dict in wave_map:
-                        if population_dict is dept_dict:
-                            matched_dept = dept_name
-
-                    for dept_name, dept_dict in wave_map:
-                        migration_pair = (term, dept_name)
-                        if migration_pair not in [(m['term'], m['department']) 
-                                                   for m in migrations]:
-                            migrations.append({
-                                'selection':   selected if term_list else term,
-                                'term':        term,
-                                'department':  dept_name
-                            })
-
-                        if migrations:
-                            resolution_log['migration'] = migrations
-
-                        inherited, source, final_log = check_routing_inheritance(
-                            selected if term_list else term,
-                            dept_dict, resolution_log,
-                            depth=depth + 1,
-                            genes=genes, alleles=alleles,
-                            migrations=migrations,
-                            migration_event=True
-                        )
-
-                        if inherited is None:
-                            return (selected if term_list else term), population_dict, resolution_log
-
-                        final_log['cross_department'] = (inherited, dept_name)
-                        return inherited, population_dict, final_log
-
-                else:
-                    # ── Standard recursion within same population ─────────
-                    inherited, source, final_log = check_routing_inheritance(
-                        selected if term_list else term,
-                        population_dict, resolution_log,
-                        depth=depth + 1,
-                        genes=genes, alleles=alleles
-                    )
-
-                    if inherited is None:
-                        print(f"[resolver] no deeper resolution, returning '{selected}'")
-                        return (selected if term_list else term), population_dict, resolution_log
-
-                    return inherited, source, final_log
-
-    except RecursionError:
-        print("[resolver] recursion limit hit")
     except Exception as e:
         print(f"[resolver] error: {e}")
 
-    print(f"[resolver] '{term}' not found as key at depth {depth}, returning None")
-    return None, None, resolution_log
+        print(f"[resolver] '{term}' not found as key at depth {depth}, returning None")
+        return None, None, resolution_log
+    return selected if selected else term, weighted, resolution_log
+
+
 
 
 # ─────────────────────────────────────────────────────────────────
@@ -475,85 +472,116 @@ def internalize(parts, files = None, cycles = 0, utterance_id=0):
 
     print(F"SOURCE -- {__name__}  method -- internalize")
     print("-----------------------------------------------")
+    print("COMMMAN ROUTING")
     print()
-    print("Extending vocabulary")
-    
+
     if files:
         for dep, sect in SEARCHABLE_FIELDS.items():
             for pop_key, field_list in sect.items():
                 for name, value in files.items():
                     if name in field_list:
-                        print(f"found match in vocab.....{name}")
                         for i, (DEP, POP) in enumerate(wave_map):
                             if dep == DEP:
-                                print(f"extending the {dep} vocabulary")
+      
                                 POP[pop_key].extend(value)
 
-    # for dep, sect in SEARCHABLE_FIELDS.items():
-    #     fields = sect.get()
 
-
- 
     resolution_log = {}
     resolution_log[utterance_id] = {}
+    votes = {}
+    term_sources = {}  # track which dept each vote came from
+    normalized = parts
+    term_sources['expressions'] = []
+    term_sources["candidates"] = []
+
+
     unresolved = {utterance_id : {
             'department': None,
-            'target':     None
+            'target':     None,
+            'confidence': 0,
+            'votes': {}
         }}
     
 
-    normalized = []
-    for word in parts:
-        term = word.strip('?.,!')
-        for key, variations in ANCHOR_KEYS.items():
-            if word.lower() in variations:
-                term = key
-            normalized.append(term)
 
-    print("checking anchors........")
-    print(normalized)
+    print("........ TARGET ANCHORS........")
+    print(f" Normalized terms --    {normalized}")
+    print()
+    print("ANCHOR KEY     DEPARTMENT     TARGET     VOTES")
+    print("-------------------------------------")
     for anchor_key in normalized:
         if anchor_key in ANCHORS:
-            print(f"Found anchor key -- {anchor_key}")
             target, department = ANCHORS[anchor_key.lower()]
-            resolution_log[utterance_id]['anchor'] = {
+            votes[target] = votes.get(target, 0) + 2
+            term_sources["candidates"].append(department)
+            votes[target] = votes.get(ANCHORS[anchor_key.lower()][0], 0) +2
+            resolution_log[utterance_id]['anchors'] = {
             'department': department, 'target': target, 'word': anchor_key
             }
+            print(f"{anchor_key}     {department}     {target}     {votes.get(target, 0)}")
+    print()
+    print(f"Anchor resolution:  {resolution_log}")
     
     if not resolution_log:
+        print(f"unresolved for {parts}")
+        print(unresolved)
         return unresolved
+    
 
-    votes = {}
-    term_sources = {}  # track which dept each vote came from
-
+    print()
+    print()
+    print("SEMANTIC RELEVANCE")
+    print("________________")
+    print()
+    print("Term     Department     Target     Votes")
+    
     for word in normalized:
         for dept_name, pop_dict in wave_map:
             for key, terms in pop_dict.items():
                 if word.lower() in [t.lower() for t in terms]:
                     votes[key] = votes.get(key, 0) + 1
-                    term_sources[dept_name] = key
-                    term_sources['expression'] = word.lower() 
+                    term_sources['candidates'].append(key)
+                    term_sources['expressions'].append(word.lower())
+                    print(f"{word}     {dept_name}     {key}     {votes.get(key, 0)}")
 
-    print(f"[resolve] votes={votes}")
+    print(f"[Relevance Votes] votes={votes}")
 
     if not votes:
         print("[resolve] no votes — unresolved")
         resolution_log[utterance_id]['result'] = 'unresolved'
         return unresolved
-        # return {
-        #     'department': None,
-        #     'target':     None,
-        #     'confidence': 0.0,
-        #     'log':        resolution_log
-        # }
-
+    
+    print()
+    print("_____________ VOTE SELECTION _______________")
     # ── 3. Select dominant (tide) and secondary (undercurrent) ───
     sorted_votes = sorted(votes.items(), key=lambda x: x[1], reverse=True)
     tide = sorted_votes[0][0]   # highest votes — parallel to tide
     undercurrent = sorted_votes[1][0] if len(sorted_votes) > 1 else None
 
+
     total_votes = sum(votes.values())
     confidence  = votes[tide] / total_votes
+    for i, (dept, anchors) in enumerate(population_map):
+        if tide in anchors:
+            tide = tide
+            term_sources["suggested_department"] = dept
+            break
+        else:
+            for dept_name, gene_pool in population_map:
+                if tide in gene_pool:
+                    term_sources['suggested_department'] = dept_name
+                    break
+    
+    print("Target Votes")
+    print()
+    print("Target      Votes")
+    print("------------------")
+    for k, v in votes.items():
+        print(f"{k}     {v}")
+    print(f"current target-- {tide}")
+    print(f"target suggestion -- {undercurrent}")
+    print(f"current department -- {term_sources['suggested_department'] if 'suggested_dapartment' in term_sources else "no suggestion"}")
+
 
     resolution_log[utterance_id]['initial'] = {
         'dominant':   tide,
@@ -562,41 +590,69 @@ def internalize(parts, files = None, cycles = 0, utterance_id=0):
         'confidence': confidence
     }
 
-    print(f"[resolve] tide='{tide}'  undercurrent='{undercurrent}'  confidence={confidence:.2f}")
+    print(f"[target selection] -- '{tide}'  target suggestion -- '{undercurrent}'  confidence={confidence:.2f}")
 
 
     # ── 4. Traverse inheritance for dominant term ─────────────────
-    source_dept = term_sources.get(tide)
+    source_dept = term_sources.get("department", None)
     source_pop  = next((pop for dept, pop in wave_map if dept == source_dept), None)
 
     print()
-    print("CHECKING INHERITANCE")
-    print("--------------------")
+    print("____________CHECKING CONTEXTUAL INHERITANCE______________")
 
-    if source_pop:
-        drift, family, tracker = check_routing_inheritance(
-            tide, source_pop, resolution_log, max_depth=cycles
+
+    # if source_pop:
+    #     drift, family, tracker = check_routing_inheritance(
+    #         term_sources['expression'], source_pop, resolution_log, parts, max_depth=cycles
+    #     )
+    #     resolution_log[utterance_id]['drift'] = tracker.get('inheritance', {}), 
+    #     print(f"Target drift {tide} >> {drift}")
+
+    #     if drift:
+    #         tide = drift
+    #         resolution_log[utterance_id]['resolved_target'] = tide
+
+
+    for term in term_sources["expressions"]:
+        resolution_log[utterance_id][term] = {}
+        if source_pop:
+            drift, weights, tracker = check_routing_inheritance(
+            term, source_pop, resolution_log, parts, max_depth=cycles
         )
-        resolution_log[utterance_id]['drift'] = tracker.get('inheritance', {}), 
-        print(f"Target drift {tide} >> {drift}")
-
-        if drift:
-            tide = drift
-            resolution_log[utterance_id]['resolved_target'] = tide
             
-    print("updated resolution log")
-    print("----------------------")
-    print(resolution_log)
+            resolution_log[utterance_id][term]['drift'] = tracker.get('inheritance', {})
+
+            if drift:
+                if 'inheritance' in drift and drift['inheritance']:
+                    for candidate in drift['inheritance']['genes']:
+                        votes.get(candidate, 0) +  weights.get(candidate, 0)
+                # resolution_log[utterance_id]['resolved_topic'] = respons_suggestion
+
     # ── 5. Resolve department from final target ───────────────────
+    
+    sorted_votes = sorted(votes.items(), key=lambda x: x[1], reverse=True)
+    tide = sorted_votes[0][0]   # highest votes — parallel to tide
+    undercurrent = sorted_votes[0][1]
+    resolution_log[utterance_id]['resolved_topic'] = tide
+    total_votes = sum(votes.values())
+    confidence  = votes[tide] / total_votes
+
+    print(" Final Target Analysis ")
+    print("Department     Target     Votes")
+    print("-------------------------------")
+    for x, v in votes.items():
+        dep = None
+        for a in anchors:
+            if x == a:
+                dep = a
+        print(f"{dep if dep else 'None Selected'}     {x}     {votes.get(x), 0}")
+
+
     department = None
     for dept_name, gene_pool in population_map:
         if tide in gene_pool:
             department = dept_name
             break
-
-    # fallback 1 — check term_sources for the resolved tide
-    if not department:
-        department = term_sources.get(tide)
 
     # fallback 2 — walk back up the gene chain to last known dept
     if not department:
@@ -609,7 +665,7 @@ def internalize(parts, files = None, cycles = 0, utterance_id=0):
                     break
             if department:
                 break
-
+        
     # fallback 3 — use the original tide from votes before traversal
     if not department:
         original_tide = resolution_log.get(utterance_id, {}).get('initial', {}).get('dominant')
@@ -618,20 +674,22 @@ def internalize(parts, files = None, cycles = 0, utterance_id=0):
             if department:
                 tide = original_tide
 
-
         
-    if department == "accounting":
-        if tide == "accounts":
-            if "account" not in parts or "accounts" not in parts:
-                if resolution_log[utterance_id]["initial"]["secondary"]:
-                    tide = resolution_log[utterance_id]["initial"]["secondary"]
-                else:
-                    if any(parts in ["expense", "expenses", "expnes", "expanse", "expanses", "expnse", "charges"]):
-                        tide = "expenses"
-                    elif any(parts) in ["income", "incomes", "inome", "icome", "incom", "salary", "payday", "pay"]:
-                        tide = "income"
+    # if department == "accounting":
+    #     if tide == "accounts":
+    #         if "account" not in parts or "accounts" not in parts:
+    #             if resolution_log[utterance_id]["initial"]["secondary"]:
+    #                 tide = resolution_log[utterance_id]["initial"]["secondary"]
+    #             for w in parts:
+    #                 if w in ["expense", "expenses", "expnes", "expanse", "expanses", "expnse", "charges"]:
+    #                     tide = "expenses"
+    #                 elif w in ["income", "incomes", "inome", "icome", "incom", "salary", "payday", "pay"]:
+    #                     tide = "income"
+    #                 else:
+    #                     tide = "accounts"
 
-
+    for name, vote in votes.items():
+        votes[name] = vote / total_votes
 
     resolution_log[utterance_id]['result'] = {
         'department': department,
@@ -639,16 +697,20 @@ def internalize(parts, files = None, cycles = 0, utterance_id=0):
         'confidence': confidence
     }
 
-    print(f"[resolve] final → department='{department}'  target='{tide}'  confidence={confidence:.2f}")
+    print("Target Resolution")
+    print("-----------------")
+    print(f"[resolved] final → department='{department}'  target →'{tide}'  confidence→{confidence:.2f}")
 
     return {utterance_id:{
         'department': department,
         'target':     tide,
+        "votes":      votes,
+        "confidence": confidence
 
     }}
 
     
-def conversational_context(sentence_parts, files = None, cycles = 0, utterance_id=0):
+def conversational_context(utterance, sentence_parts, files = None, cycles = 0, utterance_id=0):
 
     if files:
         for dep, sect in SEARCHABLE_FIELDS.items():
@@ -660,209 +722,141 @@ def conversational_context(sentence_parts, files = None, cycles = 0, utterance_i
                                 POP[pop_key].extend(value)
 
 
-    vocab = []
+    vocab = {}
     votes = {}
     term_sources = {}
     resolution_log = {}
     resolution_log[utterance_id] = {} 
-    normalized = []
-    parts = sentence_parts
+    normalized = sentence_parts
+    term_sources["expressions"] = []
+    term_sources["perlocutions"] = []
 
     print(f"Source -- {__name__}  method -- conversational_context")
-    print("clening parts for standardization.......")
-
-    for word in parts:
-        term = word
-        for key, variations in ANCHOR_KEYS.items():
-            if word.lower() in variations:
-                term = key
-                vocab.append(term)
-        normalized.append(term)
-    print(normalized)
-    print(f"Normalized tokens:  {normalized}")
-    # for word in normalized:
-    #     for speech_act, context in CONTEXT_MAP:
-    #         for key, terms in context.items():
-    #             if word.lower() in [t.lower() for t in terms]:
-    #                 print(word)
-    #                 votes[key] = votes.get(key, 0) + 1
-    #                 term_sources['social_act']=speech_act
-    #                 term_sources[speech_act] = key
-    #                 term_sources['expression'] = word.lower() 
-
-    # print(f"[resolve] votes={votes}")
-    # print("terms and sources:", term_sources)
-
     print()
-    print("Checking anchors for recogition........")
-    # for speech_act, context in CONTEXT_MAP.items():
-    #     for key, terms in context.items():
-    #         for a, b in terms:
-    #             if word.lower() in b:
+    print("ANALYZING SOCIAL CONTEXT")
+    print("_________________________")
+    print()
+    print("sentence parts:")
+    print(normalized)
+    print()
+
+    print("context matches")
+    print("'--------------")
+    print("Expression     Perluction     Topic     Score     Probs")
+    for word in normalized:
+        for speech_act, context in CONTEXT_MAP.items():
+            for key, terms in context.items():
+                if word.lower() in [t.lower() for t in terms]:
+                    print(word)
+                    term_sources["expressions"].append(word)
+                    term_sources["perlocutions"].append(speech_act)
+                    votes[key] = votes.get(key, 0) + 1
+                    print(f"{word}     {speech_act}     {key}     {votes.get(key, 0)}, {votes.get(key, 0) / len(votes)}")
+
+    print("Initial Vote Status")
+    print()
+    print("Topic      Votes")
+    print("------------------")
+    for k, v in votes.items():
+        print(f"{k}     {v}")
 
 
-    for token in normalized:
-        for context_name, context_dict in CONTEXT_MAP.items():
-            for subcontext_name, subcontext_dict in context_dict.items():
-                for list_name, word_list in subcontext_dict.items():
-                    if token in word_list:
-                        votes[context_name] = votes.get(context_name, 0) + 1
-                        term_sources['intent']=context_name
-                        term_sources['topic'] = subcontext_name
-                        term_sources['suggestion'] = list_name
-                        term_sources['expression'] = word.lower() 
-
-    print(f"[resolve] votes={votes}")
-    print("terms and sources:", term_sources)
 
     if not votes:
-        print("[resolve] no votes — unresolved")
+        print("[resolve] no context found")
         if utterance_id not in resolution_log:
             resolution_log[utterance_id]['result'] = 'unresolved'
         return {utterance_id : {
-            'intent': None,
+            'perlocutionary_act': None,
             'topic': None,
-            'suggestion': None
+            'suggestion': None,
+            'confidence': 0
 
         }
         }
-    print("starting recurrence for context......")
+    
         # ── 3. Select dominant (tide) and secondary (undercurrent) ───
     sorted_votes = sorted(votes.items(), key=lambda x: x[1], reverse=True)
     respons_suggestion = sorted_votes[0][0]   # highest votes — parallel to tide
-    meaning = sorted_votes[1][0] if len(sorted_votes) > 1 else None
+    suggestion = sorted_votes[1][0] if len(sorted_votes) > 1 else None
 
     total_votes = sum(votes.values())
     confidence  = votes[respons_suggestion] / total_votes
 
+    print("Current Context")
+    print("-----------------------")
 
-    # response = suggest_response(objective, social_role)
-    source_pop = CONTEXT_MAP.get(respons_suggestion)
-
-    if source_pop:
-        drift, family, tracker = check_routing_inheritance(
-            respons_suggestion, source_pop, resolution_log, max_depth=cycles
+    for context_name, context_dict in CONTEXT_MAP.items():
+        if respons_suggestion in context_dict:
+            term_sources['perlocutionary_act'] = context_name
+            term_sources['topic'] = respons_suggestion
+            break
+    
+    print(f"Perlocution -- {term_sources['perlocutionary_act']}\nSuggested Topic-- {respons_suggestion}\nConficence -- {confidence:.2f}%\nRelated -- {suggestion}")
+    
+    for term in term_sources["expressions"]:
+        source_pop = CONTEXT_MAP.get(term_sources['perlocutionary_act'])
+        resolution_log[utterance_id][term] = {}
+        if source_pop:
+            drift, weights, tracker = check_routing_inheritance(
+            term, source_pop, resolution_log, sentence_parts, max_depth=cycles
         )
-        resolution_log[utterance_id]['drift'] = tracker.get('inheritance', {})
+            
+            resolution_log[utterance_id][term]['drift'] = tracker.get('inheritance', {})
 
-        if drift:
-            respons_suggestion = drift
-            resolution_log[utterance_id]['resolved_topic'] = respons_suggestion
+            if drift:
+                if 'inheritance' in drift and drift['inheritance']:
+                    for candidate in drift['inheritance']['genes']:
+                        votes.get(candidate, 0) +  weights.get(candidate, 0)
+
+    
+
+    sorted_votes = sorted(votes.items(), key=lambda x: x[1], reverse=True)
+    respons_suggestion = sorted_votes[0][0]   # highest votes — parallel to tide
+    suggestion = sorted_votes[0][1] if len(sorted_votes) > 1 else None
+    resolution_log[utterance_id]['resolved_topic'] = respons_suggestion
+    total_votes = sum(votes.values())
+    confidence  = votes[respons_suggestion] / total_votes
 
 
+    print(" Final Target Analysis ")
+    print("Department     Target     Votes")
+    print("-------------------------------")
+
+    for x, v in votes.items():
+        dep = None
+        for a in GUIDANCE:
+            if x == a:
+                dep = a
+        print(f"{dep if dep else 'None Selected'}     {x}     {votes.get(x), 0}")
+
+
+    for context_name, context_dict in CONTEXT_MAP.items():
+        if respons_suggestion in context_dict:
+            term_sources['perlocutionary_act'] = context_name
+            term_sources['topic'] = respons_suggestion
+            break
+
+    for a, b in votes.items():
+
+        print(f"{a} : Confidence -- {b/total_votes}\n-------------\n")
 
     resolution_log[utterance_id] = {
-        'intent': term_sources['intent'],
+        'perlocutionary_act': term_sources['perlocutionary_act'],
         'topic':   respons_suggestion,
-        'suggestion':  term_sources['suggestion'],
-        'expression': term_sources['expression'],
+        'suggestion':  suggestion,
+        'expression': term_sources['expressions'],
         'votes':      votes,
         'confidence': confidence,
     }
 
-    
-    print(f"[resolve] expression='{respons_suggestion}'  related='{meaning}'  confidence={confidence:.2f}")
+    if not confidence:
+        confidence = 0
+    print("______________TOPIC RESOLUTION_________")
+    print(f"[resolve] expression='{respons_suggestion}'  related='{suggestion}'  confidence={confidence:.2f}")
     return {utterance_id: {
-        'intent': term_sources['intent'],
+        'perlocutionary_act': term_sources['perlocutionary_act'],
         'topic':    term_sources['topic'],
-        'suggestion': term_sources['suggestion']
+        'suggestion': suggestion,
+        'confidence': votes
     }}
-
-# def prep_logs(objective:str, structure:str = None, parts = None, tags:list = None, files:dict = None, utterance_id = 0):
-#     SEARCHABLE_FIELDS = None
-
-#     if files:
-#         for dep, sect in SEARCHABLE_FIELDS.items():
-#             for pop_key, field_list in sect.items():
-#                 for name, value in files.items():
-#                     if name in field_list:
-#                         for i, (DEP, POP) in enumerate(wave_map):
-#                             if dep == DEP:
-#                                 POP[pop_key].extend(value)
-
-
-#     vocab = []
-#     votes = {}
-#     term_sources = {}
-#     resolution_log = {}
-#     resolution_log[utterance_id] = {} 
-#     normalized = []
-#     parts = parts
-
-#     print(f"Source -- {__name__}  method -- conversational_context")
-#     print("clening parts for standardization.......")
-
-#     for word in parts:
-#         term = word
-#         for key, variations in ANCHOR_KEYS.items():
-#             if word.lower() in variations:
-#                 term = key
-#                 vocab.append(term)
-#         normalized.append(term)
-#     print(normalized)
-#     print(f"Normalized tokens:  {normalized}")
-#     references = internalize()
-
-# def suggest_response(transformation, intent):
-
-    # match (transformation, intent):
-    #     case ('statement', 'complain') | ('question', 'inquire'):
-    #         return 'guidance'
-    #     case ('question', 'complain') | ('statement', 'inform') | ('statement', 'confirm'):
-    #         return 'acknowledge'
-    #     case ('statement', 'request') | ('question', 'request') | ('statement', 'invite') | ('command', 'inform'):
-    #         return 'accept'
-    #     case ('question', 'confirm') | ('command', 'confirm'):
-    #         return 'confirm'
-    #     case ('statement', 'greet') | ('question', 'greet'):
-    #         return 'greet'
-    #     case ('question', 'ask'):
-    #         return 'answer'
-    #     case ('command', 'inform'):
-    #         pass
-
-
-
-        
-
-
-
-# def evaluate_semantics(self, parts, data : dict):
-
-#     pass
-#     matches = [x for x in data.values()]
-#     stop_words = {"a", "an", "the", "for", "to", "of", "and", "or", "new", "my"}
-#     assigned = []
-#     cleaned = []
-#     for word in parts:
-#         if word not in stop_words:
-#             cleaned.append(word)
-
-#         for category in matches:
-#             if word in category and word not in assigned:
-#                 assigned.append(word)
-
-#         if word not in assigned:
-#             cleaned.append(word)
-#     "add a new groceries allocation for 100 weekly"
-#     "add an alloation for grocieres weekly for 100"
-#     "create a new allocation grocieres weekly 100 need"
-#     "make a weekly groceries allocation for 100"
-#     "add a 100 weekly grocery allocation /allcoation for groceries."
-    
-
-    ## what do these all have in common?
-
-    # !. They all start with a strong command verb
-    # 3. grocereis and allocation are interchangable
-    # 4 almost every time the amount is ner the end
-    # realisticaly amount can appear anywhere
-    # natrually it will be near the end.  
-    #
-# stop_words = ["a", "for" ]
-# terms = ["add", "new", "groceries", "allocation", "100", "weekly"]
- # detected_words = ["add", "new", "allocations", 100, "weekly"]z
-
-
-
-#  'i tried this but i kept crashing my spreadsheet and had to restart all over', 

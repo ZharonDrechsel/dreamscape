@@ -6,12 +6,14 @@
 # Pyside  financial developmnt
 # v. 1.0.0
 
-from PySide6.QtWidgets import  QVBoxLayout, QWidget, QLabel, QGridLayout, QFrame, QStackedLayout, QScrollArea
-from PySide6.QtWidgets import  QHBoxLayout, QTextEdit, QGraphicsOpacityEffect
-from PySide6.QtCore import Qt, QRect, QEasingCurve
-from PySide6.QtCore import  QPropertyAnimation,Signal
-from PySide6.QtGui import QFontDatabase, Qt
-from PySide6.QtWidgets import  QSizePolicy
+from PySide6.QtWidgets import  QVBoxLayout, QWidget, QFrame,  QScrollArea
+from PySide6.QtWidgets import  QGraphicsOpacityEffect
+
+from PySide6.QtCore import  QPropertyAnimation
+from PySide6.QtGui import Qt
+
+from PySide6.QtWidgets import QApplication
+
 
 
 class Channel(QScrollArea):
@@ -27,9 +29,8 @@ class Channel(QScrollArea):
         self.channel_widget.setLayout(self.main_layout)
         self.setWidget(self.channel_widget)
         self.setFrameShape(QFrame.NoFrame)
-        # self.viewport().setStyleSheet("{ border: none; background-color: #0f0f0f; }")
-        self.viewport().setStyleSheet(" {border: none; background-color: transparent;} ")
-        self.channel_widget.setStyleSheet("QWidget{bacground-color: #0f0f0f;}")
+        self.viewport().setStyleSheet(" QWidget {border: none; background-color: transparent;} ")
+        self.channel_widget.setStyleSheet("QWidget{background-color: #0f0f0f;}")
 
     def clear_scroll_area(self):
         while self.count():
@@ -41,8 +42,6 @@ class Channel(QScrollArea):
 
 
     def animate_panel_in(self): 
-        from PySide6.QtWidgets import QApplication
-        # Force layout to complete BEFORE animating
         self.updateGeometry()
         self.activate()
         QApplication.processEvents()  # Critical: let Qt finish layout

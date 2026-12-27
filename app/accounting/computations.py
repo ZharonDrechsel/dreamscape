@@ -1,5 +1,6 @@
 
 from datetime import datetime, date
+from itertools import count
 
 
 
@@ -147,114 +148,200 @@ def total_expenses(self, current, variable):
     return sum(current) + sum(variable)
 
 
-def allocated_expenses(fixed=None, variable=None, periods = None):
-    if fixed and not variable:
-        if isinstance(fixed, list ):
-            amounts = []
-            total_var = 0
-            allocated_amount = 0
-            for bill in fixed:
-                recurrence = bill.recurrence
-                if recurrence == 'weekly':
-                    split = 4
-                    amount = bill.payment / split
-                    amounts.append(amount)
-                elif recurrence == 'biweekly':
-                    split = 2
-                    amount = bill.payment / split
-                    amounts.append(amount)
-                elif recurrence == 'monthly':
-                    split = 1
-                    amount = bill.payment / split
-                    amounts.append(amount)
+def allocated_expenses(nums:list, base:int ):
+    # if fixed and not variable:
+    #     if isinstance(fixed, list ):
+    #         amounts = []
+    #         total_var = 0
+    #         allocated_amount = 0
+    #         for bill, recurrence in fixed.items():
+    #             periods = recurrence
+    #             if not isinstance(bill, (int, float)):
+    #                 try:
+    #                     bill = float(bill)
+    #                 except (ValueError, TypeError):
+    #                     bill = 0.00
+    #             if not isinstance(recurrence, int):
+    #                 try:
+    #                     periods = int(recurrence)
+    #                 except (ValueError, TypeError):
+    #                     periods = 1
+    #             amount = bill / recurrence 
+    #             amounts.append(amount)
                 
-            total_var = sum(amounts)
-            return total_var
+    #         total_var = sum(amounts)
+    #         return total_var
         
-    else:
-        if variable and not fixed:
+    # else:
+    #     if variable and not fixed:
 
-            if isinstance(variable, list):
-                spending = []
-                for var in variable:
-                    amount = var.get('amount', 0)
-                    if periods:
-                        split = periods
-                        allocated_amount = float(amount) / split
-                        spending.append(allocated_amount)
-                allocated_amount = sum(spending)
-                return allocated_amount
+    #         if isinstance(variable, list):
+    #             spending = []
+    #             for var in variable:
+    #                 amount = var.get('amount', 0)
+    #                 if periods:
+    #                     split = periods
+    #                     allocated_amount = float(amount) / split
+    #                     spending.append(allocated_amount)
+    #             allocated_amount = sum(spending)
+    #             return allocated_amount
     
-            else:
-                return 0.00
+    #         else:
+    #             return 0.00
+    #     else:
+    #         return 0.00
+    #     def allocated_expenses(expenses: dict):
+    total = 0.00
+
+    if base == 0:
+        return 0.00
+    for amount in nums:
+        try:
+            amt = float(amount)
+        except:
+            amt = 0.00
+ 
+        total += amt / base
+
+    return total
+
+
+def total_projected_income(projection = None, occurences = None):
+    if not projection:
+        return 0.00
+    if isinstance(projection, float) and isinstance(occurences, None):
+        return projection * occurences
+    else:
+        if not isinstance(projection, list) and  not isinstance(occurences, list):
+            return 0.00
+        elif isinstance(projection, list) and isinstance(occurences, list):
+            if len(projection) != len(occurences):
+                return 0.00  
+            total = 0
+            for income, occurence in zip(projection, occurences):
+                amount = income * occurence
+                total += amount
+            return total
         else:
             return 0.00
         
-
-def total_projected_income(incomes: list):
-    if not incomes:
-        return 0.00
-    total = 0
-    for income in incomes:
-        projections = len(income.occurrences)
-        total += income.net_amount * projections
       
-    if total:
-        return total
-    else:
-        return 0
 
-def get_income_amount(data):
+def get_income_amount(data:list):
+    if not isinstance(data, list):
+        return 0.00
     if not data:
         return 0.00
     my_income = 0
-    for source in data:
-        income_amount = source.net_amount
-        my_income += income_amount
+    for amount in data:
+        try:
+           total += amount
+        except TypeError:
+            try:
+                amount = float(amount)
+            except (ValueError, TypeError):
+                amount = 0.00
+        my_income += amount
     if my_income:
         return my_income
     else:
         return 0.00
     
 
-def total_fixed_expenses(expenses):
+def total_fixed_expenses(expenses:list):
+    if not isinstance(expenses, list):
+        return 0.00
     if not expenses:
         return 0.00
     total = 0
-    for expense in expenses:
-        amount = expense.payment
-        total += amount
+    for amount in expenses:
+        try:
+            total += amount
+        except TypeError:
+            if not isinstance(amount, (int, float)):
+                try:
+                    amount = float(amount)
+                except (ValueError, TypeError):
+                    amount = 0.00   
+            total += amount
+        
     if total:
         return total
     else:
         return 0.00
     
+
+    
 def total_variable_expenses(expenses):
+    if not isinstance(expenses, list):
+        return 0.00
     if not expenses:
         return 0.00
     total = 0
     for expense in expenses:
         amount = expense.get('amount', 0)
-        total += float(amount)
+        try:
+            total += amount
+        except TypeError:
+            try:
+                amount = float(amount)
+            except (ValueError, TypeError):
+                amount = 0.00
+        total += amount
+
     if total:
         return total
     else:
         return 0.00
     
-def total_obligations(fixed, variable):
-    if not fixed or not variable:
+def total_obligations(fixed:float, variable:float):
+
+    if not fixed and not variable:
         return 0.00
-    total_fixed = total_fixed_expenses(fixed)
-    total_variable = total_variable_expenses(variable)
-    total_obligations = total_fixed + total_variable
+    try:
+        total_obligations = fixed + variable
+    except TypeError:
+        fixed = 0.00
+
     if total_obligations:
         return total_obligations
     else:
         return 0.00
     
-def available_funds(income, obligations):
+def available_funds(income:float, obligations:float):
     funds = income - obligations
     if funds:
         return funds
     else:
         return 0.00
+
+
+def percentage_anchor(income: float, amount:float):
+    x = 0.00
+    x = round(amount / income, 2)
+    return x
+
+
+def percent_allocations(income:float, percent:float, amount:float, expenses:float, classification = "spending"):
+    x = 0.00
+    x = percentage_anchor(income, amount)
+
+    
+    i = income
+    s = amount
+    p = percent
+    e = expenses
+
+    if classification == "spending":
+        contribution = (i - e - (i * (1-x) ** 2)) / (i*x)
+
+
+    
+    if classification == "spending":
+        spending = income* contribution
+        savingss = income - spending - expenses
+        return {"spending": spending, "savings": savingss, "expenses": expenses}
+    elif classification == "savings":
+        savings = income * contribution
+        spending = income - savings - expenses
+        return {"spending": spending, "savings": savings, "expenses": expenses}

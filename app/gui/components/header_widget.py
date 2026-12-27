@@ -32,7 +32,6 @@ class HeaderWidget(QWidget):
         self.setLayout(layout)
         # self.setFixedHeight(20)
         self.setStyleSheet(f"background-color: {bg_color}; border: 0px;")
-        print('this header is working')
         
 
 

@@ -34,7 +34,8 @@ class ExpenseView(QFrame):
         self.options_buttons = [QPushButton(key) for key in self.categories.keys()]
         self.make_sections()
         self.fill_categories()
-        # self.expense_stack.addWidget(self.categories['fixed'])
+
+
 
     def make_sections(self):
         for i, (category, item) in enumerate(self.categories.items(), start = 0):
@@ -72,6 +73,9 @@ class FixedExpenseView(QFrame):
         self.setLayout(self.category_layout)
         self.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Minimum)
         self.category_layout.setAlignment(Qt.AlignTop)
+    
+    
+    
     def add_expense_card(self, expense, date, amount, status):
         """Adds an account to the grid layout"""
         row_frame = QFrame()
@@ -90,18 +94,14 @@ class FixedExpenseView(QFrame):
 
 
         bill_label = QLabel(expense)
-        bill_label.setStyleSheet("font-family: 'Public Sans'; font-size: 22px; font-weight: bold; color: #4682b4")
+        bill_label.setStyleSheet("font-family: 'Nexa'; font-size: 22px; font-weight: bold; color: #4682b4")
         bill_label.setMaximumHeight(60)
 
         row_frame.setObjectName(expense)
-        # row_frame.setFrameShape(QFrame.Panel)
-        # row_frame.setFrameShadow(QFrame.Raised)
-        # row_frame.setFrameStyle
         row_frame.setStyleSheet(f"QFrame#{expense} {{ border-top: 6px ridge #7C0D0E; background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1, stop: 0 #0f0f0f, stop: 1 transparent);}}")
 
-
         date_label = QLabel(date)
-        date_label.setStyleSheet("font-family: 'Public Sans'; font-size: 22px; font-weight: bold; color: #4682b4")
+        date_label.setStyleSheet("font-family: 'Nexa'; font-size: 22px; font-weight: bold; color: #4682b4")
         date_label.setMaximumHeight(60)
 
         amount = QLabel(f"${amount}")

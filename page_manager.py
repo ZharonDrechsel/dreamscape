@@ -54,7 +54,7 @@ class PageManager:
         
 
         print("Pages initialized")
-        print(self.controller)
+
 
     
     def map_pages(self):

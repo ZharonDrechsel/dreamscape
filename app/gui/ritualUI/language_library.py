@@ -1,44 +1,8 @@
 
 
 
-
-# EXPLORE = {
-#     'en': {
-#         'system': ['preferences','settings','help','support','contact','about'],
-#         'finance': ['budget','goals','investments','savings','debt','income','expenses'],
-#         'reports': ['financial statement','income statement','balance sheet','cash flow statement','net worth','taxes'],
-#         'accounts': ['checking','savings','credit cards','loans','investments','assets','liabilities'],
-#         'tools': ['calculators','currency converter','financial news','stock market','retirement, planner','tax estimator']
-#     },
-# }
-
-# guidance = { "orientation" : ['getting started', 'where to start', 'start', 'begin', 'lost', 'first',
-#                             'do first', 'what first', 'what to to', 'confused' 'started', 'get started'],
-#             'navigation' :   ['navigate', 'naviagtion', 'pages', 'switch pages', 'get to', 'change sections',
-#                             'lost', 'directions'],
-#             'support' :     ['suport', 'help', 'stuck', 'confused', 'problems', 'problem', "isn't working",
-#                             'not working'],
-#             'process' :     ['process', 'guide', 'guidance', 'how', 'explain', 'describe', 'steps',  'procedure', 
-#                              'approache', 'routine', 'technique', 'sequence', 'method', 'operation']}
-
-
-
-# answer = { "confirm" : ['comfirm', 'confirmation', 'validate', 'verify', 'afirm', 'establish'],
-#         "respond" : ['respond']}
-
-# OPERATIONS = { 
-#     'en': {
-#         "orientation`": ['start','first', 'started','recommend','begin','go','get started'],
-#         'analysis': ['analyze','review','evaluate','assess','examine','break down'],
-#         'navigation': ['go to','open','navigate to','take me to','show me','where is','find','locate'],
-#         'assistance': ['help','assist','support','guide', 'guidance', 'help me', 'guide me', 'assist me', 'support me']}   
-# }
-    
-
-
-GUIDANCE = {"orientation" : { "offer_orientation_intro" : ["I can help you get started! let me check  your system status real quick.",
-                                                    "Let me help you get oriented. I'll do a quick status check to see what you need.",
-                                                    "That's okay, I can help you get started. Let me do a quick system check to see what your ledger looks like."],
+GUIDANCE = {"orientation" : { "intro" : ["Before you get started, please enter your primary account.",
+                            "I just need to set up your primary account first. Pleas enter it now."],
                                         
                                 "offer_transactions_orientation" : ["You can enter one transaction at a time in the comm. Provide the following information in any order:\n\ntype, i.e depost or purchase - amount -the primary acount you use, and the date.\n\n Alternitively you can access forms for mass entry with the Requests button."],
                                         
@@ -59,36 +23,73 @@ GUIDANCE = {"orientation" : { "offer_orientation_intro" : ["I can help you get s
                                 
                                 "offer_expenses_orientation"    :   ["Expenses are added by using the form, located above in the 'Requests' container, or by making a request in the comm.\n\nJust ask to enter a new expense and I'll guide you through it.",
                                                                      "You can add new fixed expenses with a form found in the 'Requests' container.\n\n  If you want to use the comm, I'll get your fiexed expense account set up, jsut let me know and we'll get started."],
-                                "provide_expenses_orientation"  :   ["offer_expenses_orientation"]},
+                                "provide_expenses_orientation"  :   ["offer_expenses_orientation"],
+                                "suggest_orientation_invite"     :   ["let me check you files real quick and i'll help you get started.",
+                                                                      "I can help you get oriented. Let's see what your ledger looks like"]},
 
+                        
 
-            "creation" :     {"offer_allocations_orientation" : ["Allocations are added just like any other transaction or balance. You can use form accessed in the top corner, of enter all information into the comm"],
-                              "offer_transactions_orientation" : ["You can enter one transaction at a time in the comm. Provide the following information in any order:\n\ntype, i.e depost or purchase - amount -the primary acount you use, and the date.\n\n Alternitively you can access forms for mass entry with the Requests button."],
-                              "explain_transactions_creation" :  ['Enter the following information into the comm in any order:\n\n\u2022 transaction type i.e. deposit, purchase, etc.\n\u2022 amount\n\u2022 date mm/dd/yyyy\n\u2022 primary accont - typically checking\n\u2022 description\n\nYou can also use forms accessed by the "requests" button above.',
-                                                                      "You can enter one transaction at a time in the comm. Provide the following information in any order:\n\ntransaction type, the amount, the primary acount you use,the date, and a description if you want.\n\nAlternitively you can access forms for mass entry with the Requests button."],
-                             "explain_income_creation"   :   ["offer_income_orientation"],
-                                
-                            "explain_expenses_creation" :   ["offer_expenses_orientation"],
-                            "offer_income_orientation" :  ["Incomes are classified by type and can be entered as recurring or non-recurring. Income forms are accessed in the 'Requests' button above. If you want to use the comm just enter 'add a new income source' or some alternative and I'll guide you through it.\n\nNote that incomes can be automated and have their own settings in the system settings option.",
-                                                               "Income forms can be acccssed in the 'Requests' contatier above. Alternatively, use the comm to enter your detailed income information.\n\n. Incmes are automated and require a set up process, so jsut request an a new income entry to get started."],
-                                "provide_inccome_orientation" : ["offer_income_orientation"],
-                                
+            "creation" :     {  "offer_allocations_orientation" :   ["Allocations are added just like any other transaction or balance. You can use form accessed in the top corner, of enter all information into the comm"],
+                                "offer_transactions_orientation" :  ["You can enter one transaction at a time in the comm. Provide the following information in any order:\n\ntype, i.e depost or purchase - amount -the primary acount you use, and the date.\n\n Alternitively you can access forms for mass entry with the Requests button."],
+                                "offer_income_orientation" :        ["Incomes are classified by type and can be entered as recurring or non-recurring. Income forms are accessed in the 'Requests' button above. If you want to use the comm just enter 'add a new income source' or some alternative and I'll guide you through it.\n\nNote that incomes can be automated and have their own settings in the system settings option.",
+                                                                        "Income forms can be acccssed in the 'Requests' contatier above. Alternatively, use the comm to enter your detailed income information.\n\n. Incmes are automated and require a set up process, so jsut request an a new income entry to get started."],
                                 "offer_expenses_orientation"    :   ["Expenses are added by using the form, located above in the 'Requests' container, or by making a request in the comm.\n\nJust ask to enter a new expense and I'll guide you through it.",
                                                                      "You can add new fixed expenses with a form found in the 'Requests' container.\n\n  If you want to use the comm, I'll get your fiexed expense account set up, jsut let me know and we'll get started."],
-                                "provide_expenses_orientation"  :   ["offer_expenses_orientation"]},
+                                "provide_income_orientation" :      ["offer_income_orientation"],
+                                
+                               
+                                "provide_expenses_orientation"  :   ["offer_expenses_orientation"],
+                                "explain_transactions_creation" :   ['Enter the following information into the comm in any order:\n\n\u2022 transaction type i.e. deposit, purchase, etc.\n\u2022 amount\n\u2022 date mm/dd/yyyy\n\u2022 primary accont - typically checking\n\u2022 description\n\nYou can also use forms accessed by the "requests" button above.',
+                                                                        "You can enter one transaction at a time in the comm. Provide the following information in any order:\n\ntransaction type, the amount, the primary acount you use,the date, and a description if you want.\n\nAlternitively you can access forms for mass entry with the Requests button."],
+                                "explain_income_creation"   :       ["offer_income_orientation"],
+                                "explain_expenses_creation" :       ["offer_expenses_orientation"],
+                                "explain_allocations_creation" :    ["offer_allocations_orientation"],
+                                "explain_allocations_navigation":   ["provide_navigation_information"],
+                                "explain_income_navigation"    :    ["provide_navigation_information"],
+                                "explain_expenses_navigation" :     ["provide_navigation_information"],
+                                "explain_transactions_navigation" : ["provide_navigation_information"]},
             
             "retrieval" :       {"offer_orientation_retrieval"   :  ["If you want I can can display some detailed instructions on how to make entries and access content.",
                                                                     "Would you like an orientation presentation to get you started?"]},
             "invite"    :       {"acknowledge_orientation_invite" : ["offer_orientation_intro"]},
-            "revision"  :       {"explain_accounts_revision" : ["You're accoun balances are empty. If you're just getting started, it's importatn to populate any balances before doing anything else.",
-                                                                    "You can change all balances at once by using the form accessed near the your content directery. Or you can just enter the account name and amount into the comm."]}}
+            "revision"  :       {"explain_accounts_revision" :      ["You're accoun balances are empty. If you're just getting started, it's importatn to populate any balances before doing anything else.",
+                                                                        "You can change all balances at once by using the form accessed near the your content directery. Or you can just enter the account name and amount into the comm."],
+                                "explain_accounts_navigation"   :   ["provide_navigation_information"],
+                                "explain_alloocations_navigation" : ["provide_navigation_information"],
+                                "explain_income_navigation"     :   ["provide_navigation_information"],
+                                "explain_expenses_navigation"   :   ["provide_navigatino_information"]},
+            "navigation" : {"explain_transactions_navigation" :     ["Transaction entry forms can be accesse through the 'Requests' button above the comm from any page. You can also enter them direclty into the entry field.",
+                                                                        "You can find forms for transactions and any other operation in the 'Requests' menu. These can be accessed from any page.\n\nYou can also use the comm for new entries."],
+                            
+                            "explain_accounts_revision" :      ["You're accoun balances are empty. If you're just getting started, it's importatn to populate any balances before doing anything else.",
+                                                                        "You can change all balances at once by using the form accessed near the your content directery. Or you can just enter the account name and amount into the comm."],
+                            "explain_accounts_navigation"   :       ["provide_navigation_information"],
+                            "explain_allocations_navigation" :      ["provide_navigation_information"],
+                            "provide_navigation_information"    :   ["All entry forms are located in the 'Requests' menu. You can make new entreis from any page in the app."]}                                                        }
+            
+
+OPERATIONS = { }
+
+
+
+
+
+
 
 INFORMATION = {"creation"  :   {"explain_transactions_creation" :  ['Enter the following information into the comm in any order:\n\n\u2022 transaction type i.e. deposit, purchase, etc.\n\u2022 amount\n\u2022 date mm/dd/yyyy\n\u2022 primary accont - typically checking\n\u2022 description\n\nYou can also use forms accessed by the "requests" button above.',
                                                                       "You can enter one transaction at a time in the comm. Provide the following information in any order:\n\ntransaction type, the amount, the primary acount you use,the date, and a description if you want.\n\nAlternitively you can access forms for mass entry with the Requests button."],
                                 
                                 "explain_income_creation"   :   ["offer_income_orientation"],
                                 
-                                "explain_expenses_creation" :   ["offer_expenses_orientation"]},
+                                "explain_expenses_creation" :   ["offer_expenses_orientation"],
+
+                                "inform_entries_navigation"   : ["Forms for new entries can be accessed from the 'Requests' button above the comm. Entries can also be made from any page using the comm."],
+                                "inform_transactions_navigation"   : ["inform_entries_navigation"],
+                                "inform_accounts_navigation"   : ["inform_entries_navigation"],
+                                "inform_income_navigations"   : ["inform_entries_navigation"],
+                                "inform_expenses_navigation"   : ["inform_entries_navigation"],
+                                "provide_transactions_information" : ["explain_transactions_creation"],
+                                "inform_transactions_creation" : ["explain_transactions_creation"]},
                                 
               "revision"      :    {"explain_accounts_revision"    :   ["You're accoun balances are empty. If you're just getting started, it's importatn to populate any balances before doing anything else.",
                                                                     "You can change all balances at once by using the form accessed near the your content directery. Or you can just enter the account name and amount into the comm."]},
@@ -100,6 +101,10 @@ INFORMATION = {"creation"  :   {"explain_transactions_creation" :  ['Enter the f
             }
 
 
+SUPPORT =  { "communications"   : {"inform_commmunications_error" : ["I couldn't process the message. Please re-enter.",
+                                                                    "Sorry, could you repeat that? I didn't understand the context"]}
+                                                                    
+}
 
 
 ACKNOWLEDGEMENTS = {"greet"   : { "offer_greeting_acknowledgement" : ["Hello.", "Welcome!", "Glad you're here!"], 
@@ -116,8 +121,9 @@ EXPLINATION = {"procedures" : { "provide_transactions_explination": ['Enter the 
 
 
 
-MESSAGING = {"greeting" :               { "intro" :           ["Looks like you're just getting started! Use the communication panel at the bottom to ask for help, make requests, or just chat. I'm here to help you get the most out of the app and guide you through any questions you have. Just ask!",
-                                                                "Welcome! To get you started, anything you need to know, just ask in the communication panel at the botom. I can guide you from there."]},
+MESSAGING = {"greeting" :               { "intro" :           ["Before you get started, please enter your primary account.",
+                                        "I just need to set up your primary account first. Pleas enter it now."],
+                                          "acknowledgement" :   ["Hello.", "Welcome!", "Glad you're here!"]},
 
             "offer_intro_orientation" : {"no_proficiency" :     ["Your ledger is currently empty. Adding some account balances is a good starting point."
                                                                 "\n\nThe account form can be accessed throught the small antenna icon or enter individual accounts in the comm."],
@@ -127,12 +133,6 @@ MESSAGING = {"greeting" :               { "intro" :           ["Looks like you'r
 
 RETRIEVAL = {"support"  :   { "acknowledge_support_complaint"  : ["offer_orientation_intro"],
                                    "acknowledge_orientaton_support" : ["offer_orientation_introw"]}}
-
-# INFORMATION = {"transactions"   :   {"explain_transactions_process" : 
-#                                      ["You can enter one transaction at a time in the comm. Provide the following information in any order:\n\ntype, i.e depost or purchase - amount -the primary acount you use, and the date.\n\n Alternitively you can access forms for mass entry with the Requests button."],
-                                    
-#                                     "explain_accounts_process": 
-#                                     ["Use the forms above for mass entry.  or simply enter 'updata account name amount'"]}}
 
 
 
@@ -203,55 +203,6 @@ CONTEXT_MAP = {'guidance': GUIDANCE, 'messaging': MESSAGING, "information": INFO
 
 
 
-# SOCIAL_CONTEXTS = {
-#     'en': {
-#         'greeting': ['hello','hi','hey','greetings','welcome','good morning','good afternoon','good evening'],
-#         'gratitude': ['thank you','thanks','appreciate it','grateful','thankful'],
-#         'farewell': ['goodbye','bye','see you later','take care','farewell'],
-#         'confirmation': ['yes','yeah','yep','sure','absolutely','definitely'],
-#         'negation': ['no','nope','nah','not really', 'negative'],
-#         'guidance': ['lost', 'confused', 'stuck', 'help', 'assist', 'guide', 'support']
-#     }}
-
-# SOCIAL_INTENTS = ['interact', 'confront']
-
-# SOCIAL_QUES = ['greeting', 'gratitude', 'farewell', 'confirmation', 'negation', 'guidance']
-# CONFRONTATIONAL_QUES = ['harass']
-# SOCIAL_CONFRONTATIONS = {
-#     'en': {
-#         'harass': ['jerk']
-#     }
-# }
-
-# SOCIAL_MAP = [SOCIAL_CONTEXTS, SOCIAL_CONFRONTATIONS]
-# QUE_MAP =  [SOCIAL_QUES , CONFRONTATIONAL_QUES]
-
-# wave_map = list(zip(SOCIAL_INTENTS, SOCIAL_MAP))
-# keys_map = list(zip(SOCIAL_INTENTS, QUE_MAP))
-
-
-
-# state_verbs = ['am', 'are', 'was', 'were', 'being', 'been', 'had been', 'have been', 'having been', 'is', ]
-
-# ORIENTATION = {"getting_startetd": []}
-
-# test = {"orientation": ['first', 'start', 'starting', 'getting started', 'to start', 'begin',
-#                         'teach', 'explain how']}
-
-
-# be_pattern = "Noun" + "be" + "adj or time/place"
-
-# import re
-
-# pattern = re.compile()
-
-#         self.pattern = re.compile(
-#             r"^#(?P<role>\w+)"          # role after #
-#             r"<<(?P<message>.*?)>>")     # recipient after @
-
-
-
-
 ORIENTATION = { "new_user_orientation": {"first_getting_started": {"If you're stuck on getting started, I can "
 "help guide you in the right direction and get you more comfortable with using the interface. First, let me check "
 "your financial environment to see what it looks like."},
@@ -260,110 +211,128 @@ ORIENTATION = { "new_user_orientation": {"first_getting_started": {"If you're st
 
 
 
-# Install the library first:
-# pip install pyspellchecker
+# new_start = """
+#         <div class='welcome-block'>
+#                 <p>A few things to get you started whenever you're ready</p>
+#                     <div class='task-cards'>
 
-from spellchecker import SpellChecker
+#                     <div class='task-card'>
+#                         <h3 style = "color : #dabb5a;">Set your primary account</h3>
+#                         <p>Your primary account helps organize your transactions and summaries.</p>
+#                     </div>
 
-# def find_misspelled_words(text):
-#     # Initialize spell checker (default language: English)
-#     spell = SpellChecker()
+#                     <div class='task-card'>
+#                         <h3 style = "color : #dabb5a;">Enter starting balances</h3>
+#                         <p>Add the opening amounts for your accounts so your ledger can calculate accurately.</p>
+#                     </div>
 
-#     # Split text into words and find misspelled ones
-#     words = text.split()
-#     misspelled = spell.unknown(words)
+#                     <div class='task-card'>
+#                         <h3 style = "color : #dabb5a;">Add your income sources</h3>
+#                         <p>Your incomes list is empty. Add one or two to begin tracking.</p>
+#                     </div>
 
-#     return misspelled
+#                     <div class='task-card'>
+#                         <h3 style = "color : #dabb5a;">Review your categories</h3>
+#                         <p>Make sure your spending categories match how you think about your money.</p>
+#                 </div>
+#                 </div>
+#             </div>"""
 
-# if __name__ == "__main__":
-#     sample_text = "Ths is a smple txt with sme misspelled wrds."
-#     misspelled_words = find_misspelled_words(sample_text)
+ # <a href="action:set_primary" style="text-decoration: none; color: inherit;">
 
-#     if misspelled_words:
-#         print("Misspelled words found:")
-#         for word in misspelled_words:
-#             print(f" - {word} (suggestions: {SpellChecker.candidates(word)})")
-#     else:
-#         print("No misspelled words found.")
 
-# spell = SpellChecker()
-# sample_text = "I bougt groceries today for 1000 dollers."
-# words = sample_text.split()
-# misspelled = spell.unknown(words)
-# print(words)
-# print(misspelled)
-# for word in misspelled:
-#     print(f" - {word} (suggestions: {spell.candidates(word)})")
+new_start = """
+<style>
+    .gold {
+        color: #cccccc;
+    }
 
-# text = "Ths is a smple txt."
-# blob = TextBlob(text)
+    .task-card {
+        padding: 0px 2px;
+        border-bottom 1px solid #ffffff;
+        background-color: transparent;
+        border-radius: 0px;
+        margin-bottom: 2px;
+    }
 
-# corrected_text = blob.correct()
-# print("Original:", text)
-# print("Corrected:", corrected_text)
-# pendencies.
 
-# Import necessary libraries
-# import nltk
-# from transformers import pipeline
+    .task-cards {
+        margin-top: 2px;
+        margin-bottom 2px;
+    }
 
-# # Initialize NLTK tokenizer (for preprocessing)
-# nltk.download('punkt')
-# from nltk.tokenize import word_tokenize
+    .welcome-block h4 {
+        margin: 0px 0px 6px 0px;
+    }
+</style>
 
-# # Use a transformer-based model for language output
-# generator = pipeline('text-generation', model='gpt2')
+<div class="welcome-block">
+    <h4>A few things to get you started whenever you're ready</h4>
 
-# # Helper function to preprocess input
-# def preprocess_input(user_input):
-#     tokens = word_tokenize(user_input)  # Tokenization
-#     return " ".join(tokens)
+    <div class="task-cards">
+       
+        <div class="task-card">
+            <h4 class="gold">Set your primary account</h4>
+            <p>Your primary account helps organize your transactions and summaries.</p>
+        </div>
+        <div class="task-card">
+            <h4 class="gold">Enter starting balances</h4>
+            <p>Add the opening amounts for your accounts so your ledger can calculate accurately.</p>
+        </div>
+        <div class="task-card">
+            <h4 class="gold">Add your income sources</h4>
+            <p>Your incomes list is empty. Add one or two to begin tracking.</p>
+        </div>
+        <div class="task-card">
+            <h4 class="gold">Review your categories</h4>
+            <p>Make sure your spending categories match how you think about your money.</p>
+        </div>
 
-# # Function to generate dynamic output
-# def generate_output(processed_input, max_length=100):
-#     result = generator(processed_input, max_length=max_length, num_return_sequences=1)
-#     return result[0]['generated_text']
+    </div>
+</div>
+"""
 
-# # Dynamic language engine loop
-# def run_language_engine():
-#     print("Welcome to the Dynamic Python Language Engine! Type 'exit' to quit.")
-#     while True:
-#         user_input = input("You: ")
-#         if user_input.lower() == 'exit':
-#             print("Exiting... Goodbye!")
-#             break
+# BASE_TEMPLATE = """
+# <!DOCTYPE html>
+# <html>
+# <head>
+# <style>
+#   body {{
+#     margin: 0;
+#     padding: 15px;
+#     background: linear-gradient(to bottom, #2d2222, #000000);
+#     color: #b1daff;
+#     font-family: 'Cabin', sans-serif;
+#     font-size: 18px;
+#     letter-spacing: 1px;
+#   }}
+# </style>
+# </head>
+# <body>
+# {content}
+# </body>
+# </html>
+# """
 
-#         processed_input = preprocess_input(user_input)  # Process input dynamically
-#         response = generate_output(processed_input)      # Generate response dynamically
-#         print(f"Engine: {response}")
 
-# # Main execution
-# if __name__ == "__main__":
-#     run_language_engine()
-
-# value = True
-# one = False
-
-# pairs = (value, one)
-
-# match pairs:
-#     case (True, True, True, True, True):
-#         pass
-
-# two = {'followup': False}
-
-# import spacy
-# import nltk
-# nlp = spacy.load("en_core_web_lg")
-# toks = nltk.word_tokenize(ORIENTATION_PACKAGE['orientation']['intro'][4])
-# intro_toks = nltk.word_tokenize(MESSAGING['greeting']['welcome'][0])
-# words = nltk.pos_tag(toks)
-# print(words)
-# print(intro_toks)
-# doc = nlp(ORIENTATION_PACKAGE['orientation']['intro'][4])
-# aux_tokens = [t for t in doc if t.dep_ == "aux" or t.tag_ == "MD"]
-# subj_tokens = [t for t in doc if t.dep_ in ("nsubj","nsubjpass")]
-# if aux_tokens and subj_tokens and aux_tokens[0].i < subj_tokens[0].i:
-#     print(aux_tokens)
-# print(aux_tokens)
-# print(subj_tokens)
+BASE_TEMPLATE = """
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body {
+    margin: 0;
+    padding: 15px;
+    background: linear-gradient(to bottom, #2d2222, #000000);
+    color: #b1daff;
+    font-family: 'Cabin', sans-serif;
+    font-size: 18px;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+CONTENT_PLACEHOLDER
+</body>
+</html>
+"""

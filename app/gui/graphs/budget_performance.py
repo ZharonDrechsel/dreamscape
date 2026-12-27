@@ -172,41 +172,46 @@ class GoalProgress:
     def __init__(self, data):
         self.data_stream = data
         self.canvass = QProgressBar()
+        goals = self.data_stream.file_manager.file_cabinet.budget_folder['goals']
+        amount = float(goals[0]['amount']) if goals else 500.
 
-        savings_goal = self.data_stream.file_manager.file_cabinet.budget_folder['monthly_goal']
-        amount = float(savings_goal['amount']) if 'amount' in savings_goal else 0.
+
+        # savings_goal = self.data_stream.file_manager.file_cabinet.budget_folder['goals']
+        # amount = float(savings_goal['amount']) if 'amount' in savings_goal else 0.
         current_savings = query.monthly_savings()
+        if not current_savings:
+            current_savings = 200
         print(f" my savings gal is currently {amount}")
 
         # Create values for stacked bars
         # values = [current_savings, amount - current_savings]  
-        # labels = ["Saved", "Remaining"]
+        # # labels = ["Saved", "Remaining"]
 
-        # # Define a gradient color palette
+        # # # Define a gradient color palette
         # colors = list(reversed(sns.dark_palette("#182d", n_colors=2)))  
 
-        # # Create plot
-        # fig, ax = plt.subplots(figsize=(6, 1))  # Adjust size as needed
-        # height = 0.3  # Height of the bar
+        # # # Create plot
+        # fig, ax = plt.subplots(figsize=(50, 1))  # Adjust size as needed
+        # height = 0.9  # Height of the bar
         # ax.set_ylim(-0.8, 0.8)  # Set y-limits to center the bar
         # # Plot the first segment (saved amount)
         # ax.barh(["Progress"], values[0], color=colors[0], label="Saved", height=height)
 
-        # # Plot the second segment (remaining amount) at the right position, 
+        # # # Plot the second segment (remaining amount) at the right position, 
         # ax.barh(["Progress"], values[1], left=values[0], color=colors[1], label="Remaining", height=height)
         # # Add labels and title')
         # self.canvass = FigureCanvasQTAgg(fig)
         
         # # canvas.get_tk_widget().grid(column=1, row=2, padx=(0,10), pady=10, sticky='ew')
 
-        # # Clean up axes for a minimalist look
+        # Clean up axes for a minimalist look
         # ax.set_xticks([])
         # ax.set_yticks([])
         # ax.spines["top"].set_visible(False)
         # ax.spines["right"].set_visible(False)
         # ax.spines["left"].set_visible(False)
         # ax.spines["bottom"].set_visible(False)
-        # fig.patch.set_facecolor("#1C1C1C")
+        # fig.patch.set_facecolor("#D1CDCD")
         # ax.set_facecolor("#1C1C1C")
         # self.canvass.draw()
 
@@ -220,7 +225,7 @@ class GoalProgress:
         self.canvass.setValue(int(current_savings))
         self.canvass.setTextVisible(True)
         self.canvass.setFormat(f"${current_savings:.2f} / ${amount:.2f}")
-        self.canvass.setMinimumHeight(30)  # ← Force it to take space
+        # self.canvass.setMinimumHeight(30)  # ← Force it to take space
         self.canvass.setStyleSheet("QProgressBar { border: 2px solid red; }")  # 
         print(f"the canvass has been set for th eprogress bar....")
         print(self.canvass)

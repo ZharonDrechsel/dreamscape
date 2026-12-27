@@ -53,7 +53,7 @@ class AccountBalanceUpdateForm(QFrame):
         }
 
         for label in self.account_types.values():
-            label.setStyleSheet("QLabel { font-size: 18px; font-weight: bold; font-family: 'Georgia'; }")
+            label.setStyleSheet("QLabel { font-size: 18px; font-weight: bold; font-family: 'Nexa'; }")
 
         self.panel_buttons = [QPushButton("\u203A") for _ in range(len(self.account_types))]
         print("checking panel button text:")
@@ -161,7 +161,7 @@ class AccountBalanceUpdateForm(QFrame):
                 row = self.make_account_row(account.account_type, account) 
                 print(f"row type:   {type(row)}")
                 self.scroll_layout.addWidget(row)
-        self.animate_panel_in()
+        # self.animate_panel_in()
 
     def make_account_row(self, classification, account):
         """Create a row for an account with a name and an entry field"""
@@ -184,7 +184,7 @@ class AccountBalanceUpdateForm(QFrame):
         layout.setSpacing(10)
         
         name = QLabel(account.account_name)
-        name.setStyleSheet("QLabel { color: #4682b4; font-size: 20px; font-weight: bold; font-family: 'Georgia'; }")
+        name.setStyleSheet("QLabel { color: #4682b4; font-size: 20px; font-weight: bold; font-family: 'Nexa'; }")
 
         layout.addWidget(name)
         layout.addStretch()
@@ -192,7 +192,7 @@ class AccountBalanceUpdateForm(QFrame):
         entry = QLineEdit()
         self.entry_fields[account.account_name] = entry
         entry.setPlaceholderText(f"${account.account_balance}")
-        entry.setStyleSheet("QLineEdit { background-color: #0f0f0f; font-size: 18px; font-family: 'Georgia'; }")
+        entry.setStyleSheet("QLineEdit { background-color: #0f0f0f; font-size: 18px; font-family: 'Nexa'; }")
         entry.setFixedHeight(30)
         entry.setFixedWidth(80)
         layout.addWidget(entry)
@@ -210,6 +210,7 @@ class AccountBalanceUpdateForm(QFrame):
         self.split_layout.setStretchFactor(self.scroll_area, 1)  # Make it take
 
     def clear_scroll_area(self):
+        self.entry_fields.clear()  
         while self.scroll_layout.count():
             item = self.scroll_layout.takeAt(0)
             widget = item.widget()
@@ -241,14 +242,14 @@ class AccountBalanceUpdateForm(QFrame):
                 if entry_amount != "":
                     names.append(field)
                     amounts.append(entry_amount.strip())
-                if accounts:
-                    for account in accounts:
-                        if field == account.account_name:
-                            entry.setPlaceholderText(f"${account.account_balance}")
+                # if accounts:
+                #     for account in accounts:
+                #         if field == account.account_name:
+                #             entry.setPlaceholderText(f"${account.account_balance}")
         data["account_name"] = names
         data["float_value"] = amounts
         # updates['data'] = {k: v for k, v in entries.items() if v.strip() != ""}
-        entries["routing"] = updates
-        entries['data'] = data
-        return entries
+        updates[self.form_id]['data'] = data
+        # entries['data'] = data
+        return updates
 

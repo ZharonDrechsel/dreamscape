@@ -58,8 +58,6 @@ class HorizonWindow(QWidget):
        
         self.landscape_layout.addWidget(self.balance_frame) ## add balance frame to horizon layout
         self.landscape_layout.addWidget(self.forecast_frame) ## add forecast frame to horizon layout
-        # self.landscape_layout.addWidget(self.balance_frame) ## add balance frame to horizon layout
-        # self.set_date()
 
         self.horizon_layout.addLayout(self.landscape_layout) ## add landscape layout to horizon layout
         self.setLayout(self.horizon_layout) ## set the horizon layout as the main layout
@@ -94,18 +92,10 @@ class HorizonWindow(QWidget):
     
     def set_notificatons(self, notification):
         """ Sets the notification into the forecast layout """
-        # self.forecast_layout.addStretch()
-        print(f"Source:  {self}  method:  set_notification")
-        print("received message and setting it")
-        print(notification)
         self.notification_label.setText(notification)
 
 
     def set_date(self):
-        # Notification goes in forecast (dropdown area)
-
-        
-        # Date/time goes in landscape (stays put)
         date = self.current_date.strftime("%B %d, %Y  %I:%M")
         date_label = QLabel(date)
         date_label.setStyleSheet(""" QLabel {
@@ -121,7 +111,6 @@ class HorizonWindow(QWidget):
         datetime_layout = QHBoxLayout(datetime_container)
         datetime_layout.addWidget(date_label, alignment=Qt.AlignRight | Qt.AlignTop)
         date_label.setAlignment(Qt.AlignTop)
-        # Add to landscape, not forecast
         self.landscape_layout.addWidget(datetime_container)
 
     def set_balance_frame(self):

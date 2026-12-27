@@ -10,7 +10,11 @@ CONFIRMATIONS = { 'confirm_income_deposit': {'confirm': {'information_request':'
                  'confirm_cash_deposit': {'confirm': {'information_request':'request_income_account'}, 'deny':{ 'proceed': 'confirm_cash_deposit'} }}
 
 
+INVITE = { "invite_transactions_description"    :   ["If you'd like to enter transaction notes enter them now or enter to process.",
+                                                         "You can enter a description if you like. Just press enter to process without one."]}
+
 ACCOUNTING_PROCESS = {1: {"context": {'confirmations': 'confirm_income_deposit'}, 'reference': 'account_name'}}
+
 
 
 REQUEST = {
@@ -19,16 +23,16 @@ REQUEST = {
                                     "I need an account name in order to process the request", 
                                     "What's the account name, please."],
 
-    "rquest_transaction_type":     ["What type of transaction is this?",
+    "request_transaction_type":     ["What type of transaction is this?",
                                     "Can you please provide the type of transaction, i.e purchase, deosit, etc",
                                     "I can't create a transaction without a transaction type can you please enter it now?"],
     "request_income_account":       ["Can you provide the income type, i.e salary, tax refunds, etc?",
                                      "What type of inncome is this?",
                                      "What is the type of income for this transaction?"],
     
-    "request_amount":               ["I didn't find an amount can you provide that for me please.",
-                                     "What is the amount?",
-                                     "Can you please provide and amount to continue."], 
+    "request_amount":               ["Can you please provide an amount?.",
+                                     "What is the transacton amount?",
+                                     "Provide an amount, please.."], 
 
     "request_name":                 ["Will you please provide a name or source for me to continue.", 
                                      "Can you please provide an name for yourrequest?"
@@ -48,7 +52,10 @@ REQUEST = {
     "request_secondary_account_name":   ["Can you please provide a second account to continue?",
                                          "Please provide the second account to update so I can keep the books even.",
                                          "What is the account name for the double entry account?",
-                                         "I need a second account so I can keep the debits and credits accurate."]
+                                         "I need a second account so I can keep the debits and credits accurate."],
+    "request_cashflow_information":       ["There was some informaton I wasn't able to extract. Please provice the following information:",
+                                         "Sorry I couldn't collect al of the need information. Could you provide the the folliowing information, please:",
+                                         "Some infomration is still needed to finalize the inome. Please provide the these fields:"]
 
 }
 
@@ -70,7 +77,24 @@ CONFIRMATION_MESSAGES = {"confirm_income_deposit":      ["Is this going to be an
                                                         "Does the transaction and all its information look corect?"]}
 
 
-PROCESS_MAP = { 'confirmation': CONFIRMATION_MESSAGES, "information_request": REQUEST}
+PROCESS_MAP = { 'confirmation': CONFIRMATION_MESSAGES, "information_request": REQUEST, "system_invite": INVITE}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 PROCESSES = None
@@ -92,15 +116,16 @@ def get_confirmation_message(info: dict, confirmed = False):
     print(f"extracted the process  :   {key}")
     request = info.get(key, None)
     print(f"the request value = {request}")
-    log = CONFIRMATIONS.get(request, None)
 
-    print("should be ")
+
+    log = CONFIRMATIONS.get(request, None)
+    print("should be")
+    
+
     if not log:
         return
     print(f"accessing log:  {log}")
-    # log = CONFIRMATIONS.get(key, None)
-    # options = log['actions']
-    # library = CONFIRMATIONS[actions]['key']
+
     if confirmed:
         print("getting confirmation steps.....")
         next_step = log.get('confirm', None)

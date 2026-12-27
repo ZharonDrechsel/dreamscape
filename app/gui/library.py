@@ -1,55 +1,69 @@
 
 
+from email import header
 import os
-
-from PySide6.QtWidgets import (QVBoxLayout, QSpacerItem, QHBoxLayout, QWidget, QStackedLayout, QPushButton, QLabel, QStyledItemDelegate,
-                                QListWidget, QCheckBox, QFrame, QSizePolicy, QScrollArea, QFormLayout, QTableView, QHeaderView, QGraphicsOpacityEffect)
-from PySide6.QtCore import(QSettings, Qt, QEasingCurve, QPropertyAnimation, Signal, QRect, QTimer, QPoint )
 from PySide6.QtGui import (QFont, QColor)
+from PySide6.QtWidgets import (QVBoxLayout, QSpacerItem, 
+                               QHBoxLayout, QWidget, 
+                               QStackedLayout, QPushButton, 
+                               QLabel, QStyledItemDelegate,
+                               QCheckBox, QFrame,
+                               QSizePolicy, QScrollArea, 
+                               QTableView, QHeaderView, 
+                               QGraphicsOpacityEffect)
 
-""" Custom Imports"""
+from PySide6.QtCore import(QSettings, Qt, QEasingCurve, 
+                           QPropertyAnimation, Signal, 
+                           QRect, QTimer, QPoint )
+from click import option
+
+# ==================================
+    # CUSTOM IMPORTS
+# ==================================
 
 from ..skyline import SkyLine
+from .components.environments import LibraryEnvironment
+from .graphs.budget_performance import (FixedCategoryGraph, GoalProgress, Spending )
 
-from ..gui.components.form import (NewTransactionEntryRequest, FixedExpenseUpdateRequest, IncomeEntryRequest,
-                                    GoalUdateRequest, AllocationCreationForm, Form )
-
-from ..gui.account_balance_update_form import AccountBalanceUpdateForm
-from ..gui.components.communications import Communications
 from ..gui.views.expenseview import ExpenseView
 from ..gui.components.activity import ActivityWindow
 from ..gui.views.cash_flow_view import CashFlowView 
 from ..gui.views.transaction_model import TransactionModel
 from ..gui.views.accounts_view import AccountView
-from ..accounting import queries as query
-from ..accounting import computations as comp
-from .components.environments import LibraryEnvironment
 
-from .graphs.budget_performance import (FixedCategoryGraph, GoalProgress, Spending )
+from ..gui.account_balance_update_form import AccountBalanceUpdateForm
+from ..gui.components.form import (NewTransactionEntryRequest, 
+                                   FixedExpenseUpdateRequest, 
+                                   IncomeEntryRequest,
+                                    GoalUdateRequest,
+                                    AllocationCreationForm, Form )
+
 
 
 class Library(QWidget):
     """
-    Library serves as the central data access, storage, and display page. The full ledger is vieable,
-    incomes, expenses, and all other file access.
-
-    Forms are also availbe in the library for manual form entry or mass updates.  
+    Library serves as the central data access, storage, and display page. The full ledger is available,
+    to display current account balances, transaction, incomes, and fixed expenses  
 
     Parameters
     ---------
-        QWidget (Qt widget class) :  Page widget
+        QWidget (Qt widget class) :  Page widget.
 
     Attributes
-    ---------
-        files_loaded (signal) :  Qt signal used to refreh page data.
-        horizon_expanded (bool) : A boolean signal for the notificaation panel.
+    ------------
+        files_loaded  :  Qt signal used to refreh page data.
+        horizon_expanded  : A boolean signal for the notificaation panel.
 
     Notes
     -----
-    - File access is global, bu the library candisplay mass amounts of data and reports
-    - Comm capability is limited in the library
+    - File access can be accessed global, but the full display content is only the ledger.
+    - Functonalty and capabilities are in the library evnvironment
     - Do not change or edit views, as they are specificllyl loaded to handle the database
         
+    See Also
+    ---------
+        Office (page widget) : Analytics and reporting page
+        LivingRoom (page widget) : Overview and dashboard page:
     """
 
     files_loaded = Signal(bool)
@@ -57,48 +71,57 @@ class Library(QWidget):
     selections_expanded = False
     card_clicked = Signal()
 
+
+
     def __init__(self, system, data_stream, controller, comm):
 
         """
         Initialize Library Class notes for page set up
 
-        Attributes
-        ---------
-        system_records (class) :
-            central sytem controller for navigation, preferene settings, and updates
-        data_stream (class) :
-            centralized routing module mainly for Accounting and Budgeting.
-        controller (dict) :
-            page dictionary containing the page classes for remote access
-        comm (Qwidget class) :
-            commuication portal for requests and respnses.
-        skyline (Qwidget class) : 
-            global header widget containing user input, notifications, balance information.
-        file cabinet (ledger class) :
-            subclass of the ledger class for data storage.
+        Parameters
+        ----------
+        system : SystemRecords
+            Central system controller for navigation, preferences, and updates.
+        data_stream : Data
+            Centralized routing module used by Accounting and Budgeting.
+        controller : dict
+            Page dictionary containing instantiated page classes for cross-access.
+        comm : QWidget
+            Communication portal for requests and responses.
 
-        See Also
-        -------
-        Office : QWidget page class for analytics
-        LivingRoom :QWidget page class for overview and other access
+        Attributes
+        ----------
+        system_records : SystemRecords
+            Reference to the central system controller.
+        data_stream : Data
+            Shared data routing and access layer.
+        controller : dict
+            Page registry for navigation and remote access.
+        comm : QWidget
+            Communication interface for system messaging.
+        skyline : QWidget
+            Global header widget containing user input and notifications.
+        file_cabinet : Ledger
+            Ledger-backed storage and retrieval interface for library data.
+        income : float
+            Total income queried from the database
+        expenses : float
+            total fixed expenses queired from the database
         
         """
 
         super().__init__()
 
 
-
-        ## ((((((((((((((((((((((((((   INITIALIZATION AND SYSTEM ACCESS    ))))))))))))))))))))))))))
-
+        # =======================   INITIALIZATION AND SYSTEM ACCESS ==============================
 
 
-        self.system_records = system   # system module for gui updates and global functions 
-        self.data_stream = data_stream   # data manager for all data access and management across the application
+        self.system_records = system   
+        self.data_stream = data_stream  
+        self.communications = comm
         self.file_cabinet = self.data_stream.file_manager.file_cabinet
-
+        
         self.skyline = SkyLine(data_stream)
-        # self.comm = Communications(data_stream=self.data_stream)   # communications component for handling interactions and messages across the application          
-
         self.skyline.set_header_content()
 
         income = self.data_stream.request_total_incomes()
@@ -107,274 +130,203 @@ class Library(QWidget):
         
 
 
-        # (((((((((((((((((((((     LAYOUT AND WIDGET INTANTIATION    )))))))))))))))))))))
+        # =====================   LAYOUT AND WIDGET INTANTIATION  ====================
 
+
+        # -------------- Stack Layouts --------------
         
-        # ----- Layouts -----
-#
-        self.ledger_options_layout = QVBoxLayout()
-        self.seciont_index = QStackedLayout()
-        # layout for the entire page
+        self.library_stack = QStackedLayout() # main section directory stack, holds all ledgers
+        self.desktop_layout = QStackedLayout() # general ledger pages
+
+
+        # -------------- Content Areas -------------
+        
         self.page_layout = QVBoxLayout() 
+        self.full_horzontal_layout = QHBoxLayout() # full page horizonatl area
+        self.file_area_layout = QVBoxLayout() # vertical for the disaply area only
+        self.horizontal_dispay_content = QHBoxLayout() # central display horizoonal area
+        self.account_options_layout = QHBoxLayout() # layout for the ledger pages
+        self.side_panel_layout = QVBoxLayout() # panel selectino vertical display.
 
-        # layout for the full page widget for horizonatl organization
-        self.full_horzontal_layout = QHBoxLayout()
-
-        # vertical for the disaply area only
-        self.file_area_layout = QVBoxLayout()
-
-        # horizontal layout for display and additional content
-        self.horizontal_dispay_content = QHBoxLayout()
-
-        # layout for the ledger pages
-        self.account_options_layout = QHBoxLayout()
-
-        # layout for the main desktop display stack
-        self.desktop_layout = QStackedLayout()
-
-        # ## UNCERTAIN might be for the forms
-        # self.tester = QVBoxLayout()
-
-        # uncertain
-        self.v_layout = QVBoxLayout() 
-
-        # layout for the form and option buttons in the side panel. 
-        self.side_panel_layout = QVBoxLayout() 
-
-        # layout for the forecast button
-        self.forecast_button_layout = QHBoxLayout() 
-
-        # simpole text : button form layout for file selections
-        self.file_options_layout = QFormLayout() 
         
-        # pending layout
-        self.library_stack = QStackedLayout()
+        # --------- -comopnent layouts ----------
         
-        # layout for the form
-        self.form_pocket = QHBoxLayout() 
-        
-        # layout for expansion
-        form_expansion_layout = QVBoxLayout() 
-        
-        self.response_layout= QHBoxLayout()
-        self.entry_layout = QHBoxLayout()
-
-        # ------------- Widgets --------------
-
-
-        # dynamic form widget 
-        self.create_form = None
-
-        # central widget to hold the horizonal layout
-        self.full_page_widget = QFrame()
-
-        # # possibly a widget for page options, to be replaced by options 
-        # self.contents_widget  = QFrame()
-
-        # full ledger display
-        self.desktop_widget = QFrame()
-
-        # a seperator
-        self.page_binder = QFrame()
-
-        # a containor to hold the form widgets when loaded used for aniimation
-        self.forms_container = QFrame()
-        
-        # library version of teh contents frame, I think
-        self.file_options_frame = QFrame()
-
-        # a container for file display, under review
-        self.file_bookshelf = QListWidget()
-
-        self.library_frame = QFrame()
-
-        self.main_frame = QFrame()
-
-        self.selection_menu = QFrame()
+        self.form_pocket = QHBoxLayout() # layout for the form
+        form_expansion_layout = QVBoxLayout() # layout for expansion
+        self.response_layout= QHBoxLayout() # system message disaplay widget layout
+        self.entry_layout = QHBoxLayout()  # user entry field
         self.selection_layout = QVBoxLayout()
-        # frame for the full monthly bills ?? 
-        # the following I think are not for this page
-        self.obligation_frame = QFrame()
-        self.obligation_signal = QFrame()
-        self.reminder_widget = QWidget()
-        self.goal_update_card = QFrame()
-        self.overview_widget = QFrame()
+        self.ledger_area = QVBoxLayout() # layout for the main generall ledger page
+        self.align_layout = QVBoxLayout() # layou t for aligning ledger options to the top of the page
+
+        # ------------- Content Containers --------------
+
+        self.full_page_widget = QFrame() # full page excluding left side panel
+        self.desktop_widget = QFrame() # container for desktop stack
+        self.library_frame = QFrame() # container for library stack
+        self.ledger_container = QFrame() # container for ledger and ledger options
+        self.panel = QFrame() # left side panel for section selection
+        self.main_frame = QFrame()
         
-    
+        # -------------- Component Containers -----------
 
-        # ----- Custom Widgets -----
+        self.forms_container = QFrame() # frame for animation on forms
+        self.page_binder = QFrame()
+        self.selection_menu = QFrame()
+        
 
+        # ----------------- Custom Widgets ---------------
 
-        ## Base form class and funcitnoality
-        self.request_form = Form()
+        self.create_form = None # dynamic form widget
+        self.request_form = Form() # Base form class and funcitnoality
+             
+        self.budget_performance = FixedCategoryGraph(income, expense) # bar graph for income vs expenses 
+        self.spending = Spending() # pie chart for spending expenses  
+        self.progress_bar = GoalProgress(data = self.data_stream) # progerss bar towards savings goal
+        self.activity = ActivityWindow(data = self.data_stream) # updateable scroll area bro general information 
 
-        ## tier or stacked bar graph for income/expenses                          
-        self.budget_performance = FixedCategoryGraph(income, expense)
-
-         ## pie chart for spending expenses  
-        self.spending = Spending() 
-
-        ## progerss bar towards savings goal
-        self.progress_bar = GoalProgress(data = self.data_stream)
-
-        ## updateable scroll area bro general information    
-        self.activity = ActivityWindow(data = self.data_stream)
-
-        ## main communication channel 
-        # self.communications = Communications(data_stream=self.data_stream)  
-        self.communications = comm
-
-        ## entry forms 
         self.transaction_form = NewTransactionEntryRequest()    
         self.fixed_expense_form = FixedExpenseUpdateRequest()  
         self.account_update_form = AccountBalanceUpdateForm()   
-        
-        ## views
+    
         self.accounts_file = AccountView(self.data_stream)
+        self.cash_flow = CashFlowView(self.data_stream)
         self.transaction_view = QTableView()
-        self.expnseview = ExpenseView(files = self.data_stream)
         self.lib_env = LibraryEnvironment()
-
+        self.expnseview = ExpenseView(files = self.data_stream)
+        
+        
         self.entry = self.lib_env.interaction_window
         self.response = self.lib_env.response_info
-        self.response.setObjectName("library_repsonse")
+
+        # ======================   WIDGET CONFIGURATION  =========================
+
+
+        # Comm and response styling and cnfiguraton
+        self.response.setObjectName("library_response")
         self.entry.setStyleSheet("QLineEdit {font-size: 20px; background-color: #0f0f0f; border: 3px outset #0d1f3c; border-radius: 3px}")
-        self.response.setStyleSheet("""
-        QTextBrowser#library_repsonse " {
-                                    border-top: 4px solid #1a03b7;
-            background: transparent;
-            color: #b1daff;
-            font-family: 'Cabin';
-            font-size: 24px;
-            border: none;
-            padding: 15px;
-                                    letter-spacing: 1px;
-        }
-    """)
-        self.response.viewport().setStyleSheet("""
-    background: qlineargradient(
-        x1:0, y1:0, x2:0, y2:1,
-        stop:0 #2d2222,
-        stop:1 #0f0f0f
-    );
-""")
-        # self.response.setMaximumHeight(350)
+#         self.response.setStyleSheet("""
+#         QTextBrowser#library_response  {
+#                                     border-top: 4px solid #1a03b7;
+#             background: transparent;
+#             color: #b1daff;
+#             font-family: 'Cabin';
+#             font-size: 24px;
+#             border: none;
+#             padding: 15px;
+#                                     letter-spacing: 1px;
+#         }
+#     """)
+#         self.response.viewport().setStyleSheet("""
+#     background: qlineargradient(
+#         x1:0, y1:0, x2:0, y2:1,
+#         stop:0 #2d2222,
+#         stop:1 #0f0f0f
+#     );
+# """)
+        
+        
         self.response.setMaximumWidth(250)
         self.entry.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Minimum)
-        # self.entry.setMaximumHeight(200)
 
-        self.ledger_container = QFrame()
-        self.ledger_area = QVBoxLayout()
-        self.align_layout = QVBoxLayout()
+        
+
+
 
         self.general_ledger = LedgerCard(1, 'generalledger', 'General Ledger', {"Transaction Activity": "View, Edit, or manage all of your account transactions",
                                                     "Notes:":"Go to the subsidary ledger for double enttry."})
-        
         self.subsidary_ledger = LedgerCard(2, 'subsidaryledgerledger', 'Subsidary Ledger', {"Payment Tracking": "Track and review detailed purchases or payments.",
                                                                                             "Notes": "Add some important notes professionally."})
-
         self.settings = LedgerCard(3, 'systemsettings', 'System Settings', {"System Control": "Set default recurrence, bill and income settins, reminders, etc..",
                                                                                             "Notes": "See preferences for user controls."})
-
         self.preferences = LedgerCard(4, 'userpreferences', 'User Settings', {"Preferences": "For user preferred and account settings, themes, and more.",
-                                                                                            "Notes": "Account Settings."})
+                                                                                         "Notes": "Account Settings."})
         self.general_ledger.setStyleSheet("QFrame { border: 2px solid steelblue; background-color: transparent;}")
         self.subsidary_ledger.setStyleSheet("QFrame { border: 2px solid steelblue; background-color: transparent;}")
-
         self.settings.setStyleSheet("QFrame { border: 2px solid steelblue; background-color: transparent;}")
         self.preferences.setStyleSheet("QFrame { border: 2px solid steelblue; background-color: transparent;}")
-        self.file_options = ['Main', 'Ledger', 'Reports', 'User Files', 'Preferences', 'App Settings', 'Help', 'Forms']
-        self.panel_buttons = [QPushButton("\u27A4"), QPushButton("\u27A4"), QPushButton("\u27A4"), QPushButton("\u27A4"),QPushButton("\u27A4"), QPushButton("\u27A4"), QPushButton("\u27A4"), QPushButton("\u27A4")]# ➤
-        # self.library_frame.setMaximumHeight(600)
-
+        
         self.placeholder = QLabel("No transactions yet", self.transaction_view)
         self.placeholder.setAlignment(Qt.AlignCenter)
         self.placeholder.hide()
         
-        # ----- final widget assembly -------
+        # ----- Preperation  -------
 
-        self.panel = QFrame()
-
-        # self.full_page_widget.setLayout(self.full_page_layout)
-        self.file_options_frame.setLayout(self.file_options_layout)  ## contains the form with lable: buttons
-        
-        self.panel.setLayout(self.side_panel_layout)  ##  the left panel frame, sets the vertical layout
-        
-        self.desktop_widget.setLayout(self.desktop_layout)  ## the ledger display
-        
-        self.library_frame.setLayout(self.library_stack)    ### main sections of the library, includees the ledger
-        
-        self.main_frame.setLayout(self.file_area_layout)   ## a vertical layout for the descktyp area which may not be needed.
-        
+        self.library_frame.setLayout(self.library_stack)
+        self.desktop_widget.setLayout(self.desktop_layout)  
+        self.main_frame.setLayout(self.file_area_layout)   
+        self.panel.setLayout(self.side_panel_layout)
         self.selection_menu.setLayout(self.selection_layout)
         
+        self.forms_container.setLayout(form_expansion_layout)
+        self.forms_container.setAttribute(Qt.WA_TransparentForMouseEvents, True)
+        self.form_pocket.setAlignment(Qt.AlignRight | Qt.AlignBottom)
 
     
         self.desktop_widget.setObjectName('display')
-        self.file_options_frame.setObjectName('options_frame')
-
-
         self.page_layout.addWidget(self.skyline)
+
+
+        self.headers = {"files": QLabel("Files"), "settings": QLabel("Settings")}
+
+        self.section_content_buttons = {
+            'general_ledger': QPushButton("General Ledger"),
+            'subsidary_ledger': QPushButton('Subsidary Ledger'),
+                'file_options': QPushButton('Archive'),
+            'system_settings': QPushButton('App Settings'),
+            'user_preferences': QPushButton('Preferences')    
+        }
+
+        self.sub_sections = {
+            'transaction_content': QPushButton("Accounts"),
+            'account_content': QPushButton('Transactions'),
+                'cash_flow_content': QPushButton('Cash Flow'),
+            'budgeting_content': QPushButton('Budgeting'),
+            "reports_content" : QPushButton('Reports'),
+            "transactional_history": QPushButton("Transaction Archive"),
+            "trial_balance": QPushButton("Debits and Credits")
+                
+        }
+
+        self.catelog = {"general_ledger": ["transaction_content", "account_content", "cash_flow_content", "budgeting_content"],
+                        "subsidary_ledger": ["trial_balance"],
+                            "file_options": ["reports_content", "transactional_history"],
+                            "system_settings": [],
+                            "user_preferences": []
+        }
+
+        self.section_map = {"files": ["general_ledger", "subsidary_ledger", "file_options"],
+                        "settings": ["system_settings", "user_preferences"]}
         
-        self.option_styles = self.style_panel_options()
+
+
+        self.test_panel = LibrarySection(headers=self.headers, 
+                                         section_content_buttons=self.section_content_buttons, 
+                                         sub_sections=self.sub_sections, 
+                                         section_map=self.section_map, 
+                                         catelog=self.catelog)
+
+
+
+        # self.option_styles = self.style_panel_options()
         self.design_layout_blueprint()
         self.build_sturcture()
         self._create_account_view()
         self._create_transaction_view()
-        view = CashFlowView(self.data_stream)
-        self.desktop_layout.addWidget(view)
+        self.desktop_layout.addWidget(self.cash_flow)
         self.add_cash_flow()
-        # self.set_panel_button_style()
-        # self.set_panel_options()
-        self.create_content_buttons()
-        # self.create_ledger_content_options()
 
+        self.menu_point = None # for form placement
 
-
-        self.menu_point = None
-        for (option, button) in zip(self.file_options, self.panel_buttons):
-            if option == 'Forms':
-                self.menu_point = button
-        
-        # for i, word in enumerate(self.file_options, start = 0):
-        #     if word == 'Forms':
-        #         self.option_styles[i].mouseDoubleClickEvent(self.label_clicked)
-
-
-        print(f"Source:  {self}   __init__  ")
-        print("checking button lists")
-        print(self.file_options)
-        print(self.panel_buttons)
-        # self.set_request_form_options()
-
-
-
-        self.forms_container.setLayout(form_expansion_layout)
-
-        # self.forms_container.setParent(self.full_page_widget)
-        self.forms_container.setAttribute(Qt.WA_TransparentForMouseEvents, True)
-        self.form_pocket.setAlignment(Qt.AlignRight | Qt.AlignBottom)
         form_expansion_layout.addLayout(self.form_pocket)
 
-
         
-        self.transaction_form.request.connect(self.interpret_request)
+        
         self.desktop_widget.setObjectName('desktop')
         self.horizontal_dispay_content.setContentsMargins(10, 10, 10, 10)
      
 
 
-        self.file_options_frame.setStyleSheet(""" QFrame#options_frame { background: radial-gradient(#ff9a9e, #fad0c4);
-        border-top: 5px outset #d3a1c0; border-right: 2px ridge #d3a1c0; border-left: 2px ridge #d3a1c0; border-bottom: 1px outset #d3a1c0; border-radius: 6px;
-        padding: 10px;
-        margin-left: 8px;
-                                              margin-right: 2px;
-
-                                              }""")  
-        
-
-          
-        # self.ledger = self.system_records.ledger
         forecast_button_layout = QHBoxLayout() # layout for the forecast buttons in panel
         forecast_button = QPushButton("forecast")
         forecast_button_layout.addWidget(forecast_button)
@@ -395,19 +347,54 @@ class Library(QWidget):
         self.full_horzontal_layout.setAlignment(Qt.AlignLeft)
         forecast_button.clicked.connect(self.skyline.toggle_header)
         self.general_ledger.card_clicked.connect(self.go_to_section)
-
+        self.transaction_form.request.connect(self.interpret_request)
         # self.library_frame.setSizePolicy(QSizePolicy.Minimum, QSizePolicy.Minimum)
         # self.setMaximumHeight(980)
-  
+        section_keys = list(self.section_content_buttons.keys())
+        sub_keys = list(self.sub_sections.keys())
+        
 
-        print(f"library frame size hint: {self.library_frame.sizeHint()}")
-        print(f"desktop widget size hint:  {self.desktop_widget.sizeHint()}")
-        print(f"full page size hint:  {self.full_page_widget.sizeHint()}")
-        print(f"ledger widget size hint:  {self.ledger_container.sizeHint()}")
-        print(f"accounts view size hint:  {self.accounts_file.sizeHint()}")
-        print(f"transaction view size hint:  {self.transaction_view.sizeHint()}")
-        print(f"cash flow size hint:  {view.sizeHint()}")
-        print(f"ledger cards size hint:  {self.general_ledger.sizeHint()}")
+        from functools import partial
+
+    #
+        for i, section in enumerate(section_keys, start=1):
+            self.section_content_buttons[section].clicked.connect(
+                lambda _, k=section, idx=i: (
+                    self.set_selected(k),
+                    self.library_stack.setCurrentIndex(idx)
+                )
+            )
+        for i, sub_section in enumerate(sub_keys):
+            self.sub_sections[sub_section].clicked.connect(
+                lambda _, k=sub_section, idx=i: (
+                    self.set_selected(k),
+                    self.desktop_layout.setCurrentIndex(idx)
+                )
+        )
+
+    def set_selected(self, key):
+        # clear all
+        for btn in self.section_content_buttons.values():
+            btn.setProperty("selected", False)
+            btn.style().unpolish(btn)
+            btn.style().polish(btn)
+
+        for btn in self.sub_sections.values():
+            btn.setProperty("selected", False)
+            btn.style().unpolish(btn)
+            btn.style().polish(btn)
+
+        # set selected
+        if key in self.section_content_buttons:
+            btn = self.section_content_buttons[key]
+        else:
+            btn = self.sub_sections[key]
+
+        btn.setProperty("selected", True)
+        btn.style().unpolish(btn)
+        btn.style().polish(btn)
+
+
 
     def design_layout_blueprint(self):
         self.setLayout(self.page_layout)    
@@ -465,8 +452,8 @@ class Library(QWidget):
         self.library_stack.addWidget(no_file_data)
         self.library_stack.addWidget(no_system_data)
         self.library_stack.addWidget(no_user_data)
-        
-        self.full_horzontal_layout.addWidget(self.panel)  ## add the side panel as a doorway first
+
+        self.full_horzontal_layout.addWidget(self.test_panel)  ## add the side panel as a doorway first
         self.full_horzontal_layout.addWidget(self.main_frame,3)
         self.full_horzontal_layout.addWidget(self.response)
         self.full_horzontal_layout.setAlignment(Qt.AlignLeft)
@@ -503,11 +490,10 @@ class Library(QWidget):
                 font-size: 18pt;
                                             
             }
-                                            QTableView::item ( border: none;)
+                                            QTableView::item {border: none;}
            
-                                            QTableView::viewport { background: transparent; }
         """)
-
+        # self.transaction_view.viewport().setStyleSheet("background-color: transparent;")
         header = self.transaction_view.horizontalHeader()
         header.setVisible(False)
         font.setBold(True) 
@@ -526,6 +512,14 @@ class Library(QWidget):
         
         self.desktop_layout.addWidget(self.transaction_view)
        
+
+        header.setSectionResizeMode(0, QHeaderView.ResizeToContents)  # type
+        # header.setSectionResizeMode(1, QHeaderView.Fixed)              # amount
+        header.setDefaultSectionSize(200)                              # pin amount width
+        header.setSectionResizeMode(1, QHeaderView.Stretch)            # description takes rest
+    
+    
+    
     def go_to_section(self, index: int):
         self.library_stack.setCurrentIndex(index)
 
@@ -537,72 +531,14 @@ class Library(QWidget):
         h_layout = QHBoxLayout()
         push_widget = QWidget()
 
-
         push_widget.setLayout(h_layout)
- 
+        
         h_layout.addWidget(self.accounts_file)
         v_layout.addLayout(self.account_options_layout)
         v_layout.addWidget(push_widget)
-
         self.desktop_layout.addWidget(self.accounts_file)
-        # accounts_scroll.setMinimumHeight(400)
-        print()
-        # print(f"scroll area size hint:  {accounts_scroll.sizeHint()}")
-        print()
+        
         self.accounts_file.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Minimum)
-        # print(f"final widget hint:  {final_widget.sizeHint()}")
-    # def create_ledger_option_buttons(self):
-    #     """Create navigation buttons for switching between views."""
-    #     # Create font for buttons
-    #     font = QFont()
-    #     font.setFamily("Public Sans")
-    #     font.setPointSize(16)
-    #     font.setBold(True)
-    #     font.setItalic(True)
-        
-    #     button_style = """
-    #         QPushButton {
-    #             border: 0px;
-    #             background: transparent;
-    #             color: #4682b4;
-    #         }
-    #     """
-        
-    #     # Transaction display button
-    #     self.transaction_display_button = QPushButton("Transactions")
-    #     self.transaction_display_button.setFont(font)
-    #     self.transaction_display_button.setStyleSheet(button_style)
-    #     self.transaction_display_button.clicked.connect(
-    #         lambda: self.desktop_layout.setCurrentIndex(0)
-    #     )
-    #     self.transaction_display_button.setMinimumWidth(150)
-    #     self.transaction_display_button.setSizePolicy(QSizePolicy.Minimum, QSizePolicy.Minimum)
-    #     # Account display button
-    #     self.account_display_button = QPushButton("Accounts")
-    #     self.account_display_button.setFont(font)
-    #     self.account_display_button.setStyleSheet(button_style)
-    #     self.account_display_button.clicked.connect(
-    #         lambda: self.desktop_layout.setCurrentIndex(1)
-    #     )
-    #     self.account_display_button.setMinimumWidth(150)
-    #     self.account_display_button.setSizePolicy(QSizePolicy.Minimum, QSizePolicy.Minimum)
-
-    #     self.cash_flow_button = QPushButton("Cash Flow")
-    #     self.cash_flow_button.setFont(font)
-    #     self.cash_flow_button.setStyleSheet(button_style)
-    #     self.cash_flow_button.clicked.connect(
-    #     lambda : self.desktop_layout.setCurrentIndex(2)
-    #     )
-    #     self.cash_flow_button.setMinimumWidth(150)
-    #     self.cash_flow_button.setSizePolicy(QSizePolicy.Minimum, QSizePolicy.Minimum)
-
-    #     self.selection_layout.addWidget(self.transaction_display_button)
-    #     self.selection_layout.addWidget(self.account_display_button)
-    #     self.selection_layout.addWidget(self.cash_flow_button)
-    #     self.selection_layout.setAlignment(Qt.AlignLeft)
-    #     self.cash_flow_button.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Minimum)
-
-    #     self.selection_layout.addStretch()
 
 
 
@@ -644,218 +580,6 @@ class Library(QWidget):
             styled_options.append(label)
         return styled_options
     
-    def create_content_buttons(self):
-        """Create table of contents buttons for account categories."""
-        # Create font
-        sectin_font = QFont()
-        sectin_font.setFamily("Nexa")
-        sectin_font.setPointSize(16)
-        sectin_font.setBold(True)
-        sectin_font.setItalic(False)
-
-        sub_sectin_font = QFont()
-        sub_sectin_font.setFamily("Nexa")
-        sub_sectin_font.setPointSize(14)
-        sub_sectin_font.setBold(False)
-        sub_sectin_font.setItalic(False)
-
-        header_font = QFont()
-        header_font.setFamily("Nexa")
-        header_font.setPointSize(18)
-        header_font.setBold(True)
-        header_font.setItalic(False)
-
-        button_style = """
-            QPushButton {
-                border-left: 2px ridge white;
-                border-right: 0px;
-                border-bottom: 0px;
-                border-top: 0px;
-                background-color: transparent;
-                color: #25211;
-                padding-left: 10px;
-    
-            }
-        """
-
-        sub_button_style = """
-            QPushButton {
-                border: 10px;
-                background-color:transparent;
-                color: #3f3f3b;
-                padding-left: 15px;
-
-            }
-        """
-
-        label_style= """
-            QLabel { 
-            border: 0px;
-            background-color: transparent;
-            color: "steelblue";
-            }"""
-        
-
-        home_button = QPushButton("Home")
-        home_button.setStyleSheet(button_style)
-        home_button.setFont(header_font)
-        headers = {"files": QLabel("Files"), "settings": QLabel("Settings"), }
-        # Create buttons dictionary
-        self.section_content_buttnos = {
-            'general_ledger': QPushButton("General Ledger"),
-            'subsidary_ledger': QPushButton('Subsidary Ledger'),
-             'file_options': QPushButton('Archive'),
-            'system_settings': QPushButton('App Settings'),
-            'user_preferences': QPushButton('Preferences')    
-        }
-
-        self.sub_sections = {
-            'transaction_content': QPushButton("Accounts"),
-            'account_content': QPushButton('Transactions'),
-             'cash_flow_content': QPushButton('Cash Flow'),
-            'budgeting_content': QPushButton('Budgeting'),
-            "reports_content" : QPushButton('Reports'),
-            "transactional_history": QPushButton("Transaction Archive"),
-            "trial_balance": QPushButton("Debits and Credits")
-              
-        }
-
-        section_map = {"general_ledger": ["transaction_content", "account_content", "cashflow_content", "budgeting_content"],
-                       "subsidaary_ledger": ["trial_balance"],
-                       "file_options": ["reports_content", "transactional_history"],
-                       "system_settings": [], "user_preferences": []}
-        
-        header_map = {"files": ["general_ledger", "subsidary_ledger", "file_options"],
-                       "settings": ["system_settings", "user_preferences"]}
-
-        self.side_panel_layout.addWidget(headers["files"])
-        self.side_panel_layout.setAlignment(headers["files"], Qt.AlignLeft)
-        self.side_panel_layout.addWidget(self.section_content_buttnos["general_ledger"])
-        self.side_panel_layout.setAlignment(self.section_content_buttnos["general_ledger"], Qt.AlignLeft)
-        self.side_panel_layout.addWidget(self.sub_sections["transaction_content"])
-        self.side_panel_layout.setAlignment(self.sub_sections["transaction_content"], Qt.AlignLeft)
-        self.side_panel_layout.addWidget(self.sub_sections["account_content"])
-        self.side_panel_layout.setAlignment(self.sub_sections["account_content"], Qt.AlignLeft)
-        self.side_panel_layout.addWidget(self.sub_sections["cash_flow_content"])
-        self.side_panel_layout.setAlignment(self.sub_sections["cash_flow_content"], Qt.AlignLeft)
-        self.side_panel_layout.addWidget(self.sub_sections["budgeting_content"])
-        self.side_panel_layout.setAlignment(self.sub_sections["budgeting_content"], Qt.AlignLeft)
-        self.side_panel_layout.addWidget(self.section_content_buttnos["subsidary_ledger"])
-        self.side_panel_layout.setAlignment(self.section_content_buttnos["subsidary_ledger"], Qt.AlignLeft)
-        self.side_panel_layout.addWidget(self.sub_sections["trial_balance"])
-        self.side_panel_layout.setAlignment(self.sub_sections["trial_balance"], Qt.AlignLeft)
-        self.side_panel_layout.addWidget(self.section_content_buttnos["file_options"])
-        self.side_panel_layout.setAlignment(self.section_content_buttnos["file_options"], Qt.AlignLeft)
-        self.side_panel_layout.addWidget(self.sub_sections["transactional_history"])
-        self.side_panel_layout.setAlignment(self.sub_sections["transactional_history"], Qt.AlignLeft)
-        self.side_panel_layout.addWidget(self.sub_sections["reports_content"])
-        self.side_panel_layout.setAlignment(self.sub_sections["reports_content"], Qt.AlignLeft)
-
-        self.side_panel_layout.addWidget(headers["settings"])
-        self.side_panel_layout.setAlignment(headers["settings"], Qt.AlignLeft)
-        self.side_panel_layout.addWidget(self.section_content_buttnos["system_settings"])
-        self.side_panel_layout.setAlignment(self.section_content_buttnos["system_settings"], Qt.AlignLeft)
-        self.side_panel_layout.addWidget(self.section_content_buttnos["user_preferences"])
-        self.side_panel_layout.setAlignment(self.section_content_buttnos["user_preferences"], Qt.AlignLeft)
-
-        # Style and add buttons
-        for but in headers.values():
-            but.setStyleSheet(label_style)
-            but.setFont(header_font)
-            but.setSizePolicy(QSizePolicy.Minimum, QSizePolicy.Minimum)
-        for but in self.section_content_buttnos.values():
-            but.setStyleSheet(button_style)
-            but.setFont(sectin_font)
-            but.setSizePolicy(QSizePolicy.Minimum, QSizePolicy.Minimum)
-        for but in self.sub_sections.values():
-            but.setStyleSheet(sub_button_style)
-            but.setFont(sub_sectin_font)
-            but.setSizePolicy(QSizePolicy.Minimum, QSizePolicy.Minimum)
-
-        home_button.clicked.connect(
-            lambda: self.library_stack.setCurrentIndex(0)
-        )
-        
-        self.section_content_buttnos['general_ledger'].clicked.connect(
-            lambda: self.library_stack.setCurrentIndex(1)
-        )
-        self.section_content_buttnos['subsidary_ledger'].clicked.connect(
-            lambda: self.library_stack.setCurrentIndex(2)
-        )
-    
-        self.section_content_buttnos['file_options'].clicked.connect(
-            lambda: self.library_stack.setCurrentIndex(3)
-        )
-        self.section_content_buttnos['system_settings'].clicked.connect(
-            lambda: self.library_stack.setCurrentIndex(4)
-        )
-        self.section_content_buttnos['user_preferences'].clicked.connect(
-            lambda: self.library_stack.setCurrentIndex(5)
-        )
-
-        self.sub_sections['transaction_content'].clicked.connect(
-            lambda: self.desktop_layout.setCurrentIndex(0)
-        )
-        self.sub_sections['account_content'].clicked.connect(
-            lambda: self.desktop_layout.setCurrentIndex(1)
-        )
-
-        self.sub_sections['cash_flow_content'].clicked.connect(
-            lambda: self.desktop_layout.setCurrentIndex(2)
-        )
-        self.sub_sections['budgeting_content'].clicked.connect(
-            lambda: self.desktop_layout.setCurrentIndex(3)
-        )
-
-    # def create_ledger_content_options(self):
-    #     """Create table of contents buttons for account categories."""
-    #     # Create font
-    #     font = QFont()
-    #     font.setFamily("Cabin")
-    #     font.setPointSize(18)
-    #     font.setBold(True)
-    #     font.setItalic(True)
-        
-
-    #     button_style = """
-    #         QPushButton {
-    #             border-left: 1px outset #aca0a9;
-    #             border-right: 1px outset #aca0a9
-    #             background-color: #0f0f0f;
-    #             color: white;
-    #             padding-right: 10px;
-    #         }
-    #     """
-        
-    #     # Create buttons dictionary
-    #     self.ledger_content_buttons = {
-    #         'accounts_content': QPushButton("Accounts"),
-    #         'transactions_content': QPushButton('Transactions'),
-    #          'cash_flow_button': QPushButton('Cash Flow'),
-    #         'budgeting_content': QPushButton('Budgeting')
-            
-            
-    #     }
-
-    #     # Style and add buttons
-    #     for button in self.ledger_content_buttons.values():
-    #         button.setStyleSheet(button_style)
-    #         button.setFont(font)
-    #         self.ledger_options_layout.addWidget(button)
-        
-    #     self.ledger_content_buttons['accounts_content'].clicked.connect(
-    #         lambda: self.desktop_layout.setCurrentIndex(0)
-    #     )
-    #     self.ledger_content_buttons['transactions_content'].clicked.connect(
-    #         lambda: self.desktop_layout.setCurrentIndex(1)
-    #     )
-    
-    #     self.ledger_content_buttons['cash_flow_button'].clicked.connect(
-    #         lambda: self.desktop_layout.setCurrentIndex(2)
-    #     )
-    #     self.ledger_content_buttons['budgeting_content'].clicked.connect(
-    #         lambda: self.desktop_layout.setCurrentIndex(3)
-    #     )
 
 
     def set_panel_button_style(self):
@@ -1005,7 +729,7 @@ QPushButton { background-color: #0f0f0f;
         QTimer.singleShot(10, lambda: self.position_form())
 
         if not self.forms_open:
-            QTimer.singleShot(10, self.fade_in)
+            QTimer.singleShot(10, self.crossfade(self.forms_container, self.forms_container))
         else:
             self.close_form()
 
@@ -1065,14 +789,15 @@ QPushButton { background-color: #0f0f0f;
 
         self.forms_open = not self.forms_open
 
+    
     def check_scroll_position(self, value):
         sb = self.transaction_view.verticalScrollBar()
         last = self.data_stream.file_manager.get_last_transaction_date() 
-        if value == sb.maximum(): 
-            if self.data_stream.file_manager.file_cabinet.transactions_folder.get('end_of_data'):
-                return
-            
-            self.data_stream.file_manager.update_display_data()
+        if value == sb.maximum():
+            end_of_data=self.data_stream.get_last_transaction() 
+            if end_of_data:
+                  return
+            self.data_stream.refresh_UI()
             self.display_transactions(is_open = True)
 
 
@@ -1082,7 +807,7 @@ QPushButton { background-color: #0f0f0f;
         full_height = self.full_page_widget.height()
         print(f"full height:{full_height}, full width:{full_width}")
   
-        form_x = full_width  -850
+        form_x = full_width  -950
         form_y = full_height  -400
         
         print(f" the final positino is x:{form_x} - y:{form_y}")
@@ -1092,35 +817,57 @@ QPushButton { background-color: #0f0f0f;
 
     def load_file(self, item):
         filename = item.text()
-        print("Loading file:", filename)
         # TODO: integrate with your DataStream/Ledger
         if self.autoload_checkbox.isChecked():
             settings = QSettings("MyCompany", "MyApp")
             settings.setValue("autoload_file", filename)
 
 
+    def crossfade(self, outgoing, incoming, duration=100):
+        from PySide6.QtCore import QParallelAnimationGroup, QTimer
+        
+        # outgoing fade out
+
+        out_effect = QGraphicsOpacityEffect(outgoing)
+        outgoing.setGraphicsEffect(out_effect)
+        out_anim = QPropertyAnimation(out_effect, b"opacity")
+        out_anim.setDuration(duration)
+        out_anim.setStartValue(1.0)
+        out_anim.setEndValue(0.0)
+        
+        # incoming fade in
+        in_effect = QGraphicsOpacityEffect(incoming)
+        incoming.setGraphicsEffect(in_effect)
+        in_effect.setOpacity(0)
+        in_anim = QPropertyAnimation(in_effect, b"opacity")
+        in_anim.setDuration(duration)   
+        in_anim.setStartValue(0.0)
+        in_anim.setEndValue(1.0)
+        
+        group = QParallelAnimationGroup()
+        group.addAnimation(out_anim)
+        group.addAnimation(in_anim)        
+        self._crossfade = group  # keep reference
+        group.start()
+
 
 class TransactionDelegate(QStyledItemDelegate):
     def paint(self, painter, option, index):
+        from PySide6.QtGui import QLinearGradient, QColor, QBrush
         row = index.model().rows[index.row()]
+        rect = option.rect
+        gradient = QLinearGradient(rect.topLeft(), rect.bottomLeft())
+        gradient.setColorAt(0.0, QColor("#4e5481"))
+        gradient.setColorAt(1.0, QColor("#0f0f0f"))
         if row["type"] == "header":
-            painter.fillRect(option.rect, QColor("#000000"))
+            # painter.fillRect(option.rect, QColor("#1a1a1a"))
+            painter.fillRect(rect, QBrush(gradient))
         else:
             painter.fillRect(option.rect, QColor("#0f0f0f"))
-        
+        option.displayAlignment = Qt.AlignVCenter | Qt.AlignLeft
         super().paint(painter, option, index)
 
 
-
-def set_library_entrance(self):
-    self.general_ledger_card = QFrame()
-    self.subsidary_Ledger_card = QFrame()
-    
-    self.general_ledger_layout = QVBoxLayout()
-    self.subsidary_ledger_layout = QVBoxLayout()
-
-    general_label = QLabel("GENERAL LEDGER")
-    subsidary_label = QLabel("SUBSIDARY LEDGER")
 
 
 
@@ -1149,10 +896,6 @@ class LedgerCard(QFrame):
         self.v_layout.setAlignment(Qt.AlignCenter | Qt.AlignCenter)
         self.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Minimum)
 
-        print(f"Source:  {self}   __init__...")
-        print("checking inside the instance card")
-        print(f"data:   {self.details}")
-        print(self.title)
         self.create_content()
         self.style_content()
         self.fill_card()
@@ -1164,15 +907,10 @@ class LedgerCard(QFrame):
     def create_content(self):
         self.header_label.setText(self.title)
         if self.details:
-            print("found details......")
-            print(self.details)
             for key, text in self.details.items():
                 self.detail_labels[key] = QLabel(text)
-                print(self.details[key])
                 if key not in self.sub_headers:
                     self.sub_headers[key] = QLabel(key)
-                print("final sub headers:")
-                print(self.sub_headers)
         
 
     def fill_card(self):
@@ -1199,7 +937,134 @@ class LedgerCard(QFrame):
             for sub in self.sub_headers.values():
                 sub.setStyleSheet("QLabel {color: #D1D1D1; background-color: transparent;" \
         "                            border: none; font-family: 'Nexa'; font-size: 26px}")
-                
+
+
+class LibrarySection(QFrame):
+
+    section_clicked = Signal(int)
+
+    def __init__(self, headers:dict, section_content_buttons:dict, sub_sections:dict, catelog:dict, section_map:dict):
+        super().__init__()
+        # self.setObjectName("library_section")
+        self.blanket = QVBoxLayout()
+        self.setLayout(self.blanket)
+        # self.setStyleSheet("QFrame#library_section { border: 2px solid steelblue; background-color: transparent;}")
+        self.headers = headers
+        self.section_content_buttons = section_content_buttons
+        self.sub_sections = sub_sections
+        self.catelog = catelog
+        self.section_map = section_map
+
+        self.fill_section()
+        self.style_content()
+        self._set_font()
+
+
+
+    def fill_section(self):
+
+        for key, header in self.headers.items():
+            self.blanket.addWidget(header)
+            self.blanket.setAlignment(header, Qt.AlignLeft)
+            for sub in self.section_map[key]:
+                self.blanket.addWidget(self.section_content_buttons[sub])
+                self.blanket.setAlignment(self.section_content_buttons[sub], Qt.AlignLeft)
+                for sub_sec in self.catelog[sub]:
+                     if sub_sec in self.catelog[sub]:
+                        self.blanket.addWidget(self.sub_sections[sub_sec])
+                        self.blanket.setAlignment(self.sub_sections[sub_sec], Qt.AlignLeft)
+                 
+
+    def style_content(self):
+        button_style = """
+        QPushButton {
+            border-left: 2px ridge white;
+            border-right: 0px;
+            border-bottom: 0px;
+            border-top: 0px;
+            background-color: transparent;
+            color: #bababa;
+            padding-left: 10px;
+        }
+
+        QPushButton[selected="true"] {
+            border-left: 4px solid steelblue;
+        }
+
+        QPushButton[selected="false"] {
+            border-left: none;
+        }
+        """
+
+        for button in self.section_content_buttons.values():
+            button.setSizePolicy(QSizePolicy.Minimum, QSizePolicy.Minimum)
+            button.setStyleSheet(button_style)
+
+
+        sub_button_style = """
+            QPushButton {
+                border: 10px;
+                background-color:transparent;
+                color: #3f3f3b;
+                padding-left: 15px;
+        }
+
+        QPushButton[selected="true"] {
+            border-left: 4px solid steelblue;
+        }
+
+        QPushButton[selected="false"] {
+            border-left: none;
+            }
+        """
+
+        for button in self.sub_sections.values():
+            button.setSizePolicy(QSizePolicy.Minimum, QSizePolicy.Minimum)
+            button.setStyleSheet(sub_button_style)
+
+        label_style= """
+            QLabel { 
+            border: 0px;
+            background-color: transparent;
+            color: "steelblue";
+            }"""
+        
+
+        for label in self.headers.values():
+            label.setStyleSheet(label_style)
+            label.setSizePolicy(QSizePolicy.Minimum, QSizePolicy.Minimum)
+
+
+        
+    def _set_font(self):
+        """Create table of contents buttons for account categories."""
+        # Create font
+
+        section_font = QFont()
+        section_font.setFamily("Nexa")
+        section_font.setPointSize(16)
+        section_font.setBold(True)
+        section_font.setItalic(False)
+
+        sub_section_font = QFont()
+        sub_section_font.setFamily("Nexa")
+        sub_section_font.setPointSize(14)
+        sub_section_font.setBold(False)
+        sub_section_font.setItalic(False)
+
+        header_font = QFont()
+        header_font.setFamily("Nexa")
+        header_font.setPointSize(18)
+        header_font.setBold(True)
+        header_font.setItalic(False)
+
+        for header in self.headers.values():
+            header.setFont(header_font)
+        for button in self.section_content_buttons.values():
+            button.setFont(section_font)
+        for button in self.sub_sections.values():
+            button.setFont(sub_section_font)
+
 
 class LibraryEntrance(QFrame):
 
@@ -1219,17 +1084,6 @@ class LibraryEntrance(QFrame):
         self.setLayout(self.v_layout)
         self.header_label = QLabel()
         self.detail_labels = {} 
-        self.create_content()
-        self.style_content()    
-        self.fill_card()    
-
-# from PySide6.QtCore import QSize
-# class LibraryFrame(QFrame):
-#     def size_hint(self):
-#         return QSize(400, 400)
 
 
-# from PySide6.QtCore import QSize
-# class AccountViewContainer(QFrame):
-#     def sizeHint(self):
-#         return QSize(600, 400)
+

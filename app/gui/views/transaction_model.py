@@ -55,7 +55,7 @@ class TransactionModel(QAbstractTableModel):
             # if role == Qt.BackgroundRole: 
             #     return QColor("#4682b4")
             if role == Qt.ForegroundRole:
-                return QColor("#4682b4")
+                return QColor("#b8cfe0")
             if role == Qt.FontRole: 
                 font = QFont()
                 font.setPointSize(20) # bigger for headers font.setBold(True)
@@ -70,21 +70,24 @@ class TransactionModel(QAbstractTableModel):
             if col == 0:
                 return txn.transaction_type
             elif col == 1:
-                return f"$ {txn.transaction_amount:.2f}"
-            elif col == 2:
                 return txn.description
+            elif col == 2:
+                return f"$ {txn.transaction_amount:.2f}"
+
+        if role == Qt.TextAlignmentRole and col == 2:
+            return Qt.AlignRight | Qt.AlignVCenter
  
         if role == Qt.TextAlignmentRole and col == 1:
-            return Qt.AlignLeft 
+            return Qt.AlignLeft | Qt.AlignVCenter
         # if role == Qt.BackgroundRole:
         #     return QColor("#0f0f0f")
         if role == Qt.ForegroundRole:
             if col == 0:
-                return QColor("#D1D1D1")
+                return QColor("#b8cfe0")
             if col == 1:
-                return QColor('#FFD700')
+                return QColor('#b8cfe0')
             if col == 2:
-                return QColor("#D1D1D1")
+                return QColor("#FFD700")
         
         
         return None
