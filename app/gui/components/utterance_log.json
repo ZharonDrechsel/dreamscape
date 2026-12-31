@@ -1,0 +1,359 @@
+[
+  {
+    "id": 1,
+    "text": "Im' not sure where to start",
+    "social": {
+      "intent": "guidance",
+      "topic": "orientation",
+      "suggestion": "intro",
+      "objective": "StatementObjective.STATEMENT",
+      "social_act": "invite"
+    },
+    "reference": {
+      "department": null,
+      "target": null
+    }
+  },
+  {
+    "id": 2,
+    "text": "I'm kinda lost and need some guidance",
+    "social": {
+      "intent": "guidance",
+      "topic": "orientation",
+      "suggestion": "intro",
+      "objective": "StatementObjective.STATEMENT",
+      "social_act": "inform"
+    },
+    "reference": {
+      "department": null,
+      "target": null
+    }
+  },
+  [
+    {
+      "id": 3,
+      "text": "I'm not sure where to get started",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "navigation",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 3,
+      "text": "I'm not sure where to get started",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "navigation",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 5,
+      "text": "I'm not really sure where to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 5,
+      "text": "I'm not really sure where to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 7,
+      "text": "I'm not really srue where to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 7,
+      "text": "I'm not really srue where to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "complain"
+      },
+      "reference": {
+        "department": null,
+        "target": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 9,
+      "text": "I\"m ont really sure where to start",
+      "social": {
+        "intent": "guidance",
+        "topic": "orientation",
+        "suggestion": "intro",
+        "objective": "StatementObjective.STATEMENT",
+        "social_act": "invite"
+      },
+      "reference": {
+        "department": null,
+        "target": null
+      }
+    }
+  ],
+  [
+    {
+      "id": 10,
+      "text": "edit my cash account balance 0",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts"
+      }
+    }
+  ],
+  [
+    {
+      "id": 11,
+      "text": "edit my cash account to 0",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts"
+      }
+    }
+  ],
+  [
+    {
+      "id": 12,
+      "text": "edit my cash account balance to 0",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts"
+      }
+    }
+  ],
+  [
+    {
+      "id": 13,
+      "text": "edit my cash account to 0",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts"
+      }
+    }
+  ],
+  [
+    {
+      "id": 14,
+      "text": "edit my cash account to 0",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts"
+      }
+    }
+  ],
+  [
+    {
+      "id": 15,
+      "text": "edit my cash account to 0",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts"
+      }
+    }
+  ],
+  [
+    {
+      "id": 16,
+      "text": "edit my cash account to 0",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts"
+      }
+    }
+  ],
+  [
+    {
+      "id": 17,
+      "text": "edit my cash account to 0",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts"
+      }
+    }
+  ],
+  [
+    {
+      "id": 18,
+      "text": "edit my cash account to 10",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise"
+      }
+    }
+  ],
+  [
+    {
+      "id": 19,
+      "text": "revise my cash account to 10.00",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise"
+      }
+    }
+  ],
+  [
+    {
+      "id": 20,
+      "text": "revise my cash account balance to 0",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.COMMAND",
+        "social_act": "request"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": "revise"
+      }
+    }
+  ],
+  [
+    {
+      "id": 21,
+      "text": "how can I upate my balances",
+      "social": {
+        "intent": null,
+        "topic": null,
+        "suggestion": null,
+        "objective": "StatementObjective.REQUEST",
+        "social_act": "inquire"
+      },
+      "reference": {
+        "department": "accounting",
+        "target": "accounts",
+        "command": null
+      }
+    }
+  ]
+]
