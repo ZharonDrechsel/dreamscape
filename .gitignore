@@ -5,3 +5,6 @@ app/intent_model/
 backup/
 *.db
 *.safetensors
+*.log
+*.log.*
+push_error.txt
